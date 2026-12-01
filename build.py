@@ -371,6 +371,14 @@ def sanitize(values, urls=None):
                 emp, etype = "無期雇用（期間の定めなし）", "FULL_TIME"
             elif re.search(r"有期|契約|期間", v):
                 emp, etype = "有期雇用", "TEMPORARY"
+        if not etype:  # 応募条件に書かれていないときは、案件名の【製造社員】【派遣】などから判断する
+            nm = nfkc(r["name"])
+            if re.search(r"製造社員|正社員|無期雇用|【社員】", nm):
+                emp, etype = "正社員（無期雇用）", "FULL_TIME"
+            elif re.search(r"派遣|紹介予定", nm):
+                emp, etype = "派遣社員", "TEMPORARY"
+            elif re.search(r"契約社員|期間社員|期間従業員|期間工", nm):
+                emp, etype = "契約社員（有期雇用）", "TEMPORARY"
         if "未経験OK" in r["cond"]:
             tags.append("未経験OK")
         if re.search(r"(通勤|車バイク)[:：][^\n]*(車|マイカー)|車通勤", nfkc(r["access"])) and \

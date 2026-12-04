@@ -669,12 +669,23 @@ def render(jobs, out):
         f.write(page("この求人は掲載を終了しました｜京栄センター", "この求人は掲載を終了しました。", BASE + "404.html",
                      '<div class="card"><h1>この求人は掲載を終了しました</h1><p>募集が終わったか、内容が変わった可能性があります。</p>'
                      '<p><a href="%s">ほかの寮付きのお仕事を見る</a></p></div>' % BASE, None, BASE))
-    urls += [BASE + "job/%s.html" % j["id"] for j in jobs]
+    urls = [(u, TODAY.isoformat()) for u in urls]
+    urls += [(BASE + "job/%s.html" % j["id"], newposted[j["id"]]) for j in jobs]
+    # サイトマップは1,000件ずつに分けて、sitemap.xml はその目次にする（Googleが読みやすいように）
+    # 求人の日付は「掲載を始めた日」。毎日ぜんぶ今日の日付にすると、Googleが日付を信用しなくなるため
+    CH = 1000
+    parts = [urls[i:i + CH] for i in range(0, len(urls), CH)]
+    for n, part in enumerate(parts, 1):
+        with open(os.path.join(out, "sitemap-%d.xml" % n), "w", encoding="utf-8") as f:
+            f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+            for u, d in part:
+                f.write("<url><loc>%s</loc><lastmod>%s</lastmod></url>\n" % (e(u), d))
+            f.write("</urlset>\n")
     with open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8") as f:
-        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
-        for u in urls:
-            f.write("<url><loc>%s</loc><lastmod>%s</lastmod></url>\n" % (e(u), TODAY.isoformat()))
-        f.write("</urlset>\n")
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+        for n, part in enumerate(parts, 1):
+            f.write("<sitemap><loc>%ssitemap-%d.xml</loc><lastmod>%s</lastmod></sitemap>\n" % (BASE, n, max(d for _, d in part)))
+        f.write("</sitemapindex>\n")
     with open(os.path.join(out, "robots.txt"), "w") as f:
         f.write("User-agent: *\nAllow: /\nSitemap: %ssitemap.xml\n" % BASE)
     with open(os.path.join(out, "style.css"), "w", encoding="utf-8") as f:

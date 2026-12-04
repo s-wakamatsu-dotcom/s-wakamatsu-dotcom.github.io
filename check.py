@@ -22,11 +22,22 @@ def load_history():
 
 
 def job_urls(site):
+    import glob
+    x = ""
+    for fn in sorted(glob.glob(os.path.join(site, "sitemap*.xml"))):
+        try:
+            x += open(fn, encoding="utf-8").read()
+        except Exception:
+            pass
+    return sorted(set(u for u in re.findall(r"<loc>([^<]+)</loc>", x) if "/job/" in u))
+
+
+def notified_urls():
     try:
-        x = open(os.path.join(site, "sitemap.xml"), encoding="utf-8").read()
+        with urllib.request.urlopen(BASE + "notified.json", timeout=20) as r:
+            return set(BASE + "job/%s.html" % i for i in json.load(r))
     except Exception:
-        return []
-    return [u for u in re.findall(r"<loc>([^<]+)</loc>", x) if "/job/" in u]
+        return set()
 
 
 def measure(site, today):
@@ -69,9 +80,14 @@ def measure(site, today):
     # 3) 求人ページを抜き取りで調べる（Googleに登録されたか／求人として読めているか）
     urls = job_urls(site)
     urls.sort(key=lambda u: hashlib.sha1((today.isoformat() + u).encode()).hexdigest())
+    # 半分は「Googleへ通知ずみ」の求人から選ぶ（通知が効いているかを見るため）
+    done = notified_urls()
+    pick = [u for u in urls if u in done][:SAMPLE // 2]
+    pick += [u for u in urls if u not in pick][:SAMPLE - len(pick)]
     seen = idx = rich = bad = 0
+    nseen = nidx = 0
     states = {}
-    for u in urls[:SAMPLE]:
+    for u in pick:
         r = s.post("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",
                    json={"inspectionUrl": u, "siteUrl": BASE, "languageCode": "ja"})
         if r.status_code != 200:
@@ -82,15 +98,19 @@ def measure(site, today):
         ix = res.get("indexStatusResult", {})
         st = ix.get("coverageState", "不明")
         states[st] = states.get(st, 0) + 1
+        if u in done:
+            nseen += 1
         if ix.get("verdict") == "PASS":
             idx += 1
+            if u in done:
+                nidx += 1
         rr = res.get("richResultsResult", {})
         if rr:
             if rr.get("verdict") == "PASS":
                 rich += 1
             elif rr.get("verdict") == "FAIL":
                 bad += 1
-    row.update(sample=seen, indexed=idx, rich_ok=rich, rich_ng=bad, states=states, total=len(urls))
+    row.update(n_sample=nseen, n_indexed=nidx, sample=seen, indexed=idx, rich_ok=rich, rich_ng=bad, states=states, total=len(urls))
     return row
 
 
@@ -131,10 +151,11 @@ table{border-collapse:collapse;width:100%%;font-size:13px}th,td{border:1px solid
 .w{color:#b00}.s{color:#666;font-size:13px}</style></head><body>
 <h1>Google掲載チェック（毎朝自動で更新）</h1>
 <div class=v>%s 時点：%s</div>
-<p>抜き取りで調べた求人ページの状態：%s</p>%s
+<p>抜き取りで調べた求人ページの状態：%s</p><p>うちGoogleへ通知ずみの求人：%s</p>%s
 <p class=s>見かた：毎朝ちがう%d件の求人ページを抜き取ってGoogleに問い合わせています。「求人枠に出た回数」が1回以上になれば、Googleしごと検索に載った合図です。回数の集計はGoogle側で2〜3日おくれます。</p>
 <table><tr><th>日付</th><th>判定</th><th>登録済み／調べた数</th><th>全体の見込み</th><th>求人として読めた</th><th>求人の書き方エラー</th><th>求人枠に出た回数／クリック</th><th>検索全体 出た回数／クリック</th></tr>
-%s</table></body></html>""" % (e(last["date"]), e(last.get("label", "")), st, err, SAMPLE, "\n".join(rows))
+%s</table></body></html>""" % (e(last["date"]), e(last.get("label", "")), st,
+       ("%s件中 %s件が登録ずみ" % (last["n_sample"], last.get("n_indexed", 0))) if "n_sample" in last else "-", err, SAMPLE, "\n".join(rows))
 
 
 def main():

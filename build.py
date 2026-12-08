@@ -458,14 +458,18 @@ h1{font-size:23px;line-height:1.45;margin:6px 0 10px}h2{font-size:19px;margin:0 
 .sec{margin:34px 0 10px}.sec h2{font-size:21px;display:flex;align-items:center;gap:10px}.sec h2:before{content:"";width:6px;height:24px;border-radius:3px;background:linear-gradient(var(--accent),#ffb266)}
 .sec p.lead{margin:-4px 0 12px;color:var(--sub);font-size:14px}
 /* ヒーロー */
-.hero{position:relative;margin:0 calc(50% - 50vw);color:#fff;overflow:hidden;background:#0b4b5e}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(6,52,68,.92) 0%,rgba(6,52,68,.55) 55%,rgba(6,52,68,.15) 100%)}
-.hero .in{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:38px 20px 28px}
+.hero{position:relative;margin:0 calc(50% - 50vw);color:#fff;overflow:hidden;background:radial-gradient(circle at 85% 10%,#2cc3e0 0,transparent 45%),linear-gradient(135deg,#0b5f78,#0d7490 45%,#139dbf)}
+.hero .in{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:30px 20px 26px;display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
+.hero .in>*{min-width:0}.hero .pic{position:relative;order:2}.hero .pic img{width:100%;aspect-ratio:4/5;max-height:560px;object-fit:cover;object-position:center 25%;border-radius:28px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.hero .pic .fl{position:absolute;left:-14px;bottom:22px;background:#fff;color:var(--ink);border-radius:16px;padding:10px 14px;box-shadow:0 10px 30px rgba(0,0,0,.18);font-weight:900;font-size:13px;line-height:1.35}
+.hero .pic .fl b{display:block;color:var(--accent);font-size:22px}.hero .pic .fl2{left:auto;right:-10px;top:22px;bottom:auto}
 .hero .kicker{display:inline-block;background:var(--accent);color:#fff;font-weight:900;font-size:12.5px;padding:4px 12px;border-radius:999px;margin-bottom:10px}
-.hero h1{font-size:clamp(26px,5.4vw,42px);line-height:1.3;margin:0 0 10px;text-shadow:0 2px 12px rgba(0,0,0,.25)}.hero h1 em{font-style:normal;color:#ffd166}
-.hero p{margin:0 0 16px;font-size:15px;max-width:560px;opacity:.95}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.badges span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:800}
+.hero h1{font-size:clamp(26px,4.6vw,40px);line-height:1.32;margin:0 0 10px}.hero h1 em{font-style:normal;color:#ffd166}.hero h1 span{display:inline-block}
+.hero p{margin:0 0 14px;font-size:15px;opacity:.95}
+@media(max-width:760px){.hero .in{grid-template-columns:1fr;gap:16px;padding:16px 16px 22px}.hero .pic{order:0}
+.hero .pic img{aspect-ratio:auto;height:min(80vw,330px);object-position:center 22%;border-radius:22px}.hero .pic .fl{left:10px;bottom:12px}.hero .pic .fl2{right:10px;top:12px}}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.badges span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:800}
+.hero .search{margin-top:4px}.hero .search .g{grid-template-columns:1fr 1fr}
 /* 検索ボックス */
 .search{background:#fff;color:var(--ink);border-radius:18px;padding:16px;box-shadow:0 12px 40px rgba(0,0,0,.18);max-width:760px}
 .search .t{font-weight:900;font-size:15px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:baseline}.search .t b{color:var(--accent);font-size:22px}
@@ -539,7 +543,6 @@ details p{margin:8px 0 0 22px;font-size:14.5px;color:var(--sub)}
 .lhead .in{position:relative;padding:26px 20px}.lhead h1{margin:0 0 6px;font-size:24px}.lhead p{margin:0;font-size:14px;opacity:.95;max-width:640px}
 .lhead b{display:inline-block;margin-top:10px;background:var(--accent);padding:3px 12px;border-radius:999px;font-size:13px}
 .res{font-weight:900;margin:8px 0}.res b{color:var(--accent);font-size:20px}
-.hero>img{object-position:70% 30%}@media(max-width:640px){.hero>img{object-position:62% 20%;opacity:.45}}
 .lpb{position:relative;display:block;border-radius:20px;overflow:hidden;color:#fff;text-decoration:none;margin:28px 0;min-height:220px;background:#7a3b5c}
 .lpb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right 30%}
 .lpb:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(214,76,120,.92) 0%,rgba(255,138,92,.75) 50%,rgba(255,138,92,0) 85%)}
@@ -1021,11 +1024,12 @@ def render(jobs, out):
         if len(newest) == 6:
             break
     body = (
-        '<section class="hero"><img src="%s" alt="" width="1600" height="900" fetchpriority="high"><div class="in">'
-        '<span class="kicker">履歴書なし・最短当日入寮</span>'
-        '<h1>寮付きで、<em>すぐ働ける。</em><br>工場のお仕事探しなら京栄センター</h1>'
+        '<section class="hero"><div class="in"><div class="pic"><img src="%s" alt="笑顔で働く女性（イメージ）" width="640" height="800" fetchpriority="high">'
+        '<div class="fl">寮費無料のお仕事<b>%s件</b></div><div class="fl fl2">履歴書<b>なしでOK</b></div></div><div class="txt">'
+        '<span class="kicker">最短で当日・翌日に入寮</span>'
+        '<h1><span>寮付きで、</span><em><span>すぐ働ける。</span></em><br><span>工場のお仕事探しは</span><span>京栄センター</span></h1>'
         '<p>全国の寮付き・住み込みの工場求人を毎日更新。赴任の交通費も、携帯代も会社負担。ご紹介は無料です。</p>'
-        '<div class="badges"><span>掲載 %s件</span><span>寮付き %s件</span><span>寮費無料 %s件</span></div>%s</div></section>'
+        '<div class="badges"><span>掲載 %s件</span><span>寮付き %s件</span></div>%s</div></div></section>'
         '<section class="sec"><h2>人気の条件</h2><div class="chips">%s</div></section>'
         '<section class="sec" id="feat"><h2>特集から探す</h2><div class="feat">%s</div></section>'
         '%s<section class="sec"><h2>月収ランキング</h2><p class="lead">いま掲載中のお仕事で、月収例が高い順</p><div class="rank">%s</div>'
@@ -1047,7 +1051,7 @@ def render(jobs, out):
         '<section class="sec"><h2>会社紹介</h2><div class="card co" style="margin-top:0"><dl><dt>会社名</dt><dd>株式会社京栄センター</dd><dt>本社</dt><dd>%s</dd>'
         '<dt>拠点</dt><dd>%s</dd><dt>事業内容</dt><dd>製造系の人材サービス（有料職業紹介）</dd>'
         '<dt>許可番号</dt><dd>有料職業紹介事業 23-ユ-301956</dd><dt>電話</dt><dd>%s（%s）</dd></dl></div></section>%s'
-    ) % (e(img(HERO_IMG, 1600, 900)), "{:,}".format(n_all), "{:,}".format(n_dorm), "{:,}".format(n_free),
+    ) % (e(img(HERO_IMG, 720, 900)), "{:,}".format(n_free), "{:,}".format(n_all), "{:,}".format(n_dorm),
          search_box % ("", "{:,}".format(n_all), pref_opts, cat_opts, feat_opts, pay_opts),
          chips, feat_html, lp_banner(), rank, "".join(item(j) for j in newest), regions, "".join(cat_links), "".join(feat_links), "".join(pay_links),
          "".join('<a href="%s"><img src="%s" alt="" loading="lazy" width="520" height="693"><em>%s</em><span><small>STORY %02d</small>%s</span></a>' % (

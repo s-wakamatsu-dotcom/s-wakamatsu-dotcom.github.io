@@ -460,14 +460,15 @@ h1{font-size:23px;line-height:1.45;margin:6px 0 10px}h2{font-size:19px;margin:0 
 /* ヒーロー */
 .hero{position:relative;margin:0 calc(50% - 50vw);color:#fff;overflow:hidden;background:radial-gradient(circle at 85% 10%,#2cc3e0 0,transparent 45%),linear-gradient(135deg,#0b5f78,#0d7490 45%,#139dbf)}
 .hero .in{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:30px 20px 26px;display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
-.hero .in>*{min-width:0}.hero .pic{position:relative;order:2}.hero .pic img{width:100%;aspect-ratio:4/5;max-height:560px;object-fit:cover;object-position:center 25%;border-radius:28px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.hero .in>*{min-width:0}.hero .pic{position:relative;order:2}.hero .pic img{width:100%;aspect-ratio:4/5;max-height:560px;object-fit:cover;object-position:center 18%;border-radius:28px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
 .hero .pic .fl{position:absolute;left:-14px;bottom:22px;background:#fff;color:var(--ink);border-radius:16px;padding:10px 14px;box-shadow:0 10px 30px rgba(0,0,0,.18);font-weight:900;font-size:13px;line-height:1.35}
-.hero .pic .fl b{display:block;color:var(--accent);font-size:22px}.hero .pic .fl2{left:auto;right:-10px;top:22px;bottom:auto}
+.hero .pic .fl b{display:block;color:var(--accent);font-size:22px}.hero .pic .fl2{left:auto;right:-10px;top:22px;bottom:auto}.hero .pic .fl{width:auto;height:auto}
 .hero .kicker{display:inline-block;background:var(--accent);color:#fff;font-weight:900;font-size:12.5px;padding:4px 12px;border-radius:999px;margin-bottom:10px}
 .hero h1{font-size:clamp(26px,4.6vw,40px);line-height:1.32;margin:0 0 10px}.hero h1 em{font-style:normal;color:#ffd166}.hero h1 span{display:inline-block}
 .hero p{margin:0 0 14px;font-size:15px;opacity:.95}
 @media(max-width:760px){.hero .in{grid-template-columns:1fr;gap:16px;padding:16px 16px 22px}.hero .pic{order:0}
-.hero .pic img{aspect-ratio:auto;height:min(80vw,330px);object-position:center 22%;border-radius:22px}.hero .pic .fl{left:10px;bottom:12px}.hero .pic .fl2{right:10px;top:12px}}
+.hero .pic img{aspect-ratio:auto;height:min(112vw,460px);object-position:center 18%;border-radius:22px}.hero .pic .fl{left:10px;right:auto;top:auto;bottom:12px;padding:8px 12px;font-size:12px}.hero .pic .fl b{font-size:18px}
+.hero .pic .fl2{left:auto;bottom:auto;right:10px;top:12px}}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.badges span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:800}
 .hero .search{margin-top:4px}.hero .search .g{grid-template-columns:1fr 1fr}
 /* 検索ボックス */

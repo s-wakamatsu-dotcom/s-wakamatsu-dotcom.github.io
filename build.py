@@ -644,7 +644,23 @@ CHARA = {k: LPI + v for k, v in {"misaki": "misaki/img/mi_ref.jpg", "ren": "ren/
                                   "forty": "forty/img/m_ref.jpg", "save": "save/img/s_ref.jpg", "jikka": "jikka/img/j_ref.jpg",
                                   "norikae": "norikae/img/n_ref.jpg", "chiho": "chiho/img/g_ref.jpg", "fifty": "fifty/img/f_ref.jpg",
                                   "manryo": "manryo/img/k_ref.jpg", "keitai": "keitai/img/t_ref.jpg"}.items()}
-HERO_IMG = "1791011708723-0a044276ec5a"   # トップの写真（Unsplashの無料写真：笑顔の若い女性）
+HERO_IMG = "1791011708723-0a044276ec5a"   # 予備（ぱくたその写真が取れなかったとき）
+# トップの写真：ぱくたそ（日本人モデルのフリー素材）「白い服で両手を頬に添えて笑顔でエールを送る女性」
+# ぱくたそは直リンク禁止なので、作るたびにダウンロードしてこのサイトの中に置く
+HERO_SRC = "https://download.pakutaso.com/shared/img/thumb/SAKI037-_MKT60061862_TP_V.jpg"
+
+
+def fetch_hero(out):
+    try:
+        req = urllib.request.Request(HERO_SRC, headers={"User-Agent": "Mozilla/5.0"})
+        data = urllib.request.urlopen(req, timeout=30).read()
+        if len(data) > 20000 and data[:2] == b"\xff\xd8":
+            os.makedirs(os.path.join(out, "img"), exist_ok=True)
+            open(os.path.join(out, "img", "hero.jpg"), "wb").write(data)
+            return "img/hero.jpg"
+    except Exception as ex:
+        print("トップ写真の取得に失敗（予備の写真を使います）:", ex)
+    return img(HERO_IMG, 720, 900)
 GIRL_IMGS = [CHARA["misaki"], CHARA["jikka"], CHARA["couple"], CHARA["save"], CHARA["keitai"], CHARA["ren"]]
 # 京栄センターのLP（寮付き求人の案内と、ストーリー）。写真は各ストーリーの登場人物
 STORIES = [("misaki/", "ひとりで、抱えなくてよかった。", "20代女性"), ("ren/", "ひとこと、送ってみた。", "20代男性"),
@@ -1004,6 +1020,7 @@ def render(jobs, out):
                  'f.addEventListener("change",function(){if(D)c();else fetch(f.action.replace("search.html","jobs-index.json")).then(function(r){return r.json()}).then(function(d){D=d;c()})})})()</script>')
 
     # トップページ
+    hero_src = fetch_hero(out)
     n_all, n_dorm = len(jobs), sum(1 for j in jobs if not j.get("nodorm"))
     n_free = sum(1 for j in jobs if "寮費無料" in j["tags"])
     regions = ""
@@ -1027,7 +1044,7 @@ def render(jobs, out):
         if len(newest) == 6:
             break
     body = (
-        '<section class="hero"><div class="in"><div class="pic"><img src="%s" alt="笑顔の女性（イメージ）" width="640" height="800" fetchpriority="high">'
+        '<section class="hero"><div class="in"><div class="pic"><img src="%s" alt="笑顔で応援する女性（イメージ）" width="640" height="800" fetchpriority="high">'
         '<div class="fl">寮費無料のお仕事<b>%s件</b></div><div class="fl fl2">履歴書<b>なしでOK</b></div></div><div class="txt">'
         '<span class="kicker">最短で当日・翌日に入寮</span>'
         '<h1><span>寮付きで、</span><em><span>すぐ働ける。</span></em><br><span>工場のお仕事探しは</span><span>京栄センター</span></h1>'
@@ -1054,7 +1071,7 @@ def render(jobs, out):
         '<section class="sec"><h2>会社紹介</h2><div class="card co" style="margin-top:0"><dl><dt>会社名</dt><dd>株式会社京栄センター</dd><dt>本社</dt><dd>%s</dd>'
         '<dt>拠点</dt><dd>%s</dd><dt>事業内容</dt><dd>製造系の人材サービス（有料職業紹介）</dd>'
         '<dt>許可番号</dt><dd>有料職業紹介事業 23-ユ-301956</dd><dt>電話</dt><dd>%s（%s）</dd></dl></div></section>%s'
-    ) % (e(img(HERO_IMG, 720, 900)), "{:,}".format(n_free), "{:,}".format(n_all), "{:,}".format(n_dorm),
+    ) % (e(hero_src), "{:,}".format(n_free), "{:,}".format(n_all), "{:,}".format(n_dorm),
          search_box % ("", "{:,}".format(n_all), pref_opts, cat_opts, feat_opts, pay_opts),
          chips, feat_html, lp_banner(), rank, "".join(item(j) for j in newest), regions, "".join(cat_links), "".join(feat_links), "".join(pay_links),
          "".join('<a href="%s"><img src="%s" alt="" loading="lazy" width="520" height="693"><em>%s</em><span><small>STORY %02d</small>%s</span></a>' % (

@@ -445,39 +445,100 @@ def push_sheet(jobs, url):
 
 
 # ---------- ここからページ作り ----------
-CSS = """:root{--ink:#1d2a33;--sub:#5b6b76;--line:#e3e8ec;--bg:#f6f8f9;--main:#0f6e8c;--accent:#f3812a;--soft:#e8f3f7}
-*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
-a{color:var(--main)}header{background:var(--main);color:#fff;padding:12px 16px}header a{color:#fff;text-decoration:none;font-weight:800}
-.wrap{max-width:760px;margin:0 auto;padding:16px}.card{background:#fff;border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 4px 18px rgba(16,42,60,.06)}
-h1{font-size:22px;line-height:1.45;margin:6px 0 10px}h2{font-size:16px;margin:0 0 8px;border-left:4px solid var(--accent);padding-left:8px}
-.loc{color:var(--sub);font-weight:700;font-size:14px}.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-.tag{background:var(--soft);color:var(--main);font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px}
-.pay{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.pay div{background:#fff7ef;border-radius:12px;padding:10px;text-align:center}
-.pay b{display:block;font-size:22px;color:var(--accent)}.pay small{color:var(--sub);font-weight:700}
-dl{display:grid;grid-template-columns:7em 1fr;gap:8px 12px;margin:0}dt{font-weight:800;color:var(--sub);font-size:14px}dd{margin:0;white-space:pre-wrap;font-size:14px}
-.body{white-space:pre-wrap;font-size:14.5px}.sup{margin:0;padding-left:1.2em;font-size:14.5px}.sup li{margin:2px 0}
-.apply{display:block;text-align:center;background:linear-gradient(135deg,#19d36a,#06b04b);color:#fff;font-weight:900;font-size:18px;padding:16px;border-radius:14px;text-decoration:none;box-shadow:0 5px 0 #048a3a;margin:18px 0 6px}
-.note{font-size:12px;color:var(--sub)}footer{font-size:12px;color:var(--sub);text-align:center;padding:24px 16px 90px}
-.list a.item{display:block;background:#fff;border-radius:14px;padding:14px 16px;margin:10px 0;text-decoration:none;color:var(--ink);box-shadow:0 3px 12px rgba(16,42,60,.06)}
-.list .t{font-weight:800}.list .m{color:var(--accent);font-weight:900}.prefs{display:flex;flex-wrap:wrap;gap:8px}.prefs a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none;font-weight:700;font-size:14px}
-.dock{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);padding:10px 16px;box-shadow:0 -4px 16px rgba(0,0,0,.08)}.dock .apply{margin:0;font-size:16px;padding:12px}
-header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header nav{display:flex;gap:14px;font-size:13px}header nav a{font-weight:700;opacity:.92}
-.hero{background:linear-gradient(135deg,#0f6e8c,#1597b8);color:#fff;border-radius:18px;padding:24px 20px;margin:6px 0 14px}
-.hero h1{font-size:24px;margin:0 0 6px}.hero p{margin:0 0 12px;font-size:14.5px;opacity:.95}.hero .apply{margin:12px 0 0}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.stats div{background:rgba(255,255,255,.16);border-radius:12px;padding:8px;text-align:center;font-size:12px}
-.stats b{display:block;font-size:20px}.tel{display:block;text-align:center;background:#fff;color:var(--main);font-weight:900;border-radius:14px;padding:12px;text-decoration:none;margin-top:10px}
-.tel small{display:block;font-weight:700;color:var(--sub);font-size:11px}
+CSS = """:root{--ink:#1b2730;--sub:#5f6e78;--line:#e4e9ed;--bg:#f4f7f8;--main:#0d7490;--main2:#14a3c7;--accent:#ff7a1a;--soft:#e6f4f8;--line-g:#06c755;--cream:#fff6ec}
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:hidden}body{overflow-x:hidden}body{margin:0;font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}a{color:var(--main)}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px}
+header .logo{color:var(--main);text-decoration:none;font-weight:900;font-size:17px;letter-spacing:.02em}header .logo small{display:block;font-size:10px;color:var(--sub);font-weight:700;letter-spacing:0;line-height:1.2}
+header nav{display:flex;gap:4px;align-items:center}header nav a{font-size:12.5px;font-weight:800;color:var(--ink);text-decoration:none;padding:6px 8px;border-radius:8px}header nav a:hover{background:var(--soft)}
+header nav a.cta{background:var(--line-g);color:#fff;padding:7px 12px}@media(max-width:640px){header nav a:not(.cta){display:none}}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px 16px}.narrow{max-width:760px}
+.card{background:#fff;border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 6px 24px rgba(13,60,80,.06)}
+h1{font-size:23px;line-height:1.45;margin:6px 0 10px}h2{font-size:19px;margin:0 0 12px;line-height:1.4}
+.sec{margin:34px 0 10px}.sec h2{font-size:21px;display:flex;align-items:center;gap:10px}.sec h2:before{content:"";width:6px;height:24px;border-radius:3px;background:linear-gradient(var(--accent),#ffb266)}
+.sec p.lead{margin:-4px 0 12px;color:var(--sub);font-size:14px}
+/* ヒーロー */
+.hero{position:relative;margin:0 calc(50% - 50vw);color:#fff;overflow:hidden;background:#0b4b5e}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(6,52,68,.92) 0%,rgba(6,52,68,.55) 55%,rgba(6,52,68,.15) 100%)}
+.hero .in{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:38px 20px 28px}
+.hero .kicker{display:inline-block;background:var(--accent);color:#fff;font-weight:900;font-size:12.5px;padding:4px 12px;border-radius:999px;margin-bottom:10px}
+.hero h1{font-size:clamp(26px,5.4vw,42px);line-height:1.3;margin:0 0 10px;text-shadow:0 2px 12px rgba(0,0,0,.25)}.hero h1 em{font-style:normal;color:#ffd166}
+.hero p{margin:0 0 16px;font-size:15px;max-width:560px;opacity:.95}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.badges span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:800}
+/* 検索ボックス */
+.search{background:#fff;color:var(--ink);border-radius:18px;padding:16px;box-shadow:0 12px 40px rgba(0,0,0,.18);max-width:760px}
+.search .t{font-weight:900;font-size:15px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:baseline}.search .t b{color:var(--accent);font-size:22px}
+.search .g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}@media(max-width:640px){.search .g{grid-template-columns:1fr 1fr}}
+.search label{font-size:11.5px;font-weight:800;color:var(--sub)}.search select{width:100%;font:inherit;font-size:14px;font-weight:700;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.search button,.btn{display:block;width:100%;border:0;cursor:pointer;font:inherit;font-weight:900;font-size:16px;color:#fff;background:linear-gradient(135deg,var(--accent),#ff9a3d);padding:13px;border-radius:12px;margin-top:10px;box-shadow:0 4px 0 #d95f00;text-align:center;text-decoration:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips a{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;text-decoration:none;color:var(--ink);font-weight:800;font-size:13.5px}.chips a:hover{border-color:var(--main);color:var(--main)}
+.chips a small{color:var(--accent);margin-left:4px}
+/* 特集バナー */
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:720px){.feat{grid-template-columns:1fr 1fr}}
+.feat a{position:relative;display:block;border-radius:16px;overflow:hidden;aspect-ratio:16/10;text-decoration:none;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.feat img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.feat a:hover img{transform:scale(1.05)}
+.feat a:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(0,0,0,.72))}
+.feat span{position:absolute;left:12px;bottom:10px;right:12px;z-index:1;font-weight:900;font-size:17px;line-height:1.3}.feat span small{display:block;font-size:11.5px;font-weight:700;opacity:.9}
+.feat i{position:absolute;left:10px;top:10px;z-index:1;font-style:normal;background:var(--accent);font-size:11px;font-weight:900;padding:3px 9px;border-radius:999px}
+/* 求人カード */
+.jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.jc{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(13,60,80,.07);display:flex;flex-direction:column}
+.jc .ph{position:relative;aspect-ratio:16/8;background:var(--soft)}.jc .ph img{width:100%;height:100%;object-fit:cover}
+.jc .ph b{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.95);color:var(--main);font-size:11.5px;font-weight:900;padding:3px 9px;border-radius:999px}
+.jc .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.jc .tt{font-weight:900;font-size:15.5px;line-height:1.45;color:var(--ink);text-decoration:none}
+.jc .pay{font-weight:900;color:var(--accent);font-size:19px}.jc .pay small{font-size:12px;color:var(--sub);margin-right:4px}
+.jc .meta{font-size:13px;color:var(--sub);font-weight:700}.jc .tags{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0}
+.tag{background:var(--soft);color:var(--main);font-weight:800;font-size:11.5px;padding:3px 9px;border-radius:999px}.tag.o{background:var(--cream);color:#d65f00}
+.jc .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:8px}
+.jc .btns a{text-align:center;font-weight:900;font-size:14px;padding:9px;border-radius:10px;text-decoration:none}
+.jc .btns .d{border:1.5px solid var(--main);color:var(--main)}.jc .btns .a{background:var(--line-g);color:#fff}
+.more{display:block;text-align:center;font-weight:900;margin:14px auto 0;max-width:360px;border:2px solid var(--main);border-radius:999px;padding:10px;text-decoration:none}
+/* ランキング */
+.rank{counter-reset:r;display:grid;gap:10px}.rank a{counter-increment:r;display:flex;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:10px;text-decoration:none;color:var(--ink);box-shadow:0 3px 12px rgba(13,60,80,.06)}
+.rank a:before{content:counter(r);flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;background:#9fb2bd}
+.rank a:nth-child(1):before{background:linear-gradient(135deg,#f7c600,#e79c00)}.rank a:nth-child(2):before{background:linear-gradient(135deg,#c9d3da,#97a7b2)}.rank a:nth-child(3):before{background:linear-gradient(135deg,#e2a26b,#b8702f)}
+.rank img{width:84px;height:60px;object-fit:cover;border-radius:10px;flex:none}.rank .x{min-width:0}.rank .x b{display:block;font-size:14px;line-height:1.4}.rank .x span{color:var(--accent);font-weight:900}
+/* タイル */
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.tiles a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:var(--ink);font-weight:800;font-size:14px}
+.tiles a{display:block;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:var(--ink);font-weight:800;font-size:14px}.tiles a:hover{border-color:var(--main)}
 .tiles a small{display:block;color:var(--sub);font-weight:700;font-size:12px}.region{margin:10px 0}.region b{display:block;font-size:13px;color:var(--sub);margin-bottom:4px}
-.steps{counter-reset:s;list-style:none;padding:0;margin:0}.steps li{counter-increment:s;position:relative;padding:0 0 14px 44px}
-.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
-.steps b{display:block}.steps span{font-size:14px;color:var(--sub)}
-details{border-bottom:1px solid var(--line);padding:10px 0}summary{font-weight:800;cursor:pointer}details p{margin:8px 0 0;font-size:14.5px}
-.crumbs{font-size:12px;color:var(--sub);margin:4px 0 8px}.crumbs a{color:var(--sub)}
-.sup2{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0;list-style:none;margin:0}.sup2 li{background:var(--soft);border-radius:12px;padding:10px;font-size:13.5px;font-weight:700}
-.co dl{grid-template-columns:6em 1fr}.tiles.sm{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}.tiles.sm a{padding:8px 10px}
-.card .tel{background:var(--soft);border:1px solid var(--line)}.more{display:block;text-align:center;font-weight:800;margin:6px 0}
+.tiles.sm{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}.tiles.sm a{padding:8px 10px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}.cats a{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:8px;text-decoration:none;color:var(--ink);font-weight:800;font-size:13.5px;line-height:1.35;box-shadow:0 3px 10px rgba(13,60,80,.05)}
+.cats img{width:54px;height:54px;border-radius:10px;object-fit:cover;flex:none}.cats small{display:block;color:var(--sub);font-size:11.5px}
+/* 選ばれる理由 */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:720px){.why{grid-template-columns:1fr}}
+.why div{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(13,60,80,.06)}.why img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.why b{display:block;padding:12px 16px 0;font-size:16px}.why b em{font-style:normal;color:var(--accent);font-size:13px;display:block}.why p{margin:4px 16px 16px;font-size:14px;color:var(--sub)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}@media(max-width:720px){.steps{grid-template-columns:1fr}}
+.steps li{counter-increment:s;background:var(--soft);border-radius:14px;padding:14px;position:relative}.steps li:before{content:"STEP " counter(s);display:block;color:var(--accent);font-weight:900;font-size:12px}
+.steps b{display:block;font-size:15px}.steps span{font-size:13.5px;color:var(--sub)}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{font-weight:800;cursor:pointer;list-style:none;display:flex;gap:8px}summary:before{content:"Q";color:var(--main);font-weight:900}
+details p{margin:8px 0 0 22px;font-size:14.5px;color:var(--sub)}
+.co dl{grid-template-columns:6em 1fr}dl{display:grid;grid-template-columns:7em 1fr;gap:8px 12px;margin:0}dt{font-weight:800;color:var(--sub);font-size:14px}dd{margin:0;white-space:pre-wrap;font-size:14px}
+.sup{margin:0;padding-left:1.2em;font-size:14.5px}.sup li{margin:2px 0}.sup2{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0;list-style:none;margin:0}.sup2 li{background:var(--soft);border-radius:12px;padding:10px;font-size:13.5px;font-weight:700}
+.apply{display:block;text-align:center;background:linear-gradient(135deg,#19d36a,#06b04b);color:#fff;font-weight:900;font-size:17px;padding:15px;border-radius:14px;text-decoration:none;box-shadow:0 5px 0 #048a3a;margin:16px 0 6px}
+.tel{display:block;text-align:center;background:var(--soft);border:1.5px solid var(--line);color:var(--main);font-weight:900;font-size:18px;border-radius:14px;padding:11px;text-decoration:none;margin-top:10px}.tel small{display:block;font-weight:700;color:var(--sub);font-size:11px}
+.cta2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:640px){.cta2{grid-template-columns:1fr}}
+.bigcta{background:linear-gradient(135deg,#0d7490,#14a3c7);color:#fff;border-radius:20px;padding:26px 20px;text-align:center;margin:30px 0}.bigcta h2{color:#fff;font-size:22px;margin:0 0 6px}.bigcta p{margin:0 0 10px;opacity:.95}
+.bigcta .apply{max-width:420px;margin:12px auto 0}.bigcta .tel{max-width:420px;margin:10px auto 0;background:#fff}
+.note{font-size:12px;color:var(--sub)}footer{font-size:12px;color:var(--sub);text-align:center;padding:24px 16px 96px;border-top:1px solid var(--line);margin-top:20px;background:#fff}
+.crumbs{font-size:12px;color:var(--sub);margin:10px 0}.crumbs a{color:var(--sub)}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.97);padding:8px 12px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.08);display:grid;grid-template-columns:1fr auto;gap:8px}
+.dock .apply{margin:0;font-size:15px;padding:12px;box-shadow:0 3px 0 #048a3a}.dock .tl{display:flex;align-items:center;justify-content:center;border:2px solid var(--main);border-radius:14px;padding:0 14px;font-weight:900;color:var(--main);text-decoration:none;font-size:14px}
+@media(min-width:900px){.dock{left:auto;right:20px;bottom:20px;border-radius:18px;width:380px}}
+/* 求人ページ */
+.jhero{position:relative;border-radius:20px;overflow:hidden;margin:6px 0 0;aspect-ratio:16/7;background:var(--soft)}.jhero img{width:100%;height:100%;object-fit:cover}
+.jhero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.55))}.jhero span{position:absolute;left:14px;bottom:12px;z-index:1;color:#fff;font-weight:900;font-size:13px;background:rgba(0,0,0,.35);padding:4px 10px;border-radius:999px}
+.loc{color:var(--sub);font-weight:700;font-size:14px}.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.paybox{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.paybox div{background:var(--cream);border-radius:14px;padding:12px;text-align:center}
+.paybox b{display:block;font-size:26px;color:var(--accent);line-height:1.2}.paybox small{color:var(--sub);font-weight:800}
+.body{white-space:pre-wrap;font-size:14.5px}
+.lhead{position:relative;border-radius:20px;overflow:hidden;color:#fff;margin:6px 0 16px;background:#0b4b5e}.lhead img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
+.lhead .in{position:relative;padding:26px 20px}.lhead h1{margin:0 0 6px;font-size:24px}.lhead p{margin:0;font-size:14px;opacity:.95;max-width:640px}
+.lhead b{display:inline-block;margin-top:10px;background:var(--accent);padding:3px 12px;border-radius:999px;font-size:13px}
+.res{font-weight:900;margin:8px 0}.res b{color:var(--accent);font-size:20px}
 """
 # 職種の説明。求人ごとの事実ではなく、その職種で一般的な内容だけを書く
 CAT_INFO = {
@@ -539,6 +600,44 @@ FOOT = ("<footer>株式会社京栄センター（有料職業紹介事業 許�
         "掲載内容は毎日更新しています。募集が終了した求人は掲載を終了します。</footer>")
 e = html.escape
 
+# 写真はUnsplash（無料で商用利用できるライセンス）から直接読み込む
+def img(pid, w=800, h=None):
+    return "https://images.unsplash.com/photo-%s?auto=format&fit=crop&w=%d%s&q=70" % (pid, w, "&h=%d" % h if h else "")
+
+
+CAT_IMG = {  # 職種ごとの写真（複数あるときは求人ごとに振り分けて、同じ写真が並ばないようにする）
+    "半導体関連の製造スタッフ": ["1668600418844-5b3d2e381e10", "1669101283107-b32aab60587a", "1790132882729-3193d4ecc081"],
+    "設備保全・技術スタッフ": ["1581091212991-8891c7d4bd9b", "1615906655593-ad0386982a0f"],
+    "フォークリフト作業スタッフ": ["1532635026-d12867005472", "1714627798569-b3e36d409c4b", "1689942007186-099d175dd491"],
+    "自動車の組立スタッフ": ["1777642328916-d96fc156f32b", "1567789884554-0b844b597180"],
+    "自動車部品の製造スタッフ": ["1567789884554-0b844b597180", "1696494561079-ddabcbb308e8"],
+    "溶接スタッフ": ["1504328345606-18bbc8c9d7d1", "1646082276009-bb35409086ed"],
+    "塗装スタッフ": ["1647427060118-4911c9821b82"],
+    "食品の製造スタッフ": ["1551884170-09fb70a3a2ed", "1663841365334-06805f34af15"],
+    "医薬品・化粧品の製造スタッフ": ["1551884171-004163219904", "1764835711461-117d67799a7d"],
+    "機械オペレーター": ["1598299803204-b73796f43289", "1717386255773-a456c611dc4e", "1787039467622-ddec5c24320c"],
+    "電子部品の製造スタッフ": ["1518770660439-4636190af475", "1517420704952-d9f39e95b43e"],
+    "組立スタッフ": ["1589793463357-5fb813435467", "1652211955967-99c892925469"],
+    "部品の加工スタッフ": ["1528953030358-b0c7de371f1f", "1740209475472-aa7d280f7452", "1713371398485-7bde1bde9def"],
+    "倉庫内の軽作業スタッフ": ["1589792923962-537704632910", "1781559818983-c32838ee3d55", "1689942010216-dc412bb1e7a9"],
+    "検査スタッフ": ["1758873263563-5ba4aa330799", "1700727448575-6f1680cd7d75"],
+    "製造スタッフ": ["1651525670099-f828fb5478a5", "1651525670114-2b8117390b28", "1663841365335-8acab127bf68"],
+}
+HERO_IMG = "1589793463357-5fb813435467"
+ROOM_IMG = "1702014859878-5d4743176d28"
+MONEY_IMG = "1607863680198-23d4b2565df0"
+TEAM_IMG = "1652211955967-99c892925469"
+
+
+def cat_pid(cat, key=""):
+    pool = CAT_IMG.get(cat, CAT_IMG["製造スタッフ"])
+    return pool[sum(map(ord, key)) % len(pool)] if key else pool[0]
+
+
+def cat_img(cat, w=640, h=None, key=""):
+    return img(cat_pid(cat, key), w, h)
+
+
 TEL = "0120-938-046"
 TEL_HOURS = "平日 9:30〜17:00"
 OFFICES = "本社（名古屋）・大阪・福岡・新宿・宇都宮・浜松・広島"
@@ -583,6 +682,14 @@ PAYS = [
     ("k-h1800.html", "時給1,800円以上", lambda j: (j["hourly"] or 0) >= 1800),
     ("k-h1500.html", "時給1,500円以上", lambda j: (j["hourly"] or 0) >= 1500),
 ]
+FEAT_BANNERS = [  # (ファイル名, 見出し, 小見出し, 写真, ラベル)
+    ("t-ryohi.html", "寮費無料", "家賃0円で貯金が進む", MONEY_IMG, "人気No.1"),
+    ("k-m35.html", "月収35万円以上", "しっかり稼ぎたい方へ", "1777642328916-d96fc156f32b", "高収入"),
+    ("t-mikeiken.html", "未経験OK", "工場デビューを応援", TEAM_IMG, "はじめての方"),
+    ("t-nikkin.html", "日勤のみ", "夜勤なしで生活リズム◎", "1783990350684-71c38af04a8a", "ムリなく"),
+    ("t-seishain.html", "正社員・無期雇用", "長く安定して働く", "1581091212991-8891c7d4bd9b", "安定"),
+    ("t-iwai.html", "入社祝い金あり", "入社後にうれしい特典", "1768839721719-c5ed97c1fd58", "特典"),
+]
 CAT_ORDER = list(CAT_INFO.keys())
 
 
@@ -626,25 +733,48 @@ def pay_line(j):
     return "／".join(p)
 
 
-def page(title, desc, canon, body, ld=None, head_link="./", site="京栄センター 寮付きのお仕事"):
+def page(title, desc, canon, body, ld=None, head_link="./", site="京栄センター 寮付きのお仕事", dock=True, extra_head=""):
     ldtag = ""
     for one in (ld if isinstance(ld, list) else [ld] if ld else []):
         ldtag += '<script type="application/ld+json">%s</script>' % json.dumps(one, ensure_ascii=False).replace("</", "<\\/")
+    dk = ('<div class="dock"><a class="apply" href="%s">LINEで無料相談</a><a class="tl" href="tel:%s">📞 電話</a></div>'
+          % (e(OUBO + "?from=dock"), TEL.replace("-", ""))) if dock else ""
     return ('<!doctype html><html lang="ja"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             "<title>%s</title><meta name=\"description\" content=\"%s\"><link rel=\"canonical\" href=\"%s\">%s"
-            '<link rel="stylesheet" href="%sstyle.css"></head><body>'
-            '<header><a href="%s">%s</a><nav><a href="%s#area">勤務地</a><a href="%s#kodawari">こだわり</a>'
-            '<a href="%s#flow">流れ</a><a href="%s#faq">よくある質問</a></nav></header><main class="wrap">%s</main>%s</body></html>'
-            ) % (e(title), e(desc), e(canon), ldtag, head_link, head_link, e(site), head_link, head_link, head_link, head_link, body, FOOT)
+            '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:type" content="website">'
+            '<meta property="og:image" content="%s"><meta name="theme-color" content="#0d7490">'
+            '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+            '<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">'
+            '<link rel="preconnect" href="https://images.unsplash.com">'
+            '<link rel="stylesheet" href="%sstyle.css">%s</head><body>'
+            '<header><a class="logo" href="%s">京栄センター<small>%s</small></a><nav>'
+            '<a href="%ssearch.html">求人をさがす</a><a href="%s#feat">特集</a><a href="%s#flow">応募の流れ</a><a href="%s#faq">よくある質問</a>'
+            '<a class="cta" href="%s">無料相談</a></nav></header>'
+            '<main class="wrap">%s</main>%s%s</body></html>'
+            ) % (e(title), e(desc), e(canon), ldtag, e(title), e(desc), e(img(HERO_IMG, 1200, 630)), head_link, extra_head,
+                 head_link, e(site.replace("京栄センター ", "")), head_link, head_link, head_link, head_link, e(OUBO + "?from=header"),
+                 body, FOOT, dk)
 
 
 def item(j, prefix=""):
-    tags = "".join('<span class="tag">%s</span>' % e(t) for t in j["tags"])
-    return ('<a class="item" href="%sjob/%s.html"><div class="loc">📍 %s%s%s</div><div class="t">%s</div>'
-            '<div class="m">%s</div><div class="tags">%s</div></a>'
-            ) % (prefix, j["id"], e(j["pref"]), e(j["city"]), "・" + e(j["shift"]) if j["shift"] else "",
-                 e(title_of(j)), e(pay_line(j)), tags)
+    tags = "".join('<span class="tag%s">%s</span>' % (" o" if t in ("寮費無料", "入社祝い金あり") else "", e(t)) for t in j["tags"])
+    if j.get("emp"):
+        tags += '<span class="tag">%s</span>' % e(j["emp"].split("（")[0])
+    pay = ""
+    if j["hourly"]:
+        pay = "<small>時給</small>%s" % yen(j["hourly"])
+    elif j["monthly"]:
+        pay = "<small>月収例</small>%s" % man(j["monthly"])
+    sub = ("月収例%s" % man(j["monthly"])) if j["hourly"] and j["monthly"] else ""
+    href = "%sjob/%s.html" % (prefix, j["id"])
+    return ('<div class="jc"><a class="ph" href="%s"><img src="%s" alt="%sのイメージ" loading="lazy" width="640" height="320">%s</a>'
+            '<div class="bd"><a class="tt" href="%s">%s</a><div class="pay">%s</div>'
+            '<div class="meta">📍 %s%s%s%s</div><div class="tags">%s</div>'
+            '<div class="btns"><a class="d" href="%s">詳しく見る</a><a class="a" href="%s">応募する</a></div></div></div>'
+            ) % (href, e(cat_img(j["cat"], 640, 320, j["id"])), e(j["cat"]), "" if j.get("nodorm") else "<b>寮付き</b>",
+                 href, e(title_of(j)), pay, e(j["pref"]), e(j["city"]), "・" + e(j["shift"]) if j["shift"] else "",
+                 "　" + sub if sub else "", tags, href, e(OUBO + "?from=job_" + j["id"]))
 
 
 def job_page(j, posted, related=()):
@@ -675,7 +805,9 @@ def job_page(j, posted, related=()):
         pay += "<div><small>時給</small><b>%s</b></div>" % yen(j["hourly"])
     if j["monthly"]:
         pay += "<div><small>月収例</small><b>%s</b></div>" % man(j["monthly"])
-    tags = "".join('<span class="tag">%s</span>' % e(x) for x in j["tags"])
+    tags = "".join('<span class="tag%s">%s</span>' % (" o" if x in ("寮費無料", "入社祝い金あり") else "", e(x)) for x in j["tags"])
+    if not j.get("nodorm"):
+        tags = '<span class="tag o">寮付き</span>' + tags
     dl = "<dt>勤務地</dt><dd>%s%s%s</dd>" % (e(j["pref"]), e(j["city"]),
                                           "\n最寄り・通勤：" + e(j["access"]).replace("\n", "／") if j["access"] else "")
     for label, k in (("雇用形態", "emp"), ("勤務形態", "shift"), ("勤務時間", "hours"), ("休日", "holiday"),
@@ -686,27 +818,29 @@ def job_page(j, posted, related=()):
     cr_html, cr_ld = crumbs([(j["pref"], pc)] + ([(j["cat"], cf)] if cf else []) + [(t, None)], "../")
     rel = ""
     if related:
-        rel = '<div class="card"><h2>%sの似ているお仕事</h2><div class="list">%s</div>%s</div>' % (
+        rel = '<section class="sec"><h2>%sの似ているお仕事</h2><div class="jobs">%s</div>%s</section>' % (
             e(j["pref"]), "".join(item(r, "../") for r in related),
             '<a class="more" href="../%s">%sの求人をもっと見る</a>' % (cf, e(j["cat"])) if cf else "")
     body = cr_html + (
-        '<div class="card"><div class="loc">📍 %s%s</div><h1>%s</h1><div class="tags">%s</div><div class="pay">%s</div>'
-        '<a class="apply" href="%s">この求人について相談する（無料）</a>'
-        '<p class="note">6つの質問に答えると、担当者がLINEまたはお電話でご案内します。</p></div>'
+        '<div class="narrow" style="margin:0 auto"><div class="jhero"><img src="%s" alt="%sのイメージ" width="1040" height="455"><span>写真はイメージです</span></div>'
+        '<div class="card"><div class="loc">📍 %s%s</div><h1>%s</h1><div class="tags">%s</div><div class="paybox">%s</div>'
+        '<div class="cta2"><a class="apply" href="%s">この求人に応募・相談する</a><a class="tel" href="tel:%s">📞 %s<small>%s（通話無料）</small></a></div>'
+        '<p class="note">履歴書なし・6つの質問に答えるだけ。担当者がLINEまたはお電話でご案内します。</p></div>'
         '<div class="card"><h2>お仕事の内容</h2><div class="body">%s</div></div>'
         '<div class="card"><h2>この職種について</h2>%s<p class="note">職種の一般的な説明です。くわしい内容は担当者からご案内します。</p></div>'
         '<div class="card"><h2>募集要項</h2><dl>%s</dl></div>'
-        '<div class="card"><h2>京栄センターのサポート</h2><ul class="sup">%s</ul></div>'
+        '<div class="card"><h2>京栄センターのサポート</h2><ul class="sup2">%s</ul></div>'
         '<div class="card"><h2>京栄センターについて</h2><p>%s赴任の交通費、荷物の送料、'
         '携帯が止まっている方の手続きなど、働き始めるまでをまとめてサポートします。紹介先の会社名は、ご相談のあとに担当者からお伝えします。</p>'
         '<p><a href="../%s">%sのほかの%sを見る</a></p></div>'
-        '%s<div class="card"><h2>電話でも相談できます</h2><a class="tel" href="tel:%s">📞 %s<small>%s（通話無料）</small></a></div>'
-        '<div class="dock"><a class="apply" href="%s">LINE・電話で無料相談</a></div>'
-    ) % (e(j["pref"]), e(j["city"]), e(t), tags, pay, e(apply_url), e(j["job"]),
+        '<div class="bigcta"><h2>この求人が気になったら</h2><p>応募はかんたん1分。ご紹介は無料です。</p><a class="apply" href="%s">LINEで無料相談する</a></div></div>'
+        '%s'
+    ) % (e(cat_img(j["cat"], 1040, 455, j["id"])), e(j["cat"]), e(j["pref"]), e(j["city"]), e(t), tags, pay, e(apply_url),
+         TEL.replace("-", ""), TEL, TEL_HOURS, e(j["job"]),
          "".join("<p>%s</p>" % e(x) for x in about), dl,
-         "".join("<li>%s</li>" % e(x) for x in support),
+         "".join("<li>✔ %s</li>" % e(x) for x in support),
          "工場・製造のお仕事をご紹介している職業紹介会社です。" if j.get("nodorm") else "寮付きのお仕事専門の職業紹介会社です。",
-         pc, e(j["pref"]), "求人" if j.get("nodorm") else "寮付き求人", rel, TEL.replace("-", ""), TEL, TEL_HOURS, e(apply_url))
+         pc, e(j["pref"]), "求人" if j.get("nodorm") else "寮付き求人", e(apply_url), rel)
     nd = j.get("nodorm")
     title = "%s｜%s%s｜%s%s｜京栄センター" % (t, j["pref"], j["city"], pay_line(j).split("／")[0], "" if nd else " 寮付き")
     desc = "%s%sの%s。%s。%sご紹介は無料です。" % (j["pref"], j["city"], t, pay_line(j).replace("／", "、"), "" if nd else "寮付き。")
@@ -739,15 +873,20 @@ def render(jobs, out):
             f.write(job_page(j, d, related))
     urls = [BASE]
 
-    def list_page(fname, h1, lead, items_, crumb_name, title, desc):
+    def list_page(fname, h1, lead, items_, crumb_name, title, desc, photo=None):
         cr_html, cr_ld = crumbs([(crumb_name, None)])
         nd_n = sum(1 for j in items_ if not j.get("nodorm"))
-        body = cr_html + ('<h1>%s（%d件）</h1><p>%s うち寮付きは%d件です。給与の高い順に並んでいます。</p>'
-                          '<div class="list">%s</div>'
-                          '<div class="card"><h2>気になるお仕事が見つかったら</h2><p>履歴書なし・6つの質問に答えるだけで、担当者がLINEまたはお電話でご案内します。ご紹介は無料です。</p>'
-                          '<a class="apply" href="%s">無料で相談する</a></div>'
+        if not photo:
+            top = max(set(j["cat"] for j in items_), key=lambda c: sum(1 for j in items_ if j["cat"] == c))
+            photo = cat_pid(top)
+        body = cr_html + ('<div class="lhead"><img src="%s" alt="" width="1040" height="300"><div class="in"><h1>%s</h1><p>%s</p><b>%d件（うち寮付き%d件）</b></div></div>'
+                          '<p class="note">給与の高い順に並んでいます。条件をしぼりたいときは<a href="search.html">求人をさがす</a>から。</p>'
+                          '<div class="jobs">%s</div>'
+                          '<div class="bigcta"><h2>気になるお仕事が見つかったら</h2><p>履歴書なし・6つの質問に答えるだけ。担当者がLINEまたはお電話でご案内します。ご紹介は無料です。</p>'
+                          '<a class="apply" href="%s">LINEで無料相談する</a><a class="tel" href="tel:%s">📞 %s<small>%s（通話無料）</small></a></div>'
                           '<p><a href="./">トップへもどる</a>　<a href="./#kodawari">ほかの条件で探す</a></p>') % (
-            e(h1), len(items_), e(lead), nd_n, "".join(item(j) for j in items_), e(OUBO + "?from=" + fname[:-5]))
+            e(img(photo, 1040, 300)), e(h1), e(lead), len(items_), nd_n, "".join(item(j) for j in items_),
+            e(OUBO + "?from=" + fname[:-5]), TEL.replace("-", ""), TEL, TEL_HOURS)
         with open(os.path.join(out, fname), "w", encoding="utf-8") as f:
             f.write(page(title, desc, BASE + fname, body, cr_ld))
         urls.append(BASE + fname)
@@ -769,17 +908,21 @@ def render(jobs, out):
         cf = cat_file(cat)
         list_page(cf, "%sのお仕事" % cat.replace("スタッフ", ""), CAT_INFO[cat], bycat[cat], cat,
                   "%sの求人（%d件）寮付きあり｜京栄センター" % (cat, len(bycat[cat])),
-                  "%sの求人%d件。寮付きのお仕事を中心に全国から掲載。ご紹介は無料です。" % (cat, len(bycat[cat])))
-        cat_links.append('<a href="%s">%s<small>%d件</small></a>' % (cf, e(cat.replace("スタッフ", "")), len(bycat[cat])))
+                  "%sの求人%d件。寮付きのお仕事を中心に全国から掲載。ご紹介は無料です。" % (cat, len(bycat[cat])), cat_pid(cat))
+        cat_links.append('<a href="%s"><img src="%s" alt="" loading="lazy" width="108" height="108"><span>%s<small>%d件</small></span></a>' % (
+            cf, e(cat_img(cat, 108, 108)), e(cat.replace("スタッフ", "")), len(bycat[cat])))
     feat_links = []
+    counts = {}
     for fname, label, lead, fn in FEATURES:
         hit = [j for j in jobs if fn(j)]
         if len(hit) < 3:
             continue
+        fb = [x for x in FEAT_BANNERS if x[0] == fname]
         list_page(fname, "%sのお仕事" % label, lead + "。", hit, label,
                   "%sの工場求人（%d件）｜京栄センター" % (label, len(hit)),
-                  "%sの工場・製造のお仕事%d件。寮付きを中心に全国から掲載。ご紹介は無料です。" % (label, len(hit)))
-        feat_links.append('<a href="%s">%s<small>%s・%d件</small></a>' % (fname, e(label), e(lead), len(hit)))
+                  "%sの工場・製造のお仕事%d件。寮付きを中心に全国から掲載。ご紹介は無料です。" % (label, len(hit)), fb[0][3] if fb else None)
+        feat_links.append('<a href="%s">%s<small>%d件</small></a>' % (fname, e(label), len(hit)))
+        counts[fname] = len(hit)
     pay_links = []
     for fname, label, fn in PAYS:
         hit = [j for j in jobs if fn(j)]
@@ -789,6 +932,36 @@ def render(jobs, out):
                   "%sの工場求人（%d件）｜京栄センター" % (label, len(hit)),
                   "%sの工場・製造のお仕事%d件。寮付きを中心に全国から掲載。ご紹介は無料です。" % (label, len(hit)))
         pay_links.append('<a href="%s">%s<small>%d件</small></a>' % (fname, e(label), len(hit)))
+        counts[fname] = len(hit)
+
+    # 検索用の軽い一覧（search.html とトップの検索ボックスが読む）
+    fkeys = [f[0][:-5] for f in FEATURES]
+    idx = []
+    for j in jobs:
+        fl = [f[0][:-5] for f in FEATURES if f[3](j)] + [k[0][:-5] for k in PAYS if k[2](j)]
+        idx.append([j["id"], PREFS.index(j["pref"]), j["city"], CAT_ORDER.index(j["cat"]) if j["cat"] in CAT_ORDER else len(CAT_ORDER) - 1,
+                    j["shift"], j["hourly"] or 0, j["monthly"] or 0, " ".join(fl), 0 if j.get("nodorm") else 1,
+                    (j.get("emp") or "").split("（")[0]])
+    with open(os.path.join(out, "jobs-index.json"), "w", encoding="utf-8") as f:
+        json.dump({"prefs": PREFS, "cats": CAT_ORDER, "imgs": [CAT_IMG.get(c, CAT_IMG["製造スタッフ"]) for c in CAT_ORDER],
+                   "oubo": OUBO, "jobs": idx}, f, ensure_ascii=False, separators=(",", ":"))
+
+    pref_opts = "".join('<option value="%d">%s（%d）</option>' % (PREFS.index(p), e(p), len(by[p])) for p in PREFS if p in by)
+    cat_opts = "".join('<option value="%d">%s（%d）</option>' % (CAT_ORDER.index(c), e(c.replace("スタッフ", "")), len(bycat[c])) for c in CAT_ORDER if c in bycat)
+    feat_opts = "".join('<option value="%s">%s</option>' % (f[0][:-5], e(f[1])) for f in FEATURES if counts.get(f[0]))
+    pay_opts = "".join('<option value="%s">%s</option>' % (k[0][:-5], e(k[1])) for k in PAYS if counts.get(k[0]))
+    search_box = ('<form class="search" action="%ssearch.html" method="get" id="sbox"><div class="t">お仕事をさがす<span>該当 <b id="scount">%s</b> 件</span></div><div class="g">'
+                  '<div><label>勤務地</label><select name="pref"><option value="">すべて</option>%s</select></div>'
+                  '<div><label>職種</label><select name="cat"><option value="">すべて</option>%s</select></div>'
+                  '<div><label>こだわり</label><select name="f"><option value="">指定なし</option>%s</select></div>'
+                  '<div><label>給与</label><select name="pay"><option value="">指定なし</option>%s</select></div>'
+                  '</div><button type="submit">🔍 この条件でさがす</button></form>')
+    sb_script = ('<script>(function(){var f=document.getElementById("sbox");if(!f)return;var D=null;'
+                 'function c(){if(!D)return;var v=new FormData(f),p=v.get("pref"),k=v.get("cat"),t=v.get("f"),y=v.get("pay"),n=0;'
+                 'D.jobs.forEach(function(j){var fl=" "+j[7]+" ";if(p!==""&&String(j[1])!==p)return;if(k!==""&&String(j[3])!==k)return;'
+                 'if(t&&fl.indexOf(" "+t+" ")<0)return;if(y&&fl.indexOf(" "+y+" ")<0)return;n++});'
+                 'document.getElementById("scount").textContent=n.toLocaleString()}'
+                 'f.addEventListener("change",function(){if(D)c();else fetch(f.action.replace("search.html","jobs-index.json")).then(function(r){return r.json()}).then(function(d){D=d;c()})})})()</script>')
 
     # トップページ
     n_all, n_dorm = len(jobs), sum(1 for j in jobs if not j.get("nodorm"))
@@ -801,29 +974,50 @@ def render(jobs, out):
             regions += '<div class="region"><b>%s</b><div class="tiles sm">%s</div></div>' % (e(rname), links)
     top_oubo = e(OUBO + "?from=top")
     faq_html = "".join("<details><summary>%s</summary><p>%s</p></details>" % (e(q), e(a)) for q, a in FAQ)
+    feat_html = "".join('<a href="%s"><img src="%s" alt="" loading="lazy" width="480" height="300"><i>%s</i><span>%s<small>%s%s</small></span></a>' % (
+        fn, e(img(ph, 480, 300)), e(lab), e(t1), e(t2), "・%d件" % counts[fn] if counts.get(fn) else "")
+        for fn, t1, t2, ph, lab in FEAT_BANNERS if counts.get(fn))
+    chips = "".join('<a href="%s">%s<small>%d</small></a>' % (fn, e(lb), counts[fn]) for fn, lb, *_ in FEATURES + [(k[0], k[1]) for k in PAYS] if counts.get(fn))
+    rank = "".join('<a href="job/%s.html"><img src="%s" alt="" loading="lazy" width="168" height="120"><div class="x"><b>%s</b>%s%s　<span>%s</span></div></a>' % (
+        j["id"], e(cat_img(j["cat"], 168, 120, j["id"])), e(title_of(j)), e(j["pref"]), e(j["city"]), e(pay_line(j))) for j in jobs[:5])
+    newest, seen_c = [], set()
+    for j in sorted(jobs, key=lambda j: (newposted[j["id"]], j["monthly"] or 0), reverse=True):
+        if j["cat"] not in seen_c:
+            newest.append(j); seen_c.add(j["cat"])
+        if len(newest) == 6:
+            break
     body = (
-        '<section class="hero"><h1>寮付き・住み込みの工場のお仕事</h1>'
-        '<p>全国の工場・製造のお仕事を毎日更新。履歴書なしで相談でき、最短で当日・翌日に入寮できます。ご紹介は無料です。</p>'
-        '<div class="stats"><div><b>%s</b>掲載中</div><div><b>%s</b>寮付き</div><div><b>%s</b>寮費無料</div></div>'
-        '<a class="apply" href="%s">LINE・電話で無料相談</a>'
-        '<a class="tel" href="tel:%s">📞 %s<small>%s（通話無料）</small></a></section>'
-        '<div class="card" id="area"><h2>勤務地から探す</h2>%s</div>'
-        '<div class="card"><h2>職種から探す</h2><div class="tiles">%s</div></div>'
-        '<div class="card" id="kodawari"><h2>こだわり条件から探す</h2><div class="tiles">%s</div></div>'
-        '<div class="card"><h2>給与から探す</h2><div class="tiles">%s</div></div>'
-        '<div class="card"><h2>京栄センターのサポート</h2><ul class="sup2">%s</ul></div>'
-        '<h2>月収の高いお仕事</h2><div class="list">%s</div><a class="more" href="k-m35.html">月収35万円以上のお仕事をすべて見る</a>'
-        '<div class="card" id="flow"><h2>相談から入寮までの流れ</h2><ol class="steps">%s</ol><a class="apply" href="%s">まずは無料で相談する</a></div>'
-        '<div class="card" id="faq"><h2>よくある質問</h2>%s</div>'
-        '<div class="card co"><h2>会社紹介</h2><dl><dt>会社名</dt><dd>株式会社京栄センター</dd><dt>本社</dt><dd>%s</dd>'
+        '<section class="hero"><img src="%s" alt="" width="1600" height="900" fetchpriority="high"><div class="in">'
+        '<span class="kicker">履歴書なし・最短当日入寮</span>'
+        '<h1>寮付きで、<em>すぐ働ける。</em><br>工場のお仕事探しなら京栄センター</h1>'
+        '<p>全国の寮付き・住み込みの工場求人を毎日更新。赴任の交通費も、携帯代も会社負担。ご紹介は無料です。</p>'
+        '<div class="badges"><span>掲載 %s件</span><span>寮付き %s件</span><span>寮費無料 %s件</span></div>%s</div></section>'
+        '<section class="sec"><h2>人気の条件</h2><div class="chips">%s</div></section>'
+        '<section class="sec" id="feat"><h2>特集から探す</h2><div class="feat">%s</div></section>'
+        '<section class="sec"><h2>月収ランキング</h2><p class="lead">いま掲載中のお仕事で、月収例が高い順</p><div class="rank">%s</div>'
+        '<a class="more" href="k-m35.html">月収35万円以上のお仕事をもっと見る</a></section>'
+        '<section class="sec"><h2>新着のお仕事</h2><div class="jobs">%s</div><a class="more" href="search.html">すべてのお仕事を見る</a></section>'
+        '<section class="sec" id="area"><h2>勤務地から探す</h2><div class="card" style="margin-top:0">%s</div></section>'
+        '<section class="sec"><h2>職種から探す</h2><div class="cats">%s</div></section>'
+        '<section class="sec" id="kodawari"><h2>こだわり条件・給与から探す</h2><div class="tiles">%s%s</div></section>'
+        '<section class="sec"><h2>京栄センターが選ばれる3つの理由</h2><div class="why">'
+        '<div><img src="%s" alt="" loading="lazy" width="640" height="360"><b><em>理由 01</em>寮は個室・家具家電付き</b><p>敷金・礼金・引っ越し代は0円。最短で当日・翌日に入寮できるので、身ひとつで新生活を始められます。</p></div>'
+        '<div><img src="%s" alt="" loading="lazy" width="640" height="360"><b><em>理由 02</em>働き始めるまでの費用は会社負担</b><p>赴任の交通費や荷物の送料、携帯代まで京栄センターが負担。日払い・前払いができるお仕事もあります。</p></div>'
+        '<div><img src="%s" alt="" loading="lazy" width="640" height="360"><b><em>理由 03</em>履歴書なし、相談は1分</b><p>6つの質問に答えるだけで、担当者がLINEまたはお電話でご案内。携帯が止まっている方の手続きもサポートします。</p></div>'
+        '</div></section>'
+        '<section class="sec" id="flow"><h2>相談から入寮までの流れ</h2><ol class="steps">%s</ol></section>'
+        '<div class="bigcta"><h2>まずは気軽に相談してみませんか？</h2><p>履歴書なし・6つの質問に答えるだけ。ご紹介は無料です。</p>'
+        '<a class="apply" href="%s">LINEで無料相談する</a><a class="tel" href="tel:%s">📞 %s<small>%s（通話無料）</small></a></div>'
+        '<section class="sec" id="faq"><h2>よくある質問</h2><div class="card" style="margin-top:0">%s</div></section>'
+        '<section class="sec"><h2>会社紹介</h2><div class="card co" style="margin-top:0"><dl><dt>会社名</dt><dd>株式会社京栄センター</dd><dt>本社</dt><dd>%s</dd>'
         '<dt>拠点</dt><dd>%s</dd><dt>事業内容</dt><dd>製造系の人材サービス（有料職業紹介）</dd>'
-        '<dt>許可番号</dt><dd>有料職業紹介事業 23-ユ-301956</dd><dt>電話</dt><dd>%s（%s）</dd></dl></div>'
-        '<div class="dock"><a class="apply" href="%s">LINE・電話で無料相談</a></div>'
-    ) % ("{:,}".format(n_all), "{:,}".format(n_dorm), "{:,}".format(n_free), top_oubo, TEL.replace("-", ""), TEL, TEL_HOURS,
-         regions, "".join(cat_links), "".join(feat_links), "".join(pay_links),
-         "".join("<li>✔ %s</li>" % e(x) for x in SUPPORT), "".join(item(j) for j in jobs[:20]),
-         "".join("<li><b>%s</b><span>%s</span></li>" % (e(a), e(b)) for a, b in FLOW), top_oubo, faq_html,
-         e(HQ), e(OFFICES), TEL, TEL_HOURS, top_oubo)
+        '<dt>許可番号</dt><dd>有料職業紹介事業 23-ユ-301956</dd><dt>電話</dt><dd>%s（%s）</dd></dl></div></section>%s'
+    ) % (e(img(HERO_IMG, 1600, 900)), "{:,}".format(n_all), "{:,}".format(n_dorm), "{:,}".format(n_free),
+         search_box % ("", "{:,}".format(n_all), pref_opts, cat_opts, feat_opts, pay_opts),
+         chips, feat_html, rank, "".join(item(j) for j in newest), regions, "".join(cat_links), "".join(feat_links), "".join(pay_links),
+         e(img(ROOM_IMG, 640, 360)), e(img(MONEY_IMG, 640, 360)), e(img(TEAM_IMG, 640, 360)),
+         "".join("<li><b>%s</b><span>%s</span></li>" % (e(a), e(b)) for a, b in FLOW), top_oubo, TEL.replace("-", ""), TEL, TEL_HOURS,
+         faq_html, e(HQ), e(OFFICES), TEL, TEL_HOURS, sb_script)
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage",
               "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
     org_ld = {"@context": "https://schema.org", "@type": "Organization", "name": "株式会社京栄センター",
@@ -834,6 +1028,37 @@ def render(jobs, out):
         f.write(page("寮付き・住み込みの工場求人｜京栄センター",
                      "寮付き・住み込みの工場・製造のお仕事を全国から%d件掲載。履歴書なしで相談OK、最短当日・翌日入寮。赴任の交通費や携帯の手続きまでサポート。ご紹介は無料です。" % n_all,
                      BASE, body, [faq_ld, org_ld]))
+
+    # 検索ページ（条件で絞り込み。中身は jobs-index.json をブラウザで絞り込む）
+    s_body = ('<div class="lhead"><img src="%s" alt="" width="1040" height="300"><div class="in"><h1>お仕事をさがす</h1>'
+              '<p>勤務地・職種・こだわり・給与を選ぶと、すぐに絞り込めます。</p></div></div>%s'
+              '<p class="res" id="res">読み込み中…</p><div class="jobs" id="list"></div>'
+              '<a class="more" href="#" id="more" style="display:none">もっと見る</a>'
+              '<noscript><p>条件から探す：<a href="./#area">勤務地</a>／<a href="./#kodawari">こだわり条件</a></p></noscript>'
+              '<div class="bigcta"><h2>希望に合うお仕事が見つからないときは</h2><p>担当者が条件に合うお仕事をお探しします。ご紹介は無料です。</p>'
+              '<a class="apply" href="%s">LINEで無料相談する</a></div>') % (
+        e(img(HERO_IMG, 1040, 300)), (search_box % ("", "-", pref_opts, cat_opts, feat_opts, pay_opts)).replace('id="sbox"', 'id="sbox2"'),
+        e(OUBO + "?from=search"))
+    s_script = r"""<script>(function(){var f=document.getElementById("sbox2"),L=document.getElementById("list"),R=document.getElementById("res"),M=document.getElementById("more"),D,hit=[],shown=0;
+var q=new URLSearchParams(location.search);["pref","cat","f","pay"].forEach(function(k){if(q.get(k)!==null)f.elements[k].value=q.get(k)});
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function yen(n){return n.toLocaleString()+"円"}
+function card(j){var cat=D.cats[j[3]],pool=D.imgs[j[3]],sm=0,ph;for(var i=0;i<j[0].length;i++)sm+=j[0].charCodeAt(i);ph="https://images.unsplash.com/photo-"+pool[sm%pool.length]+"?auto=format&fit=crop&w=640&h=320&q=70",fl=" "+j[7]+" ",h="job/"+j[0]+".html";
+var pay=j[5]?"<small>時給</small>"+yen(j[5]):(j[6]?"<small>月収例</small>"+Math.round(j[6]/1e4)+"万円":"");var sub=j[5]&&j[6]?"　月収例"+Math.round(j[6]/1e4)+"万円":"";
+var tg=(fl.indexOf(" t-ryohi ")>=0?'<span class="tag o">寮費無料</span>':"")+(fl.indexOf(" t-iwai ")>=0?'<span class="tag o">入社祝い金あり</span>':"")+(fl.indexOf(" t-mikeiken ")>=0?'<span class="tag">未経験OK</span>':"")+(fl.indexOf(" t-car ")>=0?'<span class="tag">車通勤OK</span>':"")+(j[9]?'<span class="tag">'+esc(j[9])+"</span>":"");
+var tt=cat+"（"+(j[8]?"寮付き":"")+(j[8]&&j[4]?"・":"")+esc(j[4])+"）";if(!j[8]&&!j[4])tt=cat;
+return '<div class="jc"><a class="ph" href="'+h+'"><img src="'+ph+'" alt="" loading="lazy" width="640" height="320">'+(j[8]?"<b>寮付き</b>":"")+'</a><div class="bd"><a class="tt" href="'+h+'">'+esc(tt)+'</a><div class="pay">'+pay+'</div><div class="meta">📍 '+esc(D.prefs[j[1]]+j[2])+(j[4]?"・"+esc(j[4]):"")+sub+'</div><div class="tags">'+tg+'</div><div class="btns"><a class="d" href="'+h+'">詳しく見る</a><a class="a" href="'+D.oubo+"?from=job_"+j[0]+'">応募する</a></div></div></div>'}
+function show(){var end=Math.min(hit.length,shown+30);L.insertAdjacentHTML("beforeend",hit.slice(shown,end).map(card).join(""));shown=end;M.style.display=shown<hit.length?"block":"none"}
+function run(push){var p=f.elements.pref.value,k=f.elements.cat.value,t=f.elements.f.value,y=f.elements.pay.value;
+hit=D.jobs.filter(function(j){var fl=" "+j[7]+" ";return(p===""||String(j[1])===p)&&(k===""||String(j[3])===k)&&(!t||fl.indexOf(" "+t+" ")>=0)&&(!y||fl.indexOf(" "+y+" ")>=0)});
+document.getElementById("scount").textContent=hit.length.toLocaleString();R.innerHTML="条件に合うお仕事 <b>"+hit.length.toLocaleString()+"</b> 件";L.innerHTML="";shown=0;show();
+if(push){var u=new URLSearchParams();if(p!=="")u.set("pref",p);if(k!=="")u.set("cat",k);if(t)u.set("f",t);if(y)u.set("pay",y);history.replaceState(null,"","?"+u.toString())}}
+f.addEventListener("submit",function(ev){ev.preventDefault();run(true)});f.addEventListener("change",function(){run(true)});M.addEventListener("click",function(ev){ev.preventDefault();show()});
+fetch("jobs-index.json").then(function(r){return r.json()}).then(function(d){D=d;run(false)})})()</script>"""
+    with open(os.path.join(out, "search.html"), "w", encoding="utf-8") as f:
+        f.write(page("寮付きの工場求人をさがす｜京栄センター", "勤務地・職種・こだわり条件・給与から、寮付きの工場・製造のお仕事をさがせます。ご紹介は無料です。",
+                     BASE + "search.html", s_body + s_script))
+    urls.append(BASE + "search.html")
     with open(os.path.join(out, "404.html"), "w", encoding="utf-8") as f:
         f.write(page("この求人は掲載を終了しました｜京栄センター", "この求人は掲載を終了しました。", BASE + "404.html",
                      '<div class="card"><h1>この求人は掲載を終了しました</h1><p>募集が終わったか、内容が変わった可能性があります。</p>'

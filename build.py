@@ -461,6 +461,23 @@ dl{display:grid;grid-template-columns:7em 1fr;gap:8px 12px;margin:0}dt{font-weig
 .list a.item{display:block;background:#fff;border-radius:14px;padding:14px 16px;margin:10px 0;text-decoration:none;color:var(--ink);box-shadow:0 3px 12px rgba(16,42,60,.06)}
 .list .t{font-weight:800}.list .m{color:var(--accent);font-weight:900}.prefs{display:flex;flex-wrap:wrap;gap:8px}.prefs a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none;font-weight:700;font-size:14px}
 .dock{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);padding:10px 16px;box-shadow:0 -4px 16px rgba(0,0,0,.08)}.dock .apply{margin:0;font-size:16px;padding:12px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header nav{display:flex;gap:14px;font-size:13px}header nav a{font-weight:700;opacity:.92}
+.hero{background:linear-gradient(135deg,#0f6e8c,#1597b8);color:#fff;border-radius:18px;padding:24px 20px;margin:6px 0 14px}
+.hero h1{font-size:24px;margin:0 0 6px}.hero p{margin:0 0 12px;font-size:14.5px;opacity:.95}.hero .apply{margin:12px 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.stats div{background:rgba(255,255,255,.16);border-radius:12px;padding:8px;text-align:center;font-size:12px}
+.stats b{display:block;font-size:20px}.tel{display:block;text-align:center;background:#fff;color:var(--main);font-weight:900;border-radius:14px;padding:12px;text-decoration:none;margin-top:10px}
+.tel small{display:block;font-weight:700;color:var(--sub);font-size:11px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.tiles a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:var(--ink);font-weight:800;font-size:14px}
+.tiles a small{display:block;color:var(--sub);font-weight:700;font-size:12px}.region{margin:10px 0}.region b{display:block;font-size:13px;color:var(--sub);margin-bottom:4px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}.steps li{counter-increment:s;position:relative;padding:0 0 14px 44px}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+.steps b{display:block}.steps span{font-size:14px;color:var(--sub)}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{font-weight:800;cursor:pointer}details p{margin:8px 0 0;font-size:14.5px}
+.crumbs{font-size:12px;color:var(--sub);margin:4px 0 8px}.crumbs a{color:var(--sub)}
+.sup2{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0;list-style:none;margin:0}.sup2 li{background:var(--soft);border-radius:12px;padding:10px;font-size:13.5px;font-weight:700}
+.co dl{grid-template-columns:6em 1fr}.tiles.sm{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}.tiles.sm a{padding:8px 10px}
+.card .tel{background:var(--soft);border:1px solid var(--line)}.more{display:block;text-align:center;font-weight:800;margin:6px 0}
 """
 # 職種の説明。求人ごとの事実ではなく、その職種で一般的な内容だけを書く
 CAT_INFO = {
@@ -522,6 +539,70 @@ FOOT = ("<footer>株式会社京栄センター（有料職業紹介事業 許�
         "掲載内容は毎日更新しています。募集が終了した求人は掲載を終了します。</footer>")
 e = html.escape
 
+TEL = "0120-938-046"
+TEL_HOURS = "平日 9:30〜17:00"
+OFFICES = "本社（名古屋）・大阪・福岡・新宿・宇都宮・浜松・広島"
+HQ = "愛知県名古屋市中村区名駅4丁目14-8"
+FLOW = [("かんたん相談フォーム", "6つの質問に答えるだけ。履歴書はいりません。"),
+        ("担当者からご連絡", "LINEまたはお電話で、希望の条件をうかがいます。"),
+        ("お仕事を決める", "条件に合うお仕事をご案内。紹介先の会社名もここでお伝えします。"),
+        ("入寮・お仕事スタート", "最短で当日・翌日に入寮できます。赴任の交通費も京栄センターが負担します。")]
+FAQ = [("お金はかかりますか？", "ご紹介は無料です。就業にかかる費用は京栄センターが負担します。求職者の方から手数料をいただくことはありません。"),
+       ("履歴書は必要ですか？", "履歴書なしで応募できます。かんたん相談フォームの6つの質問に答えるだけで大丈夫です。"),
+       ("いつから寮に入れますか？", "最短で当日・翌日に入寮できます。くわしい日程は担当者と相談して決めます。"),
+       ("寮はどんな部屋ですか？", "寮は個室で、家具・家電付きです。敷金・礼金・引っ越し代は0円です。家賃や広さは求人ごとにちがうので、各求人の「寮」の欄をご確認ください。"),
+       ("携帯が止まっていても応募できますか？", "応募できます。携帯代は会社負担で、止まっている方の手続きもサポートします。"),
+       ("手持ちのお金が少なくても大丈夫ですか？", "日払い・前払いができるお仕事もあります。赴任の交通費や荷物の送料も京栄センターが負担します。"),
+       ("紹介先の会社名はわかりますか？", "ご相談のあとに、担当者からお伝えします。")]
+REGIONS = [("北海道・東北", PREFS[0:7]), ("関東", PREFS[7:14]), ("甲信越・北陸", PREFS[14:20]),
+           ("東海", PREFS[20:24]), ("近畿", PREFS[24:30]), ("中国・四国", PREFS[30:39]), ("九州・沖縄", PREFS[39:47])]
+
+
+def _hol(j):
+    return bool(re.search(r"土日(祝)?休|完全週休2日", j.get("holiday") or ""))
+
+
+# こだわり条件の一覧ページ（ファイル名, 見出し, 一言, 条件）。データで判定できるものだけ
+FEATURES = [
+    ("t-ryohi.html", "寮費無料", "寮費0円で、そのぶんしっかり貯められる", lambda j: "寮費無料" in j["tags"]),
+    ("t-iwai.html", "入社祝い金あり", "入社後に祝い金がもらえる", lambda j: "入社祝い金あり" in j["tags"]),
+    ("t-mikeiken.html", "未経験OK", "工場が初めてでも始めやすい", lambda j: "未経験OK" in j["tags"]),
+    ("t-car.html", "車通勤OK", "マイカーで通える", lambda j: "車通勤OK" in j["tags"]),
+    ("t-donichi.html", "土日休み", "土日がお休みのお仕事", _hol),
+    ("t-seishain.html", "正社員・無期雇用", "期間の定めなく長く働ける", lambda j: j.get("etype") == "FULL_TIME"),
+    ("t-nikkin.html", "日勤のみ", "夜勤なし・生活リズムを整えやすい", lambda j: (j["shift"] or "") in ("日勤", "昼専")),
+    ("t-yakin.html", "夜勤専属", "夜勤手当でしっかり稼ぐ", lambda j: (j["shift"] or "") == "夜勤"),
+    ("t-2kotai.html", "2交替", "日勤と夜勤を交互に", lambda j: (j["shift"] or "").startswith("2交替")),
+    ("t-3kotai.html", "3交替", "深夜手当で高収入をねらう", lambda j: (j["shift"] or "").startswith("3交替")),
+]
+PAYS = [
+    ("k-m40.html", "月収40万円以上", lambda j: (j["monthly"] or 0) >= 400000),
+    ("k-m35.html", "月収35万円以上", lambda j: (j["monthly"] or 0) >= 350000),
+    ("k-m30.html", "月収30万円以上", lambda j: (j["monthly"] or 0) >= 300000),
+    ("k-h2000.html", "時給2,000円以上", lambda j: (j["hourly"] or 0) >= 2000),
+    ("k-h1800.html", "時給1,800円以上", lambda j: (j["hourly"] or 0) >= 1800),
+    ("k-h1500.html", "時給1,500円以上", lambda j: (j["hourly"] or 0) >= 1500),
+]
+CAT_ORDER = list(CAT_INFO.keys())
+
+
+def cat_file(cat):
+    return "c%02d.html" % (CAT_ORDER.index(cat) + 1) if cat in CAT_ORDER else ""
+
+
+def crumbs(items, prefix=""):
+    """パンくず（画面表示とGoogle向けデータ）。items: [(名前, ページ名 or None)]"""
+    html_ = '<nav class="crumbs"><a href="%s./">トップ</a>' % prefix
+    ld = {"@context": "https://schema.org", "@type": "BreadcrumbList",
+          "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": BASE}]}
+    for i, (name, href) in enumerate(items, 2):
+        html_ += " › " + ('<a href="%s%s">%s</a>' % (prefix, href, e(name)) if href else e(name))
+        el = {"@type": "ListItem", "position": i, "name": name}
+        if href:
+            el["item"] = BASE + href
+        ld["itemListElement"].append(el)
+    return html_ + "</nav>", ld
+
 
 def yen(n):
     return "{:,}円".format(n)
@@ -547,14 +628,15 @@ def pay_line(j):
 
 def page(title, desc, canon, body, ld=None, head_link="./", site="京栄センター 寮付きのお仕事"):
     ldtag = ""
-    if ld:
-        ldtag = '<script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
+    for one in (ld if isinstance(ld, list) else [ld] if ld else []):
+        ldtag += '<script type="application/ld+json">%s</script>' % json.dumps(one, ensure_ascii=False).replace("</", "<\\/")
     return ('<!doctype html><html lang="ja"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             "<title>%s</title><meta name=\"description\" content=\"%s\"><link rel=\"canonical\" href=\"%s\">%s"
             '<link rel="stylesheet" href="%sstyle.css"></head><body>'
-            '<header><a href="%s">%s</a></header><main class="wrap">%s</main>%s</body></html>'
-            ) % (e(title), e(desc), e(canon), ldtag, head_link, head_link, e(site), body, FOOT)
+            '<header><a href="%s">%s</a><nav><a href="%s#area">勤務地</a><a href="%s#kodawari">こだわり</a>'
+            '<a href="%s#flow">流れ</a><a href="%s#faq">よくある質問</a></nav></header><main class="wrap">%s</main>%s</body></html>'
+            ) % (e(title), e(desc), e(canon), ldtag, head_link, head_link, e(site), head_link, head_link, head_link, head_link, body, FOOT)
 
 
 def item(j, prefix=""):
@@ -565,7 +647,7 @@ def item(j, prefix=""):
                  e(title_of(j)), e(pay_line(j)), tags)
 
 
-def job_page(j, posted):
+def job_page(j, posted, related=()):
     t = title_of(j)
     pc = "p%02d.html" % (PREFS.index(j["pref"]) + 1)
     url = BASE + "job/%s.html" % j["id"]
@@ -600,7 +682,14 @@ def job_page(j, posted):
                      ("寮", "dorm"), ("特典", "bonus")):
         if j.get(k):
             dl += "<dt>%s</dt><dd>%s</dd>" % (label, e(j[k]))
-    body = (
+    cf = cat_file(j["cat"])
+    cr_html, cr_ld = crumbs([(j["pref"], pc)] + ([(j["cat"], cf)] if cf else []) + [(t, None)], "../")
+    rel = ""
+    if related:
+        rel = '<div class="card"><h2>%sの似ているお仕事</h2><div class="list">%s</div>%s</div>' % (
+            e(j["pref"]), "".join(item(r, "../") for r in related),
+            '<a class="more" href="../%s">%sの求人をもっと見る</a>' % (cf, e(j["cat"])) if cf else "")
+    body = cr_html + (
         '<div class="card"><div class="loc">📍 %s%s</div><h1>%s</h1><div class="tags">%s</div><div class="pay">%s</div>'
         '<a class="apply" href="%s">この求人について相談する（無料）</a>'
         '<p class="note">6つの質問に答えると、担当者がLINEまたはお電話でご案内します。</p></div>'
@@ -611,16 +700,17 @@ def job_page(j, posted):
         '<div class="card"><h2>京栄センターについて</h2><p>%s赴任の交通費、荷物の送料、'
         '携帯が止まっている方の手続きなど、働き始めるまでをまとめてサポートします。紹介先の会社名は、ご相談のあとに担当者からお伝えします。</p>'
         '<p><a href="../%s">%sのほかの%sを見る</a></p></div>'
+        '%s<div class="card"><h2>電話でも相談できます</h2><a class="tel" href="tel:%s">📞 %s<small>%s（通話無料）</small></a></div>'
         '<div class="dock"><a class="apply" href="%s">LINE・電話で無料相談</a></div>'
     ) % (e(j["pref"]), e(j["city"]), e(t), tags, pay, e(apply_url), e(j["job"]),
          "".join("<p>%s</p>" % e(x) for x in about), dl,
          "".join("<li>%s</li>" % e(x) for x in support),
          "工場・製造のお仕事をご紹介している職業紹介会社です。" if j.get("nodorm") else "寮付きのお仕事専門の職業紹介会社です。",
-         pc, e(j["pref"]), "求人" if j.get("nodorm") else "寮付き求人", e(apply_url))
+         pc, e(j["pref"]), "求人" if j.get("nodorm") else "寮付き求人", rel, TEL.replace("-", ""), TEL, TEL_HOURS, e(apply_url))
     nd = j.get("nodorm")
     title = "%s｜%s%s｜%s%s｜京栄センター" % (t, j["pref"], j["city"], pay_line(j).split("／")[0], "" if nd else " 寮付き")
     desc = "%s%sの%s。%s。%sご紹介は無料です。" % (j["pref"], j["city"], t, pay_line(j).replace("／", "、"), "" if nd else "寮付き。")
-    return page(title, desc, url, body, ld, "../", "京栄センター お仕事紹介" if nd else "京栄センター 寮付きのお仕事")
+    return page(title, desc, url, body, [ld, cr_ld], "../", "京栄センター お仕事紹介" if nd else "京栄センター 寮付きのお仕事")
 
 
 def render(jobs, out):
@@ -636,35 +726,114 @@ def render(jobs, out):
     newposted = {}
     jobs = [j for j in jobs if not j.get("hide")]
     jobs.sort(key=lambda j: -(j["monthly"] or (j["hourly"] or 0) * 168))
-    for j in jobs:
-        d = posted.get(j["id"]) or TODAY.isoformat()
-        newposted[j["id"]] = d
-        with open(os.path.join(out, "job", j["id"] + ".html"), "w", encoding="utf-8") as f:
-            f.write(job_page(j, d))
     by = {}
     for j in jobs:
         by.setdefault(j["pref"], []).append(j)
+    for j in jobs:
+        d = posted.get(j["id"]) or TODAY.isoformat()
+        newposted[j["id"]] = d
+        related = [r for r in by[j["pref"]] if r["cat"] == j["cat"] and r["id"] != j["id"]][:4]
+        if len(related) < 4:
+            related += [r for r in by[j["pref"]] if r["id"] != j["id"] and r not in related][:4 - len(related)]
+        with open(os.path.join(out, "job", j["id"] + ".html"), "w", encoding="utf-8") as f:
+            f.write(job_page(j, d, related))
     urls = [BASE]
+
+    def list_page(fname, h1, lead, items_, crumb_name, title, desc):
+        cr_html, cr_ld = crumbs([(crumb_name, None)])
+        nd_n = sum(1 for j in items_ if not j.get("nodorm"))
+        body = cr_html + ('<h1>%s（%d件）</h1><p>%s うち寮付きは%d件です。給与の高い順に並んでいます。</p>'
+                          '<div class="list">%s</div>'
+                          '<div class="card"><h2>気になるお仕事が見つかったら</h2><p>履歴書なし・6つの質問に答えるだけで、担当者がLINEまたはお電話でご案内します。ご紹介は無料です。</p>'
+                          '<a class="apply" href="%s">無料で相談する</a></div>'
+                          '<p><a href="./">トップへもどる</a>　<a href="./#kodawari">ほかの条件で探す</a></p>') % (
+            e(h1), len(items_), e(lead), nd_n, "".join(item(j) for j in items_), e(OUBO + "?from=" + fname[:-5]))
+        with open(os.path.join(out, fname), "w", encoding="utf-8") as f:
+            f.write(page(title, desc, BASE + fname, body, cr_ld))
+        urls.append(BASE + fname)
+
     for p in PREFS:
         if p not in by:
             continue
         pc = "p%02d.html" % (PREFS.index(p) + 1)
-        nd_n = sum(1 for j in by[p] if not j.get("nodorm"))
-        body = '<h1>%sの工場・製造のお仕事（%d件）</h1><p>うち寮付きは%d件です。</p><div class="list">%s</div><p><a href="./">ほかの都道府県を見る</a></p>' % (
-            e(p), len(by[p]), nd_n, "".join(item(j) for j in by[p]))
-        with open(os.path.join(out, pc), "w", encoding="utf-8") as f:
-            f.write(page("%sの工場・製造の求人（%d件）｜京栄センター" % (p, len(by[p])),
-                         "%sの工場・倉庫のお仕事%d件。寮付きのお仕事を中心に掲載。ご紹介は無料です。" % (p, len(by[p])),
-                         BASE + pc, body))
-        urls.append(BASE + pc)
-    prefs = "".join('<a href="p%02d.html">%s（%d）</a>' % (PREFS.index(p) + 1, e(p), len(by[p])) for p in PREFS if p in by)
-    body = ('<h1>寮付きのお仕事を探す</h1><p>全国の工場・製造のお仕事を%d件掲載しています（うち寮付き%d件）。ご紹介は無料です。</p>'
-            '<div class="card"><h2>都道府県から探す</h2><div class="prefs">%s</div></div>'
-            '<h2>月収の高いお仕事</h2><div class="list">%s</div>') % (
-                len(jobs), sum(1 for j in jobs if not j.get("nodorm")), prefs, "".join(item(j) for j in jobs[:80]))
+        list_page(pc, "%sの工場・製造のお仕事" % p, "%sで募集中の工場・倉庫のお仕事です。" % p, by[p], p,
+                  "%sの工場・製造の求人（%d件）｜京栄センター" % (p, len(by[p])),
+                  "%sの工場・倉庫のお仕事%d件。寮付きのお仕事を中心に掲載。ご紹介は無料です。" % (p, len(by[p])))
+    bycat = {}
+    for j in jobs:
+        bycat.setdefault(j["cat"], []).append(j)
+    cat_links = []
+    for cat in CAT_ORDER:
+        if cat not in bycat:
+            continue
+        cf = cat_file(cat)
+        list_page(cf, "%sのお仕事" % cat.replace("スタッフ", ""), CAT_INFO[cat], bycat[cat], cat,
+                  "%sの求人（%d件）寮付きあり｜京栄センター" % (cat, len(bycat[cat])),
+                  "%sの求人%d件。寮付きのお仕事を中心に全国から掲載。ご紹介は無料です。" % (cat, len(bycat[cat])))
+        cat_links.append('<a href="%s">%s<small>%d件</small></a>' % (cf, e(cat.replace("スタッフ", "")), len(bycat[cat])))
+    feat_links = []
+    for fname, label, lead, fn in FEATURES:
+        hit = [j for j in jobs if fn(j)]
+        if len(hit) < 3:
+            continue
+        list_page(fname, "%sのお仕事" % label, lead + "。", hit, label,
+                  "%sの工場求人（%d件）｜京栄センター" % (label, len(hit)),
+                  "%sの工場・製造のお仕事%d件。寮付きを中心に全国から掲載。ご紹介は無料です。" % (label, len(hit)))
+        feat_links.append('<a href="%s">%s<small>%s・%d件</small></a>' % (fname, e(label), e(lead), len(hit)))
+    pay_links = []
+    for fname, label, fn in PAYS:
+        hit = [j for j in jobs if fn(j)]
+        if len(hit) < 3:
+            continue
+        list_page(fname, "%sのお仕事" % label, "%sの工場・製造のお仕事です。" % label, hit, label,
+                  "%sの工場求人（%d件）｜京栄センター" % (label, len(hit)),
+                  "%sの工場・製造のお仕事%d件。寮付きを中心に全国から掲載。ご紹介は無料です。" % (label, len(hit)))
+        pay_links.append('<a href="%s">%s<small>%d件</small></a>' % (fname, e(label), len(hit)))
+
+    # トップページ
+    n_all, n_dorm = len(jobs), sum(1 for j in jobs if not j.get("nodorm"))
+    n_free = sum(1 for j in jobs if "寮費無料" in j["tags"])
+    regions = ""
+    for rname, plist in REGIONS:
+        links = "".join('<a href="p%02d.html">%s<small>%d件</small></a>' % (PREFS.index(p) + 1, e(p if p == "北海道" else p[:-1]), len(by[p]))
+                        for p in plist if p in by)
+        if links:
+            regions += '<div class="region"><b>%s</b><div class="tiles sm">%s</div></div>' % (e(rname), links)
+    top_oubo = e(OUBO + "?from=top")
+    faq_html = "".join("<details><summary>%s</summary><p>%s</p></details>" % (e(q), e(a)) for q, a in FAQ)
+    body = (
+        '<section class="hero"><h1>寮付き・住み込みの工場のお仕事</h1>'
+        '<p>全国の工場・製造のお仕事を毎日更新。履歴書なしで相談でき、最短で当日・翌日に入寮できます。ご紹介は無料です。</p>'
+        '<div class="stats"><div><b>%s</b>掲載中</div><div><b>%s</b>寮付き</div><div><b>%s</b>寮費無料</div></div>'
+        '<a class="apply" href="%s">LINE・電話で無料相談</a>'
+        '<a class="tel" href="tel:%s">📞 %s<small>%s（通話無料）</small></a></section>'
+        '<div class="card" id="area"><h2>勤務地から探す</h2>%s</div>'
+        '<div class="card"><h2>職種から探す</h2><div class="tiles">%s</div></div>'
+        '<div class="card" id="kodawari"><h2>こだわり条件から探す</h2><div class="tiles">%s</div></div>'
+        '<div class="card"><h2>給与から探す</h2><div class="tiles">%s</div></div>'
+        '<div class="card"><h2>京栄センターのサポート</h2><ul class="sup2">%s</ul></div>'
+        '<h2>月収の高いお仕事</h2><div class="list">%s</div><a class="more" href="k-m35.html">月収35万円以上のお仕事をすべて見る</a>'
+        '<div class="card" id="flow"><h2>相談から入寮までの流れ</h2><ol class="steps">%s</ol><a class="apply" href="%s">まずは無料で相談する</a></div>'
+        '<div class="card" id="faq"><h2>よくある質問</h2>%s</div>'
+        '<div class="card co"><h2>会社紹介</h2><dl><dt>会社名</dt><dd>株式会社京栄センター</dd><dt>本社</dt><dd>%s</dd>'
+        '<dt>拠点</dt><dd>%s</dd><dt>事業内容</dt><dd>製造系の人材サービス（有料職業紹介）</dd>'
+        '<dt>許可番号</dt><dd>有料職業紹介事業 23-ユ-301956</dd><dt>電話</dt><dd>%s（%s）</dd></dl></div>'
+        '<div class="dock"><a class="apply" href="%s">LINE・電話で無料相談</a></div>'
+    ) % ("{:,}".format(n_all), "{:,}".format(n_dorm), "{:,}".format(n_free), top_oubo, TEL.replace("-", ""), TEL, TEL_HOURS,
+         regions, "".join(cat_links), "".join(feat_links), "".join(pay_links),
+         "".join("<li>✔ %s</li>" % e(x) for x in SUPPORT), "".join(item(j) for j in jobs[:20]),
+         "".join("<li><b>%s</b><span>%s</span></li>" % (e(a), e(b)) for a, b in FLOW), top_oubo, faq_html,
+         e(HQ), e(OFFICES), TEL, TEL_HOURS, top_oubo)
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+              "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
+    org_ld = {"@context": "https://schema.org", "@type": "Organization", "name": "株式会社京栄センター",
+              "url": "https://kyoeicenter.com/", "telephone": "+81-120-938-046",
+              "address": {"@type": "PostalAddress", "streetAddress": "名駅4丁目14-8", "addressLocality": "名古屋市中村区",
+                          "addressRegion": "愛知県", "addressCountry": "JP"}}
     with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
-        f.write(page("寮付きのお仕事を探す｜京栄センター",
-                     "寮付きを中心に、全国の工場・製造のお仕事を%d件掲載。赴任の交通費や携帯の手続きまでサポート。ご紹介は無料です。" % len(jobs), BASE, body))
+        f.write(page("寮付き・住み込みの工場求人｜京栄センター",
+                     "寮付き・住み込みの工場・製造のお仕事を全国から%d件掲載。履歴書なしで相談OK、最短当日・翌日入寮。赴任の交通費や携帯の手続きまでサポート。ご紹介は無料です。" % n_all,
+                     BASE, body, [faq_ld, org_ld]))
     with open(os.path.join(out, "404.html"), "w", encoding="utf-8") as f:
         f.write(page("この求人は掲載を終了しました｜京栄センター", "この求人は掲載を終了しました。", BASE + "404.html",
                      '<div class="card"><h1>この求人は掲載を終了しました</h1><p>募集が終わったか、内容が変わった可能性があります。</p>'

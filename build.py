@@ -467,8 +467,7 @@ h1{font-size:23px;line-height:1.45;margin:6px 0 10px}h2{font-size:19px;margin:0 
 .hero h1{font-size:clamp(26px,4.6vw,40px);line-height:1.32;margin:0 0 10px}.hero h1 em{font-style:normal;color:#ffd166}.hero h1 span{display:inline-block}
 .hero p{margin:0 0 14px;font-size:15px;opacity:.95}
 @media(max-width:760px){.hero .in{grid-template-columns:1fr;gap:16px;padding:16px 16px 22px}.hero .pic{order:0}
-.hero .pic img{aspect-ratio:auto;height:min(112vw,460px);object-position:center 18%;border-radius:22px}.hero .pic .fl{left:10px;right:auto;top:auto;bottom:12px;padding:8px 12px;font-size:12px}.hero .pic .fl b{font-size:18px}
-.hero .pic .fl2{left:auto;bottom:auto;right:10px;top:12px}}
+.hero .pic img{aspect-ratio:auto;height:min(112vw,460px);object-position:center 18%;border-radius:22px}.hero .pic .fl{display:none}}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.badges span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:800}
 .hero .search{margin-top:4px}.hero .search .g{grid-template-columns:1fr 1fr}
 /* 検索ボックス */
@@ -780,7 +779,7 @@ def page(title, desc, canon, body, ld=None, head_link="./", site="京栄セン�
         ldtag += '<script type="application/ld+json">%s</script>' % json.dumps(one, ensure_ascii=False).replace("</", "<\\/")
     dk = ('<div class="dock"><a class="apply" href="%s">LINEで無料相談</a><a class="tl" href="tel:%s">📞 電話</a></div>'
           % (e(OUBO + "?from=dock"), TEL.replace("-", ""))) if dock else ""
-    return ('<!doctype html><html lang="ja"><head><meta charset="utf-8">'
+    return (('<!doctype html><html lang="ja"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             "<title>%s</title><meta name=\"description\" content=\"%s\"><link rel=\"canonical\" href=\"%s\">%s"
             '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:type" content="website">'
@@ -795,7 +794,7 @@ def page(title, desc, canon, body, ld=None, head_link="./", site="京栄セン�
             '<main class="wrap">%s</main>%s%s</body></html>'
             ) % (e(title), e(desc), e(canon), ldtag, e(title), e(desc), e(LPI + "ogp.jpg"), head_link, extra_head,
                  head_link, e(site.replace("京栄センター ", "")), head_link, head_link, head_link, head_link, e(lp_url("", "header")), e(OUBO + "?from=header"),
-                 body, FOOT, dk)
+                 body, FOOT, dk)).replace('style.css">', 'style.css?v=%s">' % hashlib.md5(CSS.encode()).hexdigest()[:8], 1)
 
 
 def item(j, prefix=""):

@@ -616,40 +616,43 @@ e = html.escape
 
 # 写真はUnsplash（無料で商用利用できるライセンス）から直接読み込む
 def img(pid, w=800, h=None):
+    if pid.startswith("http"):  # 京栄LPの画像（日本人のキャラクター）はそのまま使う
+        return pid
     return "https://images.unsplash.com/photo-%s?auto=format&fit=crop&w=%d%s&q=70" % (pid, w, "&h=%d" % h if h else "")
 
 
-CAT_IMG = {  # 職種ごとの写真（複数あるときは求人ごとに振り分けて、同じ写真が並ばないようにする）
-    "半導体関連の製造スタッフ": ["1668600418844-5b3d2e381e10", "1669101283107-b32aab60587a", "1790132882729-3193d4ecc081"],
-    "設備保全・技術スタッフ": ["1581091212991-8891c7d4bd9b", "1615906655593-ad0386982a0f"],
-    "フォークリフト作業スタッフ": ["1532635026-d12867005472", "1714627798569-b3e36d409c4b", "1689942007186-099d175dd491"],
+CAT_IMG = {  # 職種ごとの写真。人が写っていない写真（機械・製品・倉庫）だけを使う
+    "半導体関連の製造スタッフ": ["1675602488512-bdd631490fcb", "1535136104956-115a2cd67fc4"],
+    "設備保全・技術スタッフ": ["1717386255773-a456c611dc4e", "1716191300020-b52dec5b70a8"],
+    "フォークリフト作業スタッフ": ["1714627798569-b3e36d409c4b", "1697163253622-91902b24a271", "1716191299984-a54043cac633"],
     "自動車の組立スタッフ": ["1777642328916-d96fc156f32b", "1567789884554-0b844b597180"],
-    "自動車部品の製造スタッフ": ["1567789884554-0b844b597180", "1696494561079-ddabcbb308e8"],
-    "溶接スタッフ": ["1504328345606-18bbc8c9d7d1", "1646082276009-bb35409086ed"],
+    "自動車部品の製造スタッフ": ["1696494561079-ddabcbb308e8", "1648764172261-c111d98c8e30"],
+    "溶接スタッフ": ["1764114235891-66ff86abaf87", "1713371398484-cc4e4f6a262a"],
     "塗装スタッフ": ["1647427060118-4911c9821b82"],
-    "食品の製造スタッフ": ["1551884170-09fb70a3a2ed", "1663841365334-06805f34af15"],
-    "医薬品・化粧品の製造スタッフ": ["1551884171-004163219904", "1764835711461-117d67799a7d"],
-    "機械オペレーター": ["1598299803204-b73796f43289", "1717386255773-a456c611dc4e", "1787039467622-ddec5c24320c"],
-    "電子部品の製造スタッフ": ["1518770660439-4636190af475", "1517420704952-d9f39e95b43e"],
-    "組立スタッフ": ["1589793463357-5fb813435467", "1652211955967-99c892925469"],
-    "部品の加工スタッフ": ["1528953030358-b0c7de371f1f", "1740209475472-aa7d280f7452", "1713371398485-7bde1bde9def"],
-    "倉庫内の軽作業スタッフ": ["1589792923962-537704632910", "1781559818983-c32838ee3d55", "1689942010216-dc412bb1e7a9"],
-    "検査スタッフ": ["1758873263563-5ba4aa330799", "1700727448575-6f1680cd7d75"],
-    "製造スタッフ": ["1651525670099-f828fb5478a5", "1651525670114-2b8117390b28", "1663841365335-8acab127bf68"],
+    "食品の製造スタッフ": ["1779517935077-ea91ddfaf8e6", "1774887810190-5de1cc9cb06e"],
+    "医薬品・化粧品の製造スタッフ": ["1774887810190-5de1cc9cb06e", "1771678039697-be711cc352e0"],
+    "機械オペレーター": ["1717386255773-a456c611dc4e", "1787039467622-ddec5c24320c", "1740209475472-aa7d280f7452"],
+    "電子部品の製造スタッフ": ["1518770660439-4636190af475", "1517420704952-d9f39e95b43e", "1577962144759-8dec6b55c952"],
+    "組立スタッフ": ["1716191300020-b52dec5b70a8", "1651525670099-f828fb5478a5"],
+    "部品の加工スタッフ": ["1740209475472-aa7d280f7452", "1713371398485-7bde1bde9def", "1666618090858-fbcee636bd3e"],
+    "倉庫内の軽作業スタッフ": ["1689942010216-dc412bb1e7a9", "1740733448722-82e16d3468bb"],
+    "検査スタッフ": ["1758873263563-5ba4aa330799", "1769147339214-076740872485"],
+    "製造スタッフ": ["1651525670099-f828fb5478a5", "1717386255773-1e3037c81788"],
 }
-HERO_IMG = "1773899337978-b8d83bd9b783"   # トップの写真（笑顔の若い女性）
-GIRL_IMGS = ["1758600587815-b654d1405e83", "1773899337975-442ba9358dec", "1768542920419-d4f9c631a1bf",
-             "1772146345330-e35689b58b2d", "1741707039100-f18c73b78f83", "1742203103007-8b79bdede0f8"]
-# 京栄センターのLP（寮付き求人の案内と、9本のストーリー）
-STORIES = [("misaki/", "ひとりで、抱えなくてよかった。", "20代女性", GIRL_IMGS[0]),
-           ("ren/", "ひとこと、送ってみた。", "20代男性", "1652211955967-99c892925469"),
-           ("save/", "1年で、100万円貯めたい。", "貯金したい", "1607863680198-23d4b2565df0"),
-           ("couple/", "ふたりで、行ってもいいですか。", "カップル・夫婦", GIRL_IMGS[3]),
-           ("jikka/", "この家を、出たい。", "19歳・実家を出たい", GIRL_IMGS[1]),
-           ("chiho/", "町を、出てみようと思った。", "地方から", "1589793463357-5fb813435467"),
-           ("norikae/", "前借りを、返すために働いていた。", "前借りの乗り換え", "1581091212991-8891c7d4bd9b"),
-           ("forty/", "まだ、やり直せるのかな。", "40代", "1598299803204-b73796f43289"),
-           ("fifty/", "52歳、もう一度。", "50代", "1758873263563-5ba4aa330799")]
+LPI = "https://kyoei-ryo.netlify.app/"
+CHARA = {k: LPI + v for k, v in {"misaki": "misaki/img/mi_ref.jpg", "ren": "ren/img/ren_ref.jpg", "couple": "couple/img/c_ref.jpg",
+                                  "forty": "forty/img/m_ref.jpg", "save": "save/img/s_ref.jpg", "jikka": "jikka/img/j_ref.jpg",
+                                  "norikae": "norikae/img/n_ref.jpg", "chiho": "chiho/img/g_ref.jpg", "fifty": "fifty/img/f_ref.jpg",
+                                  "manryo": "manryo/img/k_ref.jpg", "keitai": "keitai/img/t_ref.jpg"}.items()}
+HERO_IMG = CHARA["misaki"]   # トップの写真（京栄LPの20代女性のキャラクター）
+GIRL_IMGS = [CHARA["misaki"], CHARA["jikka"], CHARA["couple"], CHARA["save"], CHARA["keitai"], CHARA["ren"]]
+# 京栄センターのLP（寮付き求人の案内と、ストーリー）。写真は各ストーリーの登場人物
+STORIES = [("misaki/", "ひとりで、抱えなくてよかった。", "20代女性"), ("ren/", "ひとこと、送ってみた。", "20代男性"),
+           ("save/", "1年で、100万円貯めたい。", "貯金したい"), ("couple/", "ふたりで、行ってもいいですか。", "カップル・夫婦"),
+           ("jikka/", "この家を、出たい。", "19歳・実家を出たい"), ("chiho/", "町を、出てみようと思った。", "地方から"),
+           ("keitai/", "携帯が止まっていても。", "携帯が止まった"), ("manryo/", "寮を出なきゃいけない。", "満了で住まいがない"),
+           ("norikae/", "前借りを、返すために働いていた。", "前借りの乗り換え"), ("forty/", "まだ、やり直せるのかな。", "40代"),
+           ("fifty/", "52歳、もう一度。", "50代")]
 
 
 def lp_url(path="", where="banner"):
@@ -660,10 +663,10 @@ def lp_banner(prefix=""):
     """LPへの大きなバナー（写真＋ひとこと）"""
     return ('<a class="lpb" href="%s"><img src="%s" alt="" loading="lazy" width="900" height="420"><div>'
             '<i>京栄センターの寮付きのお仕事</i><b>身ひとつで、<br>新しい暮らしを始めよう。</b>'
-            '<span>寮・サポート・働き始めるまでの流れを1ページで →</span></div></a>') % (e(lp_url("", "banner_" + ("job" if prefix else "top"))), e(img(GIRL_IMGS[2], 900, 420)))
+            '<span>寮・サポート・働き始めるまでの流れを1ページで →</span></div></a>') % (e(lp_url("", "banner_" + ("job" if prefix else "top"))), e(CHARA["couple"]))
 ROOM_IMG = "1702014859878-5d4743176d28"
 MONEY_IMG = "1607863680198-23d4b2565df0"
-TEAM_IMG = "1652211955967-99c892925469"
+TEAM_IMG = CHARA["ren"]
 
 
 def cat_pid(cat, key=""):
@@ -722,9 +725,9 @@ PAYS = [
 FEAT_BANNERS = [  # (ファイル名, 見出し, 小見出し, 写真, ラベル)
     ("t-ryohi.html", "寮費無料", "家賃0円で貯金が進む", MONEY_IMG, "人気No.1"),
     ("k-m35.html", "月収35万円以上", "しっかり稼ぎたい方へ", "1777642328916-d96fc156f32b", "高収入"),
-    ("t-mikeiken.html", "未経験OK", "工場デビューを応援", "1742203103007-8b79bdede0f8", "はじめての方"),
+    ("t-mikeiken.html", "未経験OK", "工場デビューを応援", CHARA["ren"], "はじめての方"),
     ("t-nikkin.html", "日勤のみ", "夜勤なしで生活リズム◎", "1783990350684-71c38af04a8a", "ムリなく"),
-    ("t-seishain.html", "正社員・無期雇用", "長く安定して働く", "1581091212991-8891c7d4bd9b", "安定"),
+    ("t-seishain.html", "正社員・無期雇用", "長く安定して働く", CHARA["forty"], "安定"),
     ("t-iwai.html", "入社祝い金あり", "入社後にうれしい特典", "1768839721719-c5ed97c1fd58", "特典"),
 ]
 CAT_ORDER = list(CAT_INFO.keys())
@@ -789,7 +792,7 @@ def page(title, desc, canon, body, ld=None, head_link="./", site="京栄セン�
             '<a href="%ssearch.html">求人をさがす</a><a href="%s#feat">特集</a><a href="%s#flow">応募の流れ</a><a href="%s#faq">よくある質問</a><a href="%s">京栄センターとは</a>'
             '<a class="cta" href="%s">無料相談</a></nav></header>'
             '<main class="wrap">%s</main>%s%s</body></html>'
-            ) % (e(title), e(desc), e(canon), ldtag, e(title), e(desc), e(img(HERO_IMG, 1200, 630)), head_link, extra_head,
+            ) % (e(title), e(desc), e(canon), ldtag, e(title), e(desc), e(LPI + "ogp.jpg"), head_link, extra_head,
                  head_link, e(site.replace("京栄センター ", "")), head_link, head_link, head_link, head_link, e(lp_url("", "header")), e(OUBO + "?from=header"),
                  body, FOOT, dk)
 
@@ -1024,7 +1027,7 @@ def render(jobs, out):
         if len(newest) == 6:
             break
     body = (
-        '<section class="hero"><div class="in"><div class="pic"><img src="%s" alt="笑顔で働く女性（イメージ）" width="640" height="800" fetchpriority="high">'
+        '<section class="hero"><div class="in"><div class="pic"><img src="%s" alt="寮付きのお仕事で働く女性（イメージ）" width="640" height="800" fetchpriority="high">'
         '<div class="fl">寮費無料のお仕事<b>%s件</b></div><div class="fl fl2">履歴書<b>なしでOK</b></div></div><div class="txt">'
         '<span class="kicker">最短で当日・翌日に入寮</span>'
         '<h1><span>寮付きで、</span><em><span>すぐ働ける。</span></em><br><span>工場のお仕事探しは</span><span>京栄センター</span></h1>'
@@ -1055,8 +1058,8 @@ def render(jobs, out):
          search_box % ("", "{:,}".format(n_all), pref_opts, cat_opts, feat_opts, pay_opts),
          chips, feat_html, lp_banner(), rank, "".join(item(j) for j in newest), regions, "".join(cat_links), "".join(feat_links), "".join(pay_links),
          "".join('<a href="%s"><img src="%s" alt="" loading="lazy" width="520" height="693"><em>%s</em><span><small>STORY %02d</small>%s</span></a>' % (
-             e(lp_url(pth, "story")), e(img(ph, 520, 693)), e(who), i, e(ttl)) for i, (pth, ttl, who, ph) in enumerate(STORIES, 1)),
-         e(img(ROOM_IMG, 640, 360)), e(img(MONEY_IMG, 640, 360)), e(img(GIRL_IMGS[4], 640, 360)),
+             e(lp_url(pth, "story")), e(CHARA[pth.strip("/")]), e(who), i, e(ttl)) for i, (pth, ttl, who) in enumerate(STORIES, 1)),
+         e(img(ROOM_IMG, 640, 360)), e(img(MONEY_IMG, 640, 360)), e(CHARA["keitai"]),
          "".join("<li><b>%s</b><span>%s</span></li>" % (e(a), e(b)) for a, b in FLOW), top_oubo, TEL.replace("-", ""), TEL, TEL_HOURS,
          faq_html, e(HQ), e(OFFICES), TEL, TEL_HOURS, sb_script)
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage",

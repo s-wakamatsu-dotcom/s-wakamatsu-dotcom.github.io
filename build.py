@@ -460,14 +460,14 @@ h1{font-size:23px;line-height:1.45;margin:6px 0 10px}h2{font-size:19px;margin:0 
 /* ヒーロー */
 .hero{position:relative;margin:0 calc(50% - 50vw);color:#fff;overflow:hidden;background:radial-gradient(circle at 85% 10%,#2cc3e0 0,transparent 45%),linear-gradient(135deg,#0b5f78,#0d7490 45%,#139dbf)}
 .hero .in{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:30px 20px 26px;display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
-.hero .in>*{min-width:0}.hero .pic{position:relative;order:2}.hero .pic img{width:100%;aspect-ratio:4/5;max-height:560px;object-fit:cover;object-position:60% 20%;border-radius:28px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.hero .in>*{min-width:0}.hero .pic{position:relative;order:2}.hero .pic img{width:100%;aspect-ratio:4/5;max-height:560px;object-fit:cover;object-position:50% 30%;border-radius:28px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
 .hero .pic .fl{position:absolute;left:-14px;bottom:22px;background:#fff;color:var(--ink);border-radius:16px;padding:10px 14px;box-shadow:0 10px 30px rgba(0,0,0,.18);font-weight:900;font-size:13px;line-height:1.35}
 .hero .pic .fl b{display:block;color:var(--accent);font-size:22px}.hero .pic .fl2{left:auto;right:-10px;top:22px;bottom:auto}.hero .pic .fl{width:auto;height:auto}
 .hero .kicker{display:inline-block;background:var(--accent);color:#fff;font-weight:900;font-size:12.5px;padding:4px 12px;border-radius:999px;margin-bottom:10px}
 .hero h1{font-size:clamp(26px,4.6vw,40px);line-height:1.32;margin:0 0 10px}.hero h1 em{font-style:normal;color:#ffd166}.hero h1 span{display:inline-block}
 .hero p{margin:0 0 14px;font-size:15px;opacity:.95}
 @media(max-width:760px){.hero .in{grid-template-columns:1fr;gap:16px;padding:16px 16px 22px}.hero .pic{order:0}
-.hero .pic img{aspect-ratio:auto;height:min(112vw,460px);object-position:58% 15%;border-radius:22px}.hero .pic .fl{display:none}}
+.hero .pic img{aspect-ratio:auto;height:min(112vw,460px);object-position:50% 28%;border-radius:22px}.hero .pic .fl{display:none}}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.badges span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:800}
 .hero .search{margin-top:4px}.hero .search .g{grid-template-columns:1fr 1fr}
 /* 検索ボックス */
@@ -645,8 +645,7 @@ CHARA = {k: LPI + v for k, v in {"misaki": "misaki/img/mi_ref.jpg", "ren": "ren/
                                   "norikae": "norikae/img/n_ref.jpg", "chiho": "chiho/img/g_ref.jpg", "fifty": "fifty/img/f_ref.jpg",
                                   "manryo": "manryo/img/k_ref.jpg", "keitai": "keitai/img/t_ref.jpg"}.items()}
 HERO_IMG = "1791011708723-0a044276ec5a"   # 予備（ぱくたその写真が取れなかったとき）
-# トップの写真：ぱくたそ（日本人モデルのフリー素材）「白い服で両手を頬に添えて笑顔でエールを送る女性」
-# https://www.pakutaso.com/20220304070post-39328.html　直リンク禁止のため static/hero.jpg としてサイト内に置いている
+# トップの写真：Geminiで作ったオリジナルのAI画像（実在の人物ではない）。static/hero.jpg
 
 
 def fetch_hero(out):
@@ -1035,7 +1034,7 @@ def render(jobs, out):
         if len(newest) == 6:
             break
     body = (
-        '<section class="hero"><div class="in"><div class="pic"><img src="%s" alt="笑顔で応援する女性（イメージ）" width="640" height="800" fetchpriority="high">'
+        '<section class="hero"><div class="in"><div class="pic"><img src="%s" alt="笑顔で手を振る女性（イメージ・AI画像）" width="640" height="800" fetchpriority="high">'
         '<div class="fl">寮費無料のお仕事<b>%s件</b></div><div class="fl fl2">履歴書<b>なしでOK</b></div></div><div class="txt">'
         '<span class="kicker">最短で当日・翌日に入寮</span>'
         '<h1><span>寮付きで、</span><em><span>すぐ働ける。</span></em><br><span>工場のお仕事探しは</span><span>京栄センター</span></h1>'

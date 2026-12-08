@@ -539,6 +539,17 @@ details p{margin:8px 0 0 22px;font-size:14.5px;color:var(--sub)}
 .lhead .in{position:relative;padding:26px 20px}.lhead h1{margin:0 0 6px;font-size:24px}.lhead p{margin:0;font-size:14px;opacity:.95;max-width:640px}
 .lhead b{display:inline-block;margin-top:10px;background:var(--accent);padding:3px 12px;border-radius:999px;font-size:13px}
 .res{font-weight:900;margin:8px 0}.res b{color:var(--accent);font-size:20px}
+.hero>img{object-position:70% 30%}@media(max-width:640px){.hero>img{object-position:62% 20%;opacity:.45}}
+.lpb{position:relative;display:block;border-radius:20px;overflow:hidden;color:#fff;text-decoration:none;margin:28px 0;min-height:220px;background:#7a3b5c}
+.lpb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right 30%}
+.lpb:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(214,76,120,.92) 0%,rgba(255,138,92,.75) 50%,rgba(255,138,92,0) 85%)}
+.lpb div{position:relative;z-index:1;padding:26px 22px;max-width:520px}.lpb i{font-style:normal;font-size:12.5px;font-weight:900;background:#fff;color:#d64c78;padding:3px 10px;border-radius:999px}
+.lpb b{display:block;font-size:clamp(22px,4.6vw,32px);line-height:1.35;margin:10px 0 8px}.lpb span{font-weight:800;font-size:14px;border-bottom:2px solid #fff}
+.stories{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,260px);gap:12px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory}
+.stories a{scroll-snap-align:start;position:relative;display:block;border-radius:16px;overflow:hidden;aspect-ratio:3/4;color:#fff;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.1)}
+.stories img{width:100%;height:100%;object-fit:cover}.stories a:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(0,0,0,.78))}
+.stories span{position:absolute;left:14px;right:14px;bottom:14px;z-index:1;font-weight:900;font-size:17px;line-height:1.45}.stories small{display:block;font-size:11.5px;font-weight:800;opacity:.9;margin-bottom:4px}
+.stories em{position:absolute;left:12px;top:12px;z-index:1;font-style:normal;font-size:11px;font-weight:900;background:rgba(255,255,255,.92);color:#d64c78;padding:3px 9px;border-radius:999px}
 """
 # 職種の説明。求人ごとの事実ではなく、その職種で一般的な内容だけを書く
 CAT_INFO = {
@@ -623,7 +634,30 @@ CAT_IMG = {  # 職種ごとの写真（複数あるときは求人ごとに振�
     "検査スタッフ": ["1758873263563-5ba4aa330799", "1700727448575-6f1680cd7d75"],
     "製造スタッフ": ["1651525670099-f828fb5478a5", "1651525670114-2b8117390b28", "1663841365335-8acab127bf68"],
 }
-HERO_IMG = "1589793463357-5fb813435467"
+HERO_IMG = "1773899337978-b8d83bd9b783"   # トップの写真（笑顔の若い女性）
+GIRL_IMGS = ["1758600587815-b654d1405e83", "1773899337975-442ba9358dec", "1768542920419-d4f9c631a1bf",
+             "1772146345330-e35689b58b2d", "1741707039100-f18c73b78f83", "1742203103007-8b79bdede0f8"]
+# 京栄センターのLP（寮付き求人の案内と、9本のストーリー）
+STORIES = [("misaki/", "ひとりで、抱えなくてよかった。", "20代女性", GIRL_IMGS[0]),
+           ("ren/", "ひとこと、送ってみた。", "20代男性", "1652211955967-99c892925469"),
+           ("save/", "1年で、100万円貯めたい。", "貯金したい", "1607863680198-23d4b2565df0"),
+           ("couple/", "ふたりで、行ってもいいですか。", "カップル・夫婦", GIRL_IMGS[3]),
+           ("jikka/", "この家を、出たい。", "19歳・実家を出たい", GIRL_IMGS[1]),
+           ("chiho/", "町を、出てみようと思った。", "地方から", "1589793463357-5fb813435467"),
+           ("norikae/", "前借りを、返すために働いていた。", "前借りの乗り換え", "1581091212991-8891c7d4bd9b"),
+           ("forty/", "まだ、やり直せるのかな。", "40代", "1598299803204-b73796f43289"),
+           ("fifty/", "52歳、もう一度。", "50代", "1758873263563-5ba4aa330799")]
+
+
+def lp_url(path="", where="banner"):
+    return LP + path + "?utm_source=jobsite&utm_medium=%s&utm_campaign=%s" % (where, (path.strip("/") or "top"))
+
+
+def lp_banner(prefix=""):
+    """LPへの大きなバナー（写真＋ひとこと）"""
+    return ('<a class="lpb" href="%s"><img src="%s" alt="" loading="lazy" width="900" height="420"><div>'
+            '<i>京栄センターの寮付きのお仕事</i><b>身ひとつで、<br>新しい暮らしを始めよう。</b>'
+            '<span>寮・サポート・働き始めるまでの流れを1ページで →</span></div></a>') % (e(lp_url("", "banner_" + ("job" if prefix else "top"))), e(img(GIRL_IMGS[2], 900, 420)))
 ROOM_IMG = "1702014859878-5d4743176d28"
 MONEY_IMG = "1607863680198-23d4b2565df0"
 TEAM_IMG = "1652211955967-99c892925469"
@@ -685,7 +719,7 @@ PAYS = [
 FEAT_BANNERS = [  # (ファイル名, 見出し, 小見出し, 写真, ラベル)
     ("t-ryohi.html", "寮費無料", "家賃0円で貯金が進む", MONEY_IMG, "人気No.1"),
     ("k-m35.html", "月収35万円以上", "しっかり稼ぎたい方へ", "1777642328916-d96fc156f32b", "高収入"),
-    ("t-mikeiken.html", "未経験OK", "工場デビューを応援", TEAM_IMG, "はじめての方"),
+    ("t-mikeiken.html", "未経験OK", "工場デビューを応援", "1742203103007-8b79bdede0f8", "はじめての方"),
     ("t-nikkin.html", "日勤のみ", "夜勤なしで生活リズム◎", "1783990350684-71c38af04a8a", "ムリなく"),
     ("t-seishain.html", "正社員・無期雇用", "長く安定して働く", "1581091212991-8891c7d4bd9b", "安定"),
     ("t-iwai.html", "入社祝い金あり", "入社後にうれしい特典", "1768839721719-c5ed97c1fd58", "特典"),
@@ -749,11 +783,11 @@ def page(title, desc, canon, body, ld=None, head_link="./", site="京栄セン�
             '<link rel="preconnect" href="https://images.unsplash.com">'
             '<link rel="stylesheet" href="%sstyle.css">%s</head><body>'
             '<header><a class="logo" href="%s">京栄センター<small>%s</small></a><nav>'
-            '<a href="%ssearch.html">求人をさがす</a><a href="%s#feat">特集</a><a href="%s#flow">応募の流れ</a><a href="%s#faq">よくある質問</a>'
+            '<a href="%ssearch.html">求人をさがす</a><a href="%s#feat">特集</a><a href="%s#flow">応募の流れ</a><a href="%s#faq">よくある質問</a><a href="%s">京栄センターとは</a>'
             '<a class="cta" href="%s">無料相談</a></nav></header>'
             '<main class="wrap">%s</main>%s%s</body></html>'
             ) % (e(title), e(desc), e(canon), ldtag, e(title), e(desc), e(img(HERO_IMG, 1200, 630)), head_link, extra_head,
-                 head_link, e(site.replace("京栄センター ", "")), head_link, head_link, head_link, head_link, e(OUBO + "?from=header"),
+                 head_link, e(site.replace("京栄センター ", "")), head_link, head_link, head_link, head_link, e(lp_url("", "header")), e(OUBO + "?from=header"),
                  body, FOOT, dk)
 
 
@@ -833,7 +867,7 @@ def job_page(j, posted, related=()):
         '<div class="card"><h2>京栄センターについて</h2><p>%s赴任の交通費、荷物の送料、'
         '携帯が止まっている方の手続きなど、働き始めるまでをまとめてサポートします。紹介先の会社名は、ご相談のあとに担当者からお伝えします。</p>'
         '<p><a href="../%s">%sのほかの%sを見る</a></p></div>'
-        '<div class="bigcta"><h2>この求人が気になったら</h2><p>応募はかんたん1分。ご紹介は無料です。</p><a class="apply" href="%s">LINEで無料相談する</a></div></div>'
+        '<div class="bigcta"><h2>この求人が気になったら</h2><p>応募はかんたん1分。ご紹介は無料です。</p><a class="apply" href="%s">LINEで無料相談する</a></div>' + lp_banner("../") + '</div>'
         '%s'
     ) % (e(cat_img(j["cat"], 1040, 455, j["id"])), e(j["cat"]), e(j["pref"]), e(j["city"]), e(t), tags, pay, e(apply_url),
          TEL.replace("-", ""), TEL, TEL_HOURS, e(j["job"]),
@@ -884,9 +918,9 @@ def render(jobs, out):
                           '<div class="jobs">%s</div>'
                           '<div class="bigcta"><h2>気になるお仕事が見つかったら</h2><p>履歴書なし・6つの質問に答えるだけ。担当者がLINEまたはお電話でご案内します。ご紹介は無料です。</p>'
                           '<a class="apply" href="%s">LINEで無料相談する</a><a class="tel" href="tel:%s">📞 %s<small>%s（通話無料）</small></a></div>'
-                          '<p><a href="./">トップへもどる</a>　<a href="./#kodawari">ほかの条件で探す</a></p>') % (
+                          '%s<p><a href="./">トップへもどる</a>　<a href="./#kodawari">ほかの条件で探す</a></p>') % (
             e(img(photo, 1040, 300)), e(h1), e(lead), len(items_), nd_n, "".join(item(j) for j in items_),
-            e(OUBO + "?from=" + fname[:-5]), TEL.replace("-", ""), TEL, TEL_HOURS)
+            e(OUBO + "?from=" + fname[:-5]), TEL.replace("-", ""), TEL, TEL_HOURS, lp_banner())
         with open(os.path.join(out, fname), "w", encoding="utf-8") as f:
             f.write(page(title, desc, BASE + fname, body, cr_ld))
         urls.append(BASE + fname)
@@ -994,12 +1028,13 @@ def render(jobs, out):
         '<div class="badges"><span>掲載 %s件</span><span>寮付き %s件</span><span>寮費無料 %s件</span></div>%s</div></section>'
         '<section class="sec"><h2>人気の条件</h2><div class="chips">%s</div></section>'
         '<section class="sec" id="feat"><h2>特集から探す</h2><div class="feat">%s</div></section>'
-        '<section class="sec"><h2>月収ランキング</h2><p class="lead">いま掲載中のお仕事で、月収例が高い順</p><div class="rank">%s</div>'
+        '%s<section class="sec"><h2>月収ランキング</h2><p class="lead">いま掲載中のお仕事で、月収例が高い順</p><div class="rank">%s</div>'
         '<a class="more" href="k-m35.html">月収35万円以上のお仕事をもっと見る</a></section>'
         '<section class="sec"><h2>新着のお仕事</h2><div class="jobs">%s</div><a class="more" href="search.html">すべてのお仕事を見る</a></section>'
         '<section class="sec" id="area"><h2>勤務地から探す</h2><div class="card" style="margin-top:0">%s</div></section>'
         '<section class="sec"><h2>職種から探す</h2><div class="cats">%s</div></section>'
         '<section class="sec" id="kodawari"><h2>こだわり条件・給与から探す</h2><div class="tiles">%s%s</div></section>'
+        '<section class="sec" id="story"><h2>寮で働く、それぞれのストーリー</h2><p class="lead">京栄センターで新しい生活を始めた人たちのお話（イメージ）。横にスクロールできます</p><div class="stories">%s</div></section>'
         '<section class="sec"><h2>京栄センターが選ばれる3つの理由</h2><div class="why">'
         '<div><img src="%s" alt="" loading="lazy" width="640" height="360"><b><em>理由 01</em>寮は個室・家具家電付き</b><p>敷金・礼金・引っ越し代は0円。最短で当日・翌日に入寮できるので、身ひとつで新生活を始められます。</p></div>'
         '<div><img src="%s" alt="" loading="lazy" width="640" height="360"><b><em>理由 02</em>働き始めるまでの費用は会社負担</b><p>赴任の交通費や荷物の送料、携帯代まで京栄センターが負担。日払い・前払いができるお仕事もあります。</p></div>'
@@ -1014,8 +1049,10 @@ def render(jobs, out):
         '<dt>許可番号</dt><dd>有料職業紹介事業 23-ユ-301956</dd><dt>電話</dt><dd>%s（%s）</dd></dl></div></section>%s'
     ) % (e(img(HERO_IMG, 1600, 900)), "{:,}".format(n_all), "{:,}".format(n_dorm), "{:,}".format(n_free),
          search_box % ("", "{:,}".format(n_all), pref_opts, cat_opts, feat_opts, pay_opts),
-         chips, feat_html, rank, "".join(item(j) for j in newest), regions, "".join(cat_links), "".join(feat_links), "".join(pay_links),
-         e(img(ROOM_IMG, 640, 360)), e(img(MONEY_IMG, 640, 360)), e(img(TEAM_IMG, 640, 360)),
+         chips, feat_html, lp_banner(), rank, "".join(item(j) for j in newest), regions, "".join(cat_links), "".join(feat_links), "".join(pay_links),
+         "".join('<a href="%s"><img src="%s" alt="" loading="lazy" width="520" height="693"><em>%s</em><span><small>STORY %02d</small>%s</span></a>' % (
+             e(lp_url(pth, "story")), e(img(ph, 520, 693)), e(who), i, e(ttl)) for i, (pth, ttl, who, ph) in enumerate(STORIES, 1)),
+         e(img(ROOM_IMG, 640, 360)), e(img(MONEY_IMG, 640, 360)), e(img(GIRL_IMGS[4], 640, 360)),
          "".join("<li><b>%s</b><span>%s</span></li>" % (e(a), e(b)) for a, b in FLOW), top_oubo, TEL.replace("-", ""), TEL, TEL_HOURS,
          faq_html, e(HQ), e(OFFICES), TEL, TEL_HOURS, sb_script)
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage",

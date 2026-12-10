@@ -570,7 +570,7 @@ body.home .dock{transform:translateY(130%);transition:transform .3s}body.home.sc
 .stlab{position:absolute;left:22px;top:18px;margin:0;color:#e60023;font:600 30px/1 Oswald,sans-serif;text-align:left}.stlab small{display:block;font-size:12px;letter-spacing:.04em}
 .sth{font-size:clamp(19px,5.4vw,27px);font-weight:900;margin:4px 0 22px;padding-left:46px;line-height:1.35}.sth:before{display:none}.sp{display:none}
 .stgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.stats .pill{background:#f1f0ee;border-radius:999px;font-weight:700;font-size:14px;padding:7px 0;margin:0}
-.stats .num{color:#e60023;font:600 clamp(40px,11.5vw,64px)/1.1 Oswald,sans-serif;margin:16px 0 4px;letter-spacing:-.01em}.stats .num i{font:900 .42em "Zen Kaku Gothic New",sans-serif;font-style:normal;margin-left:2px}
+.stats .num{white-space:nowrap;color:#e60023;font:600 clamp(32px,9.4vw,64px)/1.1 Oswald,sans-serif;margin:16px 0 4px;letter-spacing:-.01em}.stats .num i{font:900 .42em "Zen Kaku Gothic New",sans-serif;font-style:normal;margin-left:2px}
 .stats .asof{font-size:11px;color:var(--sub);margin:0 0 18px}
 .stats .big{margin:8px 0 6px;font-weight:900;display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap}.stats .big span{font-size:clamp(17px,4.6vw,24px)}.stats .big b{color:#e60023;font-size:clamp(22px,6vw,32px)}
 .stats .big strong{color:#e60023;font:600 clamp(70px,20vw,110px)/1 Oswald,sans-serif;margin:0 2px}
@@ -681,18 +681,19 @@ CHARA = {k: LPI + v for k, v in {"misaki": "misaki/img/mi_ref.jpg", "ren": "ren/
                                   "forty": "forty/img/m_ref.jpg", "save": "save/img/s_ref.jpg", "jikka": "jikka/img/j_ref.jpg",
                                   "norikae": "norikae/img/n_ref.jpg", "chiho": "chiho/img/g_ref.jpg", "fifty": "fifty/img/f_ref.jpg",
                                   "manryo": "manryo/img/k_ref.jpg", "keitai": "keitai/img/t_ref.jpg"}.items()}
-# 数値で見る京栄センター（KPIシート「メディア別KPI(全営業所)」通年合計より。FMT数=紹介実績、入社数=入社実績）
-STATS = {"intro": 6375, "hired": 3231, "offer": 4047, "asof": "2026年1月〜12月10日"}
+# 数値で見る京栄センター（外に出す実績の数字は「2020年からの入社実績24,000名以上」「成約率は2024年以降 約50%」で統一。数え方は紹介＝FMT、入社＝成約）
+# 今年の入社数はKPIシート「メディア別KPI(全営業所)」通年合計の入社数
+STATS = {"hired_total": "24,000", "hired_year": 3231, "asof": "2026年1月〜12月10日"}
 
 def stats_html():
-    rate = round(STATS["hired"] * 100 / STATS["offer"])
     return ('<section class="stats"><div class="stbox"><p class="stlab"><small>DATA</small>01</p>'
             '<h2 class="sth">業界最大の数値で見る<br class="sp">京栄センター</h2>'
-            '<div class="stgrid"><div><p class="pill">紹介実績</p><p class="num">{:,}<i>名</i></p><p class="asof">({})</p></div>'
-            '<div><p class="pill">入社実績</p><p class="num">{:,}<i>名</i></p><p class="asof">({})</p></div></div>'
-            '<p class="pill">入社率</p><p class="big"><span>内定〜入社まで</span><b>約</b><strong>{}</strong><b>%</b></p>'
+            '<div class="stgrid"><div><p class="pill">入社実績</p><p class="num">{}<i>名以上</i></p><p class="asof">(2020年から)</p></div>'
+            '<div><p class="pill">今年の入社</p><p class="num">{:,}<i>名</i></p><p class="asof">({})</p></div></div>'
+            '<p class="pill">成約率</p><p class="big"><span>紹介〜入社まで</span><b>約</b><strong>50</strong><b>%</b></p>'
+            '<p class="asof" style="margin-top:-2px">(2024年以降)</p>'
             '<p class="slash">入社までしっかりサポート!!</p></div></section>').format(
-            STATS["intro"], STATS["asof"], STATS["hired"], STATS["asof"], rate)
+            STATS["hired_total"], STATS["hired_year"], STATS["asof"])
 
 HERO_IMG = "1791011708723-0a044276ec5a"   # 予備（ぱくたその写真が取れなかったとき）
 # トップの写真：Geminiで作ったオリジナルのAI画像（実在の人物ではない・青空を見上げる女性）。static/mv.jpg

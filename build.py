@@ -816,7 +816,7 @@ def page(title, desc, canon, body, ld=None, head_link="./", site="京栄セン�
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             "<title>%s</title><meta name=\"description\" content=\"%s\"><link rel=\"canonical\" href=\"%s\">%s"
             '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:type" content="website">'
-            '<meta property="og:image" content="%s"><meta name="theme-color" content="#0d7490">'
+            '<meta property="og:image" content="%s"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0d7490">'
             '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
             '<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Zen+Kurenaido&display=swap" rel="stylesheet">'
             '<link rel="preconnect" href="https://images.unsplash.com">'
@@ -827,7 +827,7 @@ def page(title, desc, canon, body, ld=None, head_link="./", site="京栄セン�
             '<details class="mnav"><summary aria-label="メニュー"><i></i></summary><div><a href="__HL__search.html">求人をさがす</a><a href="__HL__#feat">特集</a>'
             '<a href="__HL__#area">勤務地から探す</a><a href="__HL__#flow">応募の流れ</a><a href="__HL__#faq">よくある質問</a><a href="__LP__">京栄センターとは</a></div></details></header>'
             '<main class="wrap">%s</main>%s%s</body></html>'
-            ) % (e(title), e(desc), e(canon), ldtag, e(title), e(desc), e(LPI + "ogp.jpg"), head_link, extra_head,
+            ) % (e(title), e(desc), e(canon), ldtag, e(title), e(desc), e(BASE + "ogp.jpg"), head_link, extra_head,
                  head_link, e(site.replace("京栄センター ", "")), head_link, head_link, head_link, head_link, e(lp_url("", "header")), e(OUBO + "?from=header"),
                  body, FOOT, dk)).replace("__BODYCLASS__", body_class).replace("__HL__", head_link).replace("__LP__", e(lp_url("", "menu"))).replace('style.css">', 'style.css?v=%s">' % hashlib.md5(CSS.encode()).hexdigest()[:8], 1)
 

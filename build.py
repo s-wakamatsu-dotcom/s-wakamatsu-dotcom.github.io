@@ -542,6 +542,33 @@ details p{margin:8px 0 0 22px;font-size:14.5px;color:var(--sub)}
 .lhead{position:relative;border-radius:20px;overflow:hidden;color:#fff;margin:6px 0 16px;background:#0b4b5e}.lhead img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
 .lhead .in{position:relative;padding:26px 20px}.lhead h1{margin:0 0 6px;font-size:24px}.lhead p{margin:0;font-size:14px;opacity:.95;max-width:640px}
 .lhead b{display:inline-block;margin-top:10px;background:var(--accent);padding:3px 12px;border-radius:999px;font-size:13px}
+/* トップのメインビジュアル（写真いっぱい＋手書きのひとこと） */
+body.home header{position:absolute;left:0;right:0;top:0;background:transparent;border:0;backdrop-filter:none;padding:16px 20px}
+body.home header .logo{color:#fff;font-size:24px;text-shadow:0 2px 10px rgba(0,0,0,.35)}body.home header .logo small{color:#fff;opacity:.95}
+body.home header nav a{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.4)}body.home header nav a:hover{background:rgba(255,255,255,.15)}
+body.home header nav a.cta{background:#e5302a;text-shadow:none}
+.mnav{display:none;position:relative}.mnav summary{list-style:none;width:54px;height:54px;border-radius:50%;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.mnav summary::-webkit-details-marker{display:none}.mnav summary:before{display:none}.mnav summary i,.mnav summary i:before{display:block;width:20px;height:2px;background:#e5302a;position:relative}
+.mnav summary i:before{content:"";position:absolute;top:-7px}.mnav[open] summary i{background:transparent}.mnav[open] summary i:before{top:0;transform:rotate(45deg)}
+.mnav[open] summary i:after{content:"";display:block;width:20px;height:2px;background:#e5302a;transform:rotate(-45deg);position:absolute;top:0}
+.mnav div{position:absolute;right:0;top:62px;background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.2);padding:8px;min-width:200px;z-index:50}
+.mnav div a{display:block;padding:11px 14px;color:var(--ink);font-weight:800;text-decoration:none;border-radius:10px;font-size:15px}.mnav div a:hover{background:var(--soft)}
+@media(max-width:640px){.mnav{display:block}header nav{display:none}header{padding:10px 14px}}
+.mv{position:relative;margin:0 calc(50% - 50vw);height:100svh;min-height:600px;max-height:980px;overflow:hidden;background:linear-gradient(#2f7fc4,#8cc8ef 70%,#cfe8f7)}
+.mv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.mv .hand{position:absolute;left:max(20px,calc(50% - 480px));top:22%;margin:0;font-family:"Zen Kurenaido",cursive;font-weight:400;color:#141414;font-size:clamp(40px,11vw,104px);line-height:1.12;letter-spacing:.02em;text-shadow:0 0 18px rgba(255,255,255,.55);transform:rotate(-4deg)}
+.mv .hand span{display:block;white-space:nowrap}.mv .hand .l2{padding-left:1.2em}
+body.home .dock{transform:translateY(130%);transition:transform .3s}body.home.scrolled .dock{transform:none}
+@media(min-width:761px){.mv img{object-position:60% 50%}.mv .hand{top:26%}}
+.mv .scroll{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);color:#fff;font-size:15px;letter-spacing:.35em;text-align:center;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.mv .scroll i{display:block;width:30px;height:50px;border:2.5px solid #fff;border-radius:16px;margin:0 auto 8px;position:relative}
+.mv .scroll i:after{content:"";position:absolute;left:50%;top:10px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#fff;animation:sc 1.8s infinite}
+@keyframes sc{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+.ctabar{display:grid;grid-template-columns:1fr 1fr;margin:0 calc(50% - 50vw)}.ctabar a{display:flex;align-items:center;justify-content:center;padding:22px 8px;font-weight:900;font-size:clamp(15px,3.6vw,19px);text-decoration:none}
+.ctabar .r{background:#e5302a;color:#fff}.ctabar .w{background:#fff;color:#e5302a;border:2px solid #e5302a}
+.intro{max-width:760px;margin:26px auto 0;text-align:center}.intro .kicker{display:inline-block;background:var(--accent);color:#fff;font-weight:900;font-size:13px;padding:4px 14px;border-radius:999px}
+.intro h1{font-size:clamp(22px,5vw,32px);margin:10px 0}.intro h1 em{font-style:normal;color:#e5302a}.intro p{color:var(--sub);margin:0 0 12px}
+.intro .badges{justify-content:center}.intro .badges span{background:var(--soft);border-color:var(--line);color:var(--main)}.intro .search{margin:0 auto;text-align:left}
 .res{font-weight:900;margin:8px 0}.res b{color:var(--accent);font-size:20px}
 .lpb{position:relative;display:block;border-radius:20px;overflow:hidden;color:#fff;text-decoration:none;margin:28px 0;min-height:220px;background:#7a3b5c}
 .lpb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right 30%}
@@ -645,12 +672,12 @@ CHARA = {k: LPI + v for k, v in {"misaki": "misaki/img/mi_ref.jpg", "ren": "ren/
                                   "norikae": "norikae/img/n_ref.jpg", "chiho": "chiho/img/g_ref.jpg", "fifty": "fifty/img/f_ref.jpg",
                                   "manryo": "manryo/img/k_ref.jpg", "keitai": "keitai/img/t_ref.jpg"}.items()}
 HERO_IMG = "1791011708723-0a044276ec5a"   # 予備（ぱくたその写真が取れなかったとき）
-# トップの写真：Geminiで作ったオリジナルのAI画像（実在の人物ではない）。static/hero.jpg
+# トップの写真：Geminiで作ったオリジナルのAI画像（実在の人物ではない・青空を見上げる女性）。static/mv.jpg
 
 
 def fetch_hero(out):
-    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static", "hero.jpg")
-    return "hero.jpg" if os.path.exists(here) else img(HERO_IMG, 720, 900)
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static", "mv.jpg")
+    return "mv.jpg" if os.path.exists(here) else img(HERO_IMG, 720, 900)
 GIRL_IMGS = [CHARA["misaki"], CHARA["jikka"], CHARA["couple"], CHARA["save"], CHARA["keitai"], CHARA["ren"]]
 # 京栄センターのLP（寮付き求人の案内と、ストーリー）。写真は各ストーリーの登場人物
 STORIES = [("misaki/", "ひとりで、抱えなくてよかった。", "20代女性"), ("ren/", "ひとこと、送ってみた。", "20代男性"),
@@ -779,7 +806,7 @@ def pay_line(j):
     return "／".join(p)
 
 
-def page(title, desc, canon, body, ld=None, head_link="./", site="京栄センター 寮付きのお仕事", dock=True, extra_head=""):
+def page(title, desc, canon, body, ld=None, head_link="./", site="京栄センター 寮付きのお仕事", dock=True, extra_head="", body_class=""):
     ldtag = ""
     for one in (ld if isinstance(ld, list) else [ld] if ld else []):
         ldtag += '<script type="application/ld+json">%s</script>' % json.dumps(one, ensure_ascii=False).replace("</", "<\\/")
@@ -791,16 +818,18 @@ def page(title, desc, canon, body, ld=None, head_link="./", site="京栄セン�
             '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:type" content="website">'
             '<meta property="og:image" content="%s"><meta name="theme-color" content="#0d7490">'
             '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-            '<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">'
+            '<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Zen+Kurenaido&display=swap" rel="stylesheet">'
             '<link rel="preconnect" href="https://images.unsplash.com">'
-            '<link rel="stylesheet" href="%sstyle.css">%s</head><body>'
+            '<link rel="stylesheet" href="%sstyle.css">%s</head><body class="__BODYCLASS__">'
             '<header><a class="logo" href="%s">京栄センター<small>%s</small></a><nav>'
             '<a href="%ssearch.html">求人をさがす</a><a href="%s#feat">特集</a><a href="%s#flow">応募の流れ</a><a href="%s#faq">よくある質問</a><a href="%s">京栄センターとは</a>'
-            '<a class="cta" href="%s">無料相談</a></nav></header>'
+            '<a class="cta" href="%s">無料相談</a></nav>'
+            '<details class="mnav"><summary aria-label="メニュー"><i></i></summary><div><a href="__HL__search.html">求人をさがす</a><a href="__HL__#feat">特集</a>'
+            '<a href="__HL__#area">勤務地から探す</a><a href="__HL__#flow">応募の流れ</a><a href="__HL__#faq">よくある質問</a><a href="__LP__">京栄センターとは</a></div></details></header>'
             '<main class="wrap">%s</main>%s%s</body></html>'
             ) % (e(title), e(desc), e(canon), ldtag, e(title), e(desc), e(LPI + "ogp.jpg"), head_link, extra_head,
                  head_link, e(site.replace("京栄センター ", "")), head_link, head_link, head_link, head_link, e(lp_url("", "header")), e(OUBO + "?from=header"),
-                 body, FOOT, dk)).replace('style.css">', 'style.css?v=%s">' % hashlib.md5(CSS.encode()).hexdigest()[:8], 1)
+                 body, FOOT, dk)).replace("__BODYCLASS__", body_class).replace("__HL__", head_link).replace("__LP__", e(lp_url("", "menu"))).replace('style.css">', 'style.css?v=%s">' % hashlib.md5(CSS.encode()).hexdigest()[:8], 1)
 
 
 def item(j, prefix=""):
@@ -1034,12 +1063,15 @@ def render(jobs, out):
         if len(newest) == 6:
             break
     body = (
-        '<section class="hero"><div class="in"><div class="pic"><img src="%s" alt="笑顔で手を振る女性（イメージ・AI画像）" width="640" height="800" fetchpriority="high">'
-        '<div class="fl">寮費無料のお仕事<b>%s件</b></div><div class="fl fl2">履歴書<b>なしでOK</b></div></div><div class="txt">'
-        '<span class="kicker">最短で当日・翌日に入寮</span>'
-        '<h1><span>寮付きで、</span><em><span>すぐ働ける。</span></em><br><span>工場のお仕事探しは</span><span>京栄センター</span></h1>'
+        '<section class="mv"><picture><source media="(min-width:761px)" srcset="mv-pc.jpg"><img src="%s" alt="空を見上げる女性（イメージ・AI画像）" width="1080" height="1920" fetchpriority="high"></picture>'
+        '<p class="hand"><span>身ひとつで、</span><span class="l2">新しい毎日へ。</span></p>'
+        '<div class="scroll"><i></i>Scroll</div></section>'
+        '<div class="ctabar"><a class="r" href="__MV_OUBO__">LINEで無料相談</a><a class="w" href="search.html">お仕事をさがす</a></div>'
+        '<section class="intro"><span class="kicker">寮費無料のお仕事 %s件</span>'
+        '<h1>寮付きで、<em>すぐ働ける。</em><br>工場のお仕事探しは京栄センター</h1>'
         '<p>全国の寮付き・住み込みの工場求人を毎日更新。赴任の交通費も、携帯代も会社負担。ご紹介は無料です。</p>'
-        '<div class="badges"><span>掲載 %s件</span><span>寮付き %s件</span></div>%s</div></div></section>'
+        '<div class="badges"><span>掲載 %s件</span><span>寮付き %s件</span></div>%s</section>'
+        '<script>addEventListener("scroll",function(){document.body.classList.toggle("scrolled",scrollY>innerHeight*0.8)},{passive:true})</script>'
         '<section class="sec"><h2>人気の条件</h2><div class="chips">%s</div></section>'
         '<section class="sec" id="feat"><h2>特集から探す</h2><div class="feat">%s</div></section>'
         '%s<section class="sec"><h2>月収ランキング</h2><p class="lead">いま掲載中のお仕事で、月収例が高い順</p><div class="rank">%s</div>'
@@ -1078,7 +1110,7 @@ def render(jobs, out):
     with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
         f.write(page("寮付き・住み込みの工場求人｜京栄センター",
                      "寮付き・住み込みの工場・製造のお仕事を全国から%d件掲載。履歴書なしで相談OK、最短当日・翌日入寮。赴任の交通費や携帯の手続きまでサポート。ご紹介は無料です。" % n_all,
-                     BASE, body, [faq_ld, org_ld]))
+                     BASE, body.replace("__MV_OUBO__", e(OUBO + "?from=mv")), [faq_ld, org_ld], body_class="home"))
 
     # 検索ページ（条件で絞り込み。中身は jobs-index.json をブラウザで絞り込む）
     s_body = ('<div class="lhead"><img src="%s" alt="" width="1040" height="300"><div class="in"><h1>お仕事をさがす</h1>'

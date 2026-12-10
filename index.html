@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=ca4bb2a0-e2f1-4c1c-a93d-09c9b260edd5
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-STSEM9XD8D"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-STSEM9XD8D');
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+  var h=a.getAttribute('href')||'';
+  var pos=a.closest('.dock')?'bottom_bar':a.closest('.hero2')?'header':a.closest('.hero-cta')?'top':a.closest('.final')?'bottom':a.closest('.easy')?'easy_form':a.closest('.tiktok')?'tiktok':'other';
+  var sv=a.getAttribute('data-ev'); if(sv==='story_open'){gtag('event','story_open',{story:a.getAttribute('data-pos')});return;}
+  if(sv==='tiktok_follow'){gtag('event','tiktok_follow',{button_position:pos});return;}
+  if(h.indexOf('tel:')===0){gtag('event','tel_click',{button_position:pos});}
+  else if(h.indexOf('line.me')>-1||h.indexOf('/oubo/')===0){gtag('event','line_click',{button_position:pos,branch:a.getAttribute('data-base')||''});}
+},true);
+</script>
+<meta name="description" content="寮付き求人に特化した京栄センター。赴任交通費0円・携帯の復活・引っ越しの送料も当社負担。最大10万円まで支援できるケースも。LINEで無料相談。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="住む場所も、仕事も。まとめて決まる｜京栄センター">
+<meta property="og:description" content="寮付き求人に特化。赴任交通費0円、返済不要の生活サポート。相談無料。">
+<meta property="og:url" content="https://kyoei-ryo.netlify.app/">
+<meta property="og:site_name" content="京栄センター">
+<meta property="og:image" content="https://kyoei-ryo.netlify.app/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* かんたん受付 */
+.easy{background:var(--cream)}
+.easy-steps{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;counter-reset:q}
+.easy-steps li{counter-increment:q;position:relative;display:flex;align-items:center;gap:8px;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:10px 10px 10px 12px;font-weight:900;font-size:14px;line-height:1.35;box-shadow:3px 3px 0 var(--ink)}
+.easy-steps li::before{content:"Q" counter(q);position:absolute;top:-11px;left:8px;background:var(--red);color:#fff;font-family:var(--display);font-size:11px;padding:1px 7px;border-radius:999px;border:2px solid var(--ink)}
+.easy-steps li i{font-style:normal;font-size:22px}
+.easy-note{margin-top:16px;font-size:13.5px;font-weight:700;line-height:1.7;text-align:center}
+.easy-note b{color:var(--red)}
+.easy .ctas{margin-top:18px}
+/* TikTok */
+.tiktok{background:linear-gradient(180deg,#111 0%,#231815 100%);color:#fff}
+.tiktok .kicker{color:#25F4EE}
+.tiktok .sec-title{color:#fff}
+.tiktok .sec-title em{color:#FE2C55}
+.tk-lead{margin-top:8px;text-align:center;font-size:14px;font-weight:700;opacity:.9}
+.tk-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:20px -18px 0;padding:4px 18px 12px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.tk{flex:0 0 72%;max-width:300px;scroll-snap-align:center}
+.tk-frame{position:relative;display:block;width:100%;padding:0;cursor:pointer;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:#000;border:3px solid #fff;box-shadow:4px 4px 0 #FE2C55,-4px -4px 0 #25F4EE;transition:aspect-ratio .2s}
+.tk-frame.on{aspect-ratio:9/16;cursor:default}
+.tk-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tk-play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(0,0,0,.55);border:3px solid #fff;box-shadow:0 0 0 6px rgba(255,255,255,.18)}
+.tk-play::after{content:"";position:absolute;left:24px;top:17px;border-style:solid;border-width:12px 0 12px 19px;border-color:transparent transparent transparent #fff}
+.tk-frame:hover .tk-play{background:#FE2C55}
+.tk-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tk p{margin-top:10px;font-size:13px;font-weight:700;line-height:1.5}
+.tk-hint{text-align:center;font-size:12px;opacity:.7;margin-top:2px}
+.btn-tk{background:#fff;color:#111;margin-top:18px;box-shadow:0 5px 0 #FE2C55}
+.btn-tk svg{width:22px;height:22px}
+</style>
+<title>京栄センター 寮付き求人</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Yomogi&family=Zen+Kurenaido&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+/* Layout: 1カラムの縦長チラシ。マンガ風の網点と吹き出しで「相談したくなる」流れ → 画面下に常設の相談ボタン */
+:root{
+  --red:#E1251B;
+  --red-deep:#B5160E;
+  --yellow:#FFD400;
+  --ink:#231815;
+  --paper:#FFFFFF;
+  --cream:#FFF6D6;
+  --line:#06C755;
+  --muted:#5B4E48;
+  --display:"Dela Gothic One","Hiragino Sans","Yu Gothic",sans-serif;
+  --hand:"Zen Kurenaido","Klee One","Hiragino Maru Gothic ProN",cursive;
+  --body:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:#efe7d2;color:var(--ink);font-family:var(--body);font-weight:500;line-height:1.7;font-size:16px}
+.page{max-width:480px;margin:0 auto;background:var(--paper);overflow:hidden;box-shadow:0 0 0 3px var(--ink)}
+.band{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+h1,h2,h3{text-wrap:balance;margin:0}
+p{margin:0}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:10px;background:var(--ink);color:#fff}
+.brand{font-family:var(--display);font-size:17px;letter-spacing:.04em}
+.brand small{display:block;font-family:var(--body);font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--yellow);line-height:1.2}
+.top-tel{font-family:var(--display);font-size:13px;color:#fff;text-decoration:none;border:2px solid var(--yellow);border-radius:999px;padding:4px 10px;white-space:nowrap}
+
+/* hero */
+.hero{position:relative;padding-block:26px 30px;background:
+  radial-gradient(circle,rgba(0,0,0,.13) 1.3px,transparent 1.6px) 0 0/9px 9px,
+  var(--yellow)}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:14px;background:repeating-linear-gradient(-45deg,var(--ink) 0 8px,var(--yellow) 8px 16px)}
+.tag{display:inline-block;background:var(--red);color:#fff;font-weight:900;font-size:14px;padding:4px 12px;border:3px solid var(--ink);border-radius:6px;transform:rotate(-3deg);box-shadow:3px 3px 0 var(--ink)}
+.catch{font-family:var(--display);font-size:clamp(34px,10.5vw,46px);line-height:1.22;margin-top:16px;letter-spacing:.01em}
+.catch .r{color:var(--red);-webkit-text-stroke:0;text-shadow:3px 3px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff}
+.catch .u{background:linear-gradient(transparent 62%,#fff 62%)}
+.lead{margin-top:14px;font-weight:700;font-size:15px}
+.hero-art{display:flex;align-items:flex-end;gap:10px;margin-top:18px}
+.hero-art svg{width:48%;max-width:200px;height:auto;flex:none}
+.bubble{position:relative;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:10px 12px;font-weight:900;font-size:15px;line-height:1.5;margin-bottom:46px;min-width:0}
+.bubble::after{content:"";position:absolute;left:-14px;bottom:14px;border:10px solid transparent;border-right:14px solid var(--ink);border-left:0}
+.bubble::before{content:"";position:absolute;left:-9px;bottom:16px;border:8px solid transparent;border-right:11px solid #fff;border-left:0;z-index:1}
+.bubble b{color:var(--red)}
+
+/* hero photo */
+.photo{position:relative;margin:20px 0 0;border:4px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:6px 6px 0 var(--red);background:var(--ink)}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:72% 40%}
+.photo-bubble{position:absolute;left:10px;bottom:12px;margin:0;font-size:14px;padding:8px 12px;box-shadow:3px 3px 0 var(--ink)}
+.photo-bubble::after{left:auto;right:-14px;bottom:auto;top:16px;border:10px solid transparent;border-left:14px solid var(--ink);border-right:0}
+.photo-bubble::before{left:auto;right:-9px;bottom:auto;top:18px;border:8px solid transparent;border-left:11px solid #fff;border-right:0}
+
+/* full-bleed photo hero */
+.hero2{position:relative;background:#16110e;min-height:clamp(640px,172vw,780px);display:flex;flex-direction:column;justify-content:space-between;color:#fff;overflow:hidden;isolation:isolate}
+.hero2-bg{position:absolute;inset:0;top:-24%;width:100%;height:124%;object-fit:cover;object-position:50% 30%;z-index:-2;max-width:none}
+.hero2::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(180deg,rgba(20,14,12,.55) 0%,rgba(20,14,12,0) 22%,rgba(20,14,12,0) 48%,rgba(20,14,12,.75) 74%,rgba(20,14,12,.92) 100%)}
+.hero2-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px max(18px,env(safe-area-inset-right,0px)) 12px max(18px,env(safe-area-inset-left,0px))}
+.hero2-top .brand{text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.hero2-top .top-tel{background:var(--line);color:#fff;border-color:#fff}
+.stamp{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:max(38%,250px);margin:0;width:104px;height:104px;border-radius:50%;background:var(--yellow);color:var(--ink);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--red);display:grid;place-content:center;text-align:center;line-height:1.15;transform:rotate(-10deg);font-weight:900}
+.stamp span{font-size:10px}
+.stamp b{font-family:var(--display);font-size:36px;color:var(--red);line-height:1}
+.stamp b small{font-size:14px;color:var(--ink)}
+.hero2-copy{padding:0 max(20px,env(safe-area-inset-right,0px)) 26px max(20px,env(safe-area-inset-left,0px))}
+.tag2{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.14em;background:var(--red);color:#fff;padding:3px 10px;border-radius:3px}
+.hand{font-family:"Yomogi",var(--hand);font-weight:400;font-size:clamp(32px,9.6vw,44px);line-height:1.34;margin-top:12px;letter-spacing:.03em;padding-right:.4em;white-space:nowrap;transform:rotate(-4deg) skewX(-9deg);transform-origin:left bottom;text-shadow:0 1px 3px rgba(0,0,0,.35),0 0 18px rgba(0,0,0,.18);-webkit-font-smoothing:antialiased}
+.hand .indent{display:inline-block;padding-left:1.4em}.hand i{display:inline-block;font-style:normal}
+.lead2{margin-top:18px;font-size:14px;font-weight:700;line-height:1.75;color:#f4ece8;max-width:34em}
+.hero-cta{padding-block:22px 26px;background:
+  radial-gradient(circle,rgba(0,0,0,.13) 1.3px,transparent 1.6px) 0 0/9px 9px,var(--yellow);position:relative}
+.hero-cta::after{content:"";position:absolute;inset:auto 0 0 0;height:14px;background:repeating-linear-gradient(-45deg,var(--ink) 0 8px,var(--yellow) 8px 16px)}
+.hero-cta .ctas{margin-top:0;padding-bottom:14px}
+/* stories */
+.stories{background:var(--cream)}
+.st-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.st{position:relative;display:block;border:3px solid var(--ink);border-radius:14px;overflow:hidden;text-decoration:none;color:#fff;aspect-ratio:3/4;max-width:100%;box-shadow:4px 4px 0 var(--ink);background:var(--ink)}
+.st img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.st::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.85))}
+.st span{position:absolute;z-index:1;left:10px;right:10px;bottom:10px;display:grid;gap:4px}
+.st small{justify-self:start;font-size:11px;font-weight:900;background:var(--yellow);color:var(--ink);padding:1px 8px;border-radius:4px}
+.st b{font-size:14px;font-weight:900;line-height:1.45;word-break:auto-phrase}
+.st-grid .st:first-child{grid-column:1/-1;aspect-ratio:16/10}.st-grid .st:first-child img{object-position:50% 25%}
+.st-note{word-break:auto-phrase;margin-top:14px;text-align:center;font-size:13px;font-weight:700;color:var(--muted)}
+
+@media (prefers-reduced-motion:no-preference){
+  .hand{animation:write 1.1s .15s ease-out both}
+  .stamp{animation:stamp .45s .9s cubic-bezier(.3,1.6,.5,1) both}
+  @keyframes write{from{clip-path:inset(-20% 100% -20% -10%)}to{clip-path:inset(-20% -30% -20% -10%)}}
+  @keyframes stamp{from{transform:rotate(-10deg) scale(.4)}}
+}
+
+/* CTA buttons */
+.ctas{display:grid;gap:12px;margin-top:22px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:900;border:3px solid var(--ink);border-radius:14px;padding:14px 12px;box-shadow:0 5px 0 var(--ink);transition:transform .12s,box-shadow .12s;font-size:17px;line-height:1.3;text-align:center}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.btn-line{background:var(--line);color:#fff}
+.btn-tel{background:#fff;color:var(--ink)}
+.btn-tel .num{font-family:var(--display);font-size:22px;letter-spacing:.03em;color:var(--red)}
+.btn small{display:block;font-size:11px;font-weight:700;opacity:.9}
+.ico{width:28px;height:28px;flex:none}
+
+/* sections */
+.sec{padding-block:34px}
+.sec-title{font-family:var(--display);font-size:24px;text-align:center;line-height:1.4}
+.sec-title em{font-style:normal;color:var(--red)}
+.kicker{display:block;text-align:center;font-weight:900;font-size:12px;letter-spacing:.2em;color:var(--red);margin-bottom:6px}
+
+/* worries */
+.worries{background:var(--cream)}
+.voices{display:grid;gap:12px;margin-top:20px}
+.voice{position:relative;background:#fff;border:3px solid var(--ink);border-radius:999px;padding:12px 20px;font-weight:900;font-size:15px;text-align:center}
+.voice:nth-child(even){transform:rotate(1.2deg)}
+.voice:nth-child(odd){transform:rotate(-1.2deg)}
+.answer{margin-top:24px;text-align:center;font-weight:900;font-size:18px;line-height:1.6}
+.answer span{font-family:var(--display);color:#fff;background:var(--red);padding:2px 8px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+/* reasons */
+.reasons{display:grid;gap:18px;margin-top:22px}
+.reason{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:start;border:3px solid var(--ink);border-radius:16px;padding:16px;background:#fff;box-shadow:5px 5px 0 var(--yellow)}
+.reason .badge{width:64px;height:64px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;border:3px solid var(--ink)}
+.reason .badge svg{width:34px;height:34px}
+.reason h3{font-size:18px;font-weight:900;line-height:1.45}
+.reason h3 mark{background:linear-gradient(transparent 55%,var(--yellow) 55%);color:inherit}
+.reason p{font-size:14px;color:var(--muted);margin-top:4px}
+.reason > div{min-width:0}
+
+/* flow */
+.flow-sec{background:var(--ink);color:#fff}
+.flow-sec .sec-title em{color:var(--yellow)}
+.flow-sec .kicker{color:var(--yellow)}
+.flow{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:0;counter-reset:s}
+.flow li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;gap:14px;position:relative;padding-bottom:22px}
+.flow li:last-child{padding-bottom:0}
+.flow li::before{content:counter(s);width:52px;height:52px;border-radius:50%;background:var(--yellow);color:var(--ink);font-family:var(--display);font-size:22px;display:grid;place-items:center;border:3px solid #fff}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:24px;top:54px;bottom:2px;width:4px;background:repeating-linear-gradient(var(--yellow) 0 6px,transparent 6px 11px)}
+.flow h3{font-size:17px;font-weight:900;padding-top:10px}
+.flow p{font-size:14px;color:#e8dcd6}
+.flow li > div{min-width:0}
+
+/* final cta */
+.final{background:
+  radial-gradient(circle,rgba(255,255,255,.18) 1.3px,transparent 1.6px) 0 0/9px 9px,
+  var(--red);color:#fff;text-align:center}
+.final h2{font-family:var(--display);font-size:clamp(26px,8vw,32px);line-height:1.35}
+.final h2 span{color:var(--yellow)}
+.final .sub{margin-top:10px;font-weight:700;font-size:14px}
+.final .ctas{margin-top:20px}
+.final .btn{box-shadow:0 5px 0 var(--red-deep),0 5px 0 3px var(--ink)}
+.qr-box{display:flex;align-items:center;gap:14px;margin-top:20px;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:12px;text-align:left}
+.qr-box img{width:104px;height:104px;flex:none;image-rendering:pixelated}
+.qr-box p{font-size:13px;font-weight:700;line-height:1.6;min-width:0}
+.qr-box strong{display:block;font-size:15px;font-weight:900;color:var(--line)}
+.free{display:inline-block;margin-top:14px;font-size:12px;font-weight:700;background:rgba(0,0,0,.18);padding:4px 12px;border-radius:999px}
+
+footer{background:var(--ink);color:#cfc4be;font-size:12px;text-align:center;padding-block:18px 96px}
+footer b{color:#fff;font-size:14px;display:block}
+
+/* sticky bottom bar */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;pointer-events:none;padding-bottom:env(safe-area-inset-bottom,0px)}
+.dock-in{pointer-events:auto;width:100%;max-width:480px;display:grid;grid-template-columns:1fr;gap:8px;padding:8px max(10px,env(safe-area-inset-left,0px)) 8px max(10px,env(safe-area-inset-right,0px));background:rgba(35,24,21,.92);backdrop-filter:blur(6px)}
+.dock a{display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-weight:900;font-size:14px;border-radius:10px;padding:11px 6px;border:2px solid #fff}
+.dock .d-line{background:var(--line);color:#fff}
+.dock .d-tel{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+.dock svg{width:20px;height:20px;flex:none}
+
+/* support */
+.support{background:#fff}
+.max{position:relative;margin:22px auto 0;width:min(100%,330px);aspect-ratio:1/1;max-width:100%;border-radius:50%;background:
+  repeating-conic-gradient(var(--yellow) 0 10deg,#FFE766 10deg 20deg);border:4px solid var(--ink);display:grid;place-items:center;text-align:center;box-shadow:6px 6px 0 var(--red)}
+.max-in{display:grid;gap:2px;justify-items:center}
+.max-in .s{font-weight:900;font-size:15px;background:var(--ink);color:#fff;padding:2px 12px;border-radius:999px}
+.max-in .big{font-family:var(--display);color:var(--red);font-size:clamp(54px,17vw,74px);line-height:1;text-shadow:3px 3px 0 #fff;letter-spacing:-.02em}
+.max-in .big small{font-size:.42em;color:var(--ink);text-shadow:none}
+.max-in .t{font-family:var(--display);font-size:20px}
+.note{font-size:11px;color:var(--muted);text-align:center;margin-top:12px}
+.cases{display:grid;gap:22px;margin-top:26px}
+.case{border:3px solid var(--ink);border-radius:16px;overflow:hidden;background:#fff}
+.case h3{background:var(--ink);color:#fff;font-size:16px;font-weight:900;padding:10px 14px;line-height:1.4;display:flex;gap:8px;align-items:center}
+.case h3 .no{flex:none;font-family:var(--display);background:var(--yellow);color:var(--ink);border-radius:6px;padding:0 8px;font-size:14px}
+.vs{display:grid;grid-template-columns:1fr;gap:0}
+.vs > div{padding:12px 14px;min-width:0}
+.before{background:#F1ECEA;color:var(--muted);font-size:14px;position:relative}
+.before .lab,.after .lab{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.06em;padding:1px 8px;border-radius:4px;margin-bottom:4px}
+.before .lab{background:#8C7F79;color:#fff}
+.before p{line-height:1.6}
+.before p s{text-decoration-thickness:2px;text-decoration-color:var(--red)}
+.after{background:var(--cream);position:relative;border-top:3px dashed var(--ink)}
+.after::before{content:"";position:absolute;left:50%;top:-14px;transform:translateX(-50%);border:12px solid transparent;border-top:12px solid var(--ink);border-bottom:0}
+.after .lab{background:var(--red);color:#fff}
+.after p{font-weight:900;font-size:16px;line-height:1.55}
+.after p em{font-style:normal;font-family:var(--display);color:var(--red);font-size:1.5em;line-height:1.1}
+.after p mark{background:linear-gradient(transparent 55%,var(--yellow) 55%);color:inherit}
+
+@media (prefers-reduced-motion:no-preference){
+  .tag{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
+  .bubble{animation:pop .5s .25s cubic-bezier(.3,1.6,.5,1) both}
+  @keyframes pop{from{transform:scale(.6) rotate(-3deg)}}
+}
+</style>
+</head>
+<body>
+
+
+<div class="page">
+  <section class="hero2">
+    <picture><img class="hero2-bg" src="img/hero_mv.jpg" alt="青空を見上げる女性（イメージ）" width="900" height="1600" fetchpriority="high"></picture>
+    <header class="hero2-top">
+      <div class="brand"><small>寮付き求人の専門窓口</small>京栄センター</div>
+      <a class="top-tel" href="/oubo/?from=top&amp;uLand=sjq2bN">LINEで相談</a>
+    </header>
+    <p class="stamp" aria-label="交通費も荷物の送料も自己負担0円"><span>交通費も<br>荷物の送料も</span><b>0<small>円</small></b><span>自己負担</span></p>
+    <div class="hero2-copy">
+      <span class="tag2">寮付き求人 専門</span>
+      <h1 class="hand" aria-label="住む場所も、仕事も。まとめて決まる。"><span aria-hidden="true"><i style="transform:translateY(-0.9px) rotate(-2.8deg) scale(1.02)">住</i><i style="transform:translateY(-2.1px) rotate(0.3deg) scale(0.98)">む</i><i style="transform:translateY(-2.2px) rotate(0.1deg) scale(0.94)">場</i><i style="transform:translateY(-0.3px) rotate(-3.4deg) scale(0.94)">所</i><i style="transform:translateY(-0.4px) rotate(2.6deg) scale(0.95)">も</i><i style="transform:translateY(-1.4px) rotate(1.0deg) scale(1.06)">、</i><br><span class="indent"><i style="transform:translateY(0.4px) rotate(-0.8deg) scale(1.07)">仕</i><i style="transform:translateY(-2.3px) rotate(2.9deg) scale(0.97)">事</i><i style="transform:translateY(-1.8px) rotate(-3.1deg) scale(0.97)">も</i><i style="transform:translateY(1.6px) rotate(-2.6deg) scale(1.01)">。</i></span><br><i style="transform:translateY(0.7px) rotate(-1.0deg) scale(1.01)">ま</i><i style="transform:translateY(-2.2px) rotate(-3.5deg) scale(0.96)">と</i><i style="transform:translateY(0.9px) rotate(-0.6deg) scale(0.97)">め</i><i style="transform:translateY(0.4px) rotate(-0.4deg) scale(0.97)">て</i><i style="transform:translateY(1.5px) rotate(1.6deg) scale(0.96)">決</i><i style="transform:translateY(0.4px) rotate(0.2deg) scale(1.05)">ま</i><i style="transform:translateY(1.1px) rotate(-1.7deg) scale(1.07)">る</i><i style="transform:translateY(-1.9px) rotate(-0.7deg) scale(1.04)">。</i></span></h1>
+      <p class="lead2">京栄センターは寮付きのお仕事に特化した人材紹介。お仕事探しから入寮まで、担当スタッフがまるごとサポートします。</p>
+    </div>
+  </section>
+
+  <section class="hero-cta band">
+    <div class="ctas">
+      <a class="btn btn-line" href="/oubo/?from=top&amp;uLand=sjq2bN">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 5.9-3.5 8-5.9 1.4-1.6 2-3.2 2-4.9C22 6.6 17.5 3 12 3z"/></svg>
+        <span>LINEで無料相談する<small>トークで気軽に質問OK</small></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sec worries band">
+    <span class="kicker">こんなお悩みありませんか？</span>
+    <h2 class="sec-title">仕事も住まいも<br><em>いっぺんに</em>なんとかしたい</h2>
+    <div class="voices">
+      <p class="voice">「住むところから探さないといけない…」</p>
+      <p class="voice">「引っ越しや初期費用がかけられない」</p>
+      <p class="voice">「できるだけ早く働きはじめたい」</p>
+      <p class="voice">「ひとりで求人を探すのは不安…」</p>
+    </div>
+    <p class="answer">その悩み、<br><span>京栄センター</span>にまかせてください！</p>
+  </section>
+
+
+  <section class="sec support band">
+    <span class="kicker">京栄センターの生活サポート</span>
+    <h2 class="sec-title">新生活のお金の不安を<br><em>まるごと</em>サポート</h2>
+    <div class="max" role="img" aria-label="最大10万円まで支援できるケースもあります">
+      <div class="max-in">
+        <span class="s">支援は最大</span>
+        <span class="big">10<small>万円</small></span>
+        <span class="t">まで対応できることも！</span>
+      </div>
+    </div>
+    <p class="note">※支援の内容・金額は条件によって異なります。詳しくはお気軽にご相談ください。</p>
+
+    <div class="cases">
+      <article class="case">
+        <h3><span class="no">01</span>赴任の交通費</h3>
+        <div class="vs">
+          <div class="before"><span class="lab">よくあるケース</span><p>自分で派遣会社に応募すると、交通費<s>1万円ほどを立て替え</s>。精算は最初の給料日まで待つことに…</p></div>
+          <div class="after"><span class="lab">京栄センターなら</span><p>最初から自己負担<em>0</em>円！<br>手持ちが少なくても<mark>そのまま出発</mark>できます</p></div>
+        </div>
+      </article>
+      <article class="case">
+        <h3><span class="no">02</span>携帯が止まりそう…</h3>
+        <div class="vs">
+          <div class="before"><span class="lab">よくあるケース</span><p>携帯が止まると<s>面接の連絡が受けられない</s>。仕事探しそのものが進まなくなってしまう…</p></div>
+          <div class="after"><span class="lab">京栄センターなら</span><p><mark>提携キャリアでスピード復活</mark>！<br>面接の連絡も逃さず、安心して就活できます</p></div>
+        </div>
+      </article>
+      <article class="case">
+        <h3><span class="no">03</span>支援のお金、あとで返すの？</h3>
+        <div class="vs">
+          <div class="before"><span class="lab">よくあるケース</span><p>前貸しや立替の支援は、あとで<s>給料から返済</s>しないといけないことが多い…</p></div>
+          <div class="after"><span class="lab">京栄センターなら</span><p>生活を立て直すためのサポートなので<br>返済<em>0</em>円！</p></div>
+        </div>
+      </article>
+      <article class="case">
+        <h3><span class="no">04</span>引っ越し・荷物の運搬</h3>
+        <div class="vs">
+          <div class="before"><span class="lab">よくあるケース</span><p>寮に入るときの<s>荷物の送料は自腹</s>。引っ越しの手配も自分でやらないといけない…</p></div>
+          <div class="after"><span class="lab">京栄センターなら</span><p>引っ越しにももちろん対応！<br>荷物は<mark>ヤマト運輸と提携</mark>、送料は<mark>当社負担</mark>です</p></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec band">
+    <span class="kicker">選ばれる3つの理由</span>
+    <h2 class="sec-title">京栄センターなら<br><em>ここが違う</em></h2>
+    <div class="reasons">
+      <div class="reason">
+        <div class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/></svg></div>
+        <div>
+          <h3><mark>寮付き求人</mark>に特化</h3>
+          <p>扱うのは住まいがセットになったお仕事が中心。「住む場所があるか」から探し直す手間がありません。</p>
+        </div>
+      </div>
+      <div class="reason">
+        <div class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a5 5 0 0 1 5 5v1h1a3 3 0 0 1 0 6h-.3A6 6 0 0 1 12 18a6 6 0 0 1-5.7-4H6a3 3 0 0 1 0-6h1V7a5 5 0 0 1 5-5zM5 22a7 7 0 0 1 14 0z"/></svg></div>
+        <div>
+          <h3><mark>支援サービス</mark>が充実</h3>
+          <p>赴任交通費0円、携帯の復活、引っ越し・荷物の送料まで。最大10万円まで支援できるケースもあり、返済は不要です。</p>
+        </div>
+      </div>
+      <div class="reason">
+        <div class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></div>
+        <div>
+          <h3>LINEで<mark>相談無料</mark></h3>
+          <p>登録や相談にお金はかかりません。まずは希望の地域や働き方を聞かせてください。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="sec stories band">
+    <span class="kicker">京栄センターを使った人の物語</span>
+    <h2 class="sec-title">あなたに近いのは、<br><em>どの物語</em>？</h2>
+    <div class="st-grid">
+      <a class="st" href="ren/" data-ev="story_open" data-pos="ren"><img src="ren/img/ren_ref.jpg" alt="" loading="lazy" width="270" height="360"><span><small>20代・男性</small><b>ひとこと、送ってみた。</b></span></a>
+      <a class="st" href="misaki/" data-ev="story_open" data-pos="misaki"><img src="misaki/img/mi_ref.jpg" alt="" loading="lazy" width="270" height="360"><span><small>20代・女性</small><b>ひとりで、抱えなくてよかった。</b></span></a>
+      <a class="st" href="couple/" data-ev="story_open" data-pos="couple"><img src="couple/img/c_ref.jpg" alt="" loading="lazy" width="270" height="360"><span><small>カップル・夫婦</small><b>ふたりで、行ってもいいですか。</b></span></a>
+      <a class="st" href="forty/" data-ev="story_open" data-pos="forty"><img src="forty/img/m_ref.jpg" alt="" loading="lazy" width="270" height="360"><span><small>40代</small><b>まだ、やり直せるのかな。</b></span></a>
+      <a class="st" href="save/" data-ev="story_open" data-pos="save"><img src="save/img/s_ref.jpg" alt="" loading="lazy" width="270" height="360"><span><small>貯金したい</small><b>1年で、100万円貯めたい。</b></span></a>
+      <a class="st" href="jikka/" data-ev="story_open" data-pos="jikka"><img src="jikka/img/j_ref.jpg" alt="" loading="lazy" width="270" height="360"><span><small>10代・19歳</small><b>この家を、出たい。</b></span></a>
+      <a class="st" href="norikae/" data-ev="story_open" data-pos="norikae"><img src="norikae/img/n_ref.jpg" alt="" loading="lazy" width="270" height="360"><span><small>前借りに困っている</small><b>前借りを、返すために働いていた。</b></span></a>
+      <a class="st" href="chiho/" data-ev="story_open" data-pos="chiho"><img src="chiho/img/g_ref.jpg" alt="" loading="lazy" width="270" height="360"><span><small>地方から</small><b>町を、出てみようと思った。</b></span></a>
+      <a class="st" href="fifty/" data-ev="story_open" data-pos="fifty"><img src="fifty/img/f_ref.jpg" alt="" loading="lazy" width="270" height="360"><span><small>50代</small><b>52歳、もう一度。</b></span></a><a class="st" href="manryo/" data-ev="story_open" data-pos="manryo"><img src="manryo/img/k_ref.jpg" alt="" loading="lazy" width="270" height="360"><span><small>30代・契約満了</small><b>仕事と一緒に、部屋もなくなる。</b></span></a><a class="st" href="keitai/" data-ev="story_open" data-pos="keitai"><img src="keitai/img/t_ref.jpg" alt="" loading="lazy" width="270" height="360"><span><small>スマホが止まった</small><b>スマホが、止まった日。</b></span></a>
+    </div>
+    <p class="st-note">※物語はフィクションです。タップすると続きが読めます。</p>
+  </section>
+
+  <section class="sec easy band">
+    <span class="kicker">かんたん受付</span>
+    <h2 class="sec-title">6つの質問に<br><em>答えるだけ</em></h2>
+    <ol class="easy-steps">
+      <li><i>🏠</i>住まいの希望</li>
+      <li><i>⚡</i>働きたい時期</li>
+      <li><i>💰</i>今、困っていること</li>
+      <li><i>🚗</i>興味のあるお仕事</li>
+      <li><i>🎂</i>生まれ年・お住まい</li>
+      <li><i>📱</i>お名前・連絡先</li>
+    </ol>
+    <p class="easy-note">回答はそのまま<b>LINEの担当者</b>に届きます。<br>すぐ話したい方は<b>「即対応」</b>を選ぶと、担当者からすぐにお電話します。</p>
+    <div class="ctas">
+      <a class="btn btn-line" href="/oubo/?from=top&amp;uLand=sjq2bN">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 5.9-3.5 8-5.9 1.4-1.6 2-3.2 2-4.9C22 6.6 17.5 3 12 3z"/></svg>
+        <span>6つの質問から相談をはじめる</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sec tiktok band">
+    <span class="kicker">公式TikTok @soku_ryo</span>
+    <h2 class="sec-title">物語は<em>動画</em>でも<br>見られます</h2>
+    <p class="tk-lead">寮付きの仕事で、暮らしを立て直した人たちの短い物語です。</p>
+    <div class="tk-row">
+      <div class="tk"><button type="button" class="tk-frame" data-id="7708638321571826951" aria-label="荷物は、バッグ一つだった。四十からの、旅立ちの朝。 を再生"><img src="img/tk/7708638321571826951.jpg" alt="" loading="lazy" width="486" height="648"><i class="tk-play" aria-hidden="true"></i></button><p>荷物は、バッグ一つだった。四十からの、旅立ちの朝。</p></div>
+      <div class="tk"><button type="button" class="tk-frame" data-id="7708267085037636882" aria-label="「大丈夫」は、もう嘘じゃない。母に電話した日。 を再生"><img src="img/tk/7708267085037636882.jpg" alt="" loading="lazy" width="486" height="648"><i class="tk-play" aria-hidden="true"></i></button><p>「大丈夫」は、もう嘘じゃない。母に電話した日。</p></div>
+      <div class="tk"><button type="button" class="tk-frame" data-id="7707895920939060487" aria-label="二人で、行ってもいいですか。離れずに始めた、新しい暮らし。 を再生"><img src="img/tk/7707895920939060487.jpg" alt="" loading="lazy" width="486" height="648"><i class="tk-play" aria-hidden="true"></i></button><p>二人で、行ってもいいですか。離れずに始めた、新しい暮らし。</p></div>
+      <div class="tk"><button type="button" class="tk-frame" data-id="7707525003331325192" aria-label="遅すぎる、なんてことはなかった。四十からの、やり直し。 を再生"><img src="img/tk/7707525003331325192.jpg" alt="" loading="lazy" width="486" height="648"><i class="tk-play" aria-hidden="true"></i></button><p>遅すぎる、なんてことはなかった。四十からの、やり直し。</p></div>
+      <div class="tk"><button type="button" class="tk-frame" data-id="7707277614280412423" aria-label="最初の給料、何に使った？離れて暮らす母へ。 を再生"><img src="img/tk/7707277614280412423.jpg" alt="" loading="lazy" width="486" height="648"><i class="tk-play" aria-hidden="true"></i></button><p>最初の給料、何に使った？離れて暮らす母へ。</p></div>
+      <div class="tk"><button type="button" class="tk-frame" data-id="7707166888471678226" aria-label="ひとりで、わからなくてよかった。夜中の相談から始まった話。 を再生"><img src="img/tk/7707166888471678226.jpg" alt="" loading="lazy" width="486" height="648"><i class="tk-play" aria-hidden="true"></i></button><p>ひとりで、わからなくてよかった。夜中の相談から始まった話。</p></div>
+      <div class="tk"><button type="button" class="tk-frame" data-id="7707153873256975623" aria-label="寮付きの求人、応募前に確認したい3つのこと。 を再生"><img src="img/tk/7707153873256975623.jpg" alt="" loading="lazy" width="486" height="648"><i class="tk-play" aria-hidden="true"></i></button><p>寮付きの求人、応募前に確認したい3つのこと。</p></div>
+      <div class="tk"><button type="button" class="tk-frame" data-id="7704537282325368082" aria-label="移住して最初の電話で、母が泣いた。 を再生"><img src="img/tk/7704537282325368082.jpg" alt="" loading="lazy" width="486" height="648"><i class="tk-play" aria-hidden="true"></i></button><p>移住して最初の電話で、母が泣いた。</p></div>
+      <div class="tk"><button type="button" class="tk-frame" data-id="7704534666828647698" aria-label="お金ほぼゼロでも、寮付きの仕事に行ける？ を再生"><img src="img/tk/7704534666828647698.jpg" alt="" loading="lazy" width="486" height="648"><i class="tk-play" aria-hidden="true"></i></button><p>お金ほぼゼロでも、寮付きの仕事に行ける？</p></div>
+      <div class="tk"><button type="button" class="tk-frame" data-id="7704533116471315730" aria-label="家賃3か月滞納して、ひとこと送ってみた。 を再生"><img src="img/tk/7704533116471315730.jpg" alt="" loading="lazy" width="486" height="648"><i class="tk-play" aria-hidden="true"></i></button><p>家賃3か月滞納して、ひとこと送ってみた。</p></div>
+      <div class="tk"><button type="button" class="tk-frame" data-id="7704514607326579976" aria-label="人生、ここから直せるのかな。住む場所ごと仕事を変えた20代の話。 を再生"><img src="img/tk/7704514607326579976.jpg" alt="" loading="lazy" width="486" height="648"><i class="tk-play" aria-hidden="true"></i></button><p>人生、ここから直せるのかな。住む場所ごと仕事を変えた20代の話。</p></div>
+    </div>
+    <p class="tk-hint">← 横にスワイプすると、ほかの動画も見られます →</p>
+    <a class="btn btn-tk" href="https://www.tiktok.com/@soku_ryo" target="_blank" rel="noopener" data-ev="tiktok_follow"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#111" d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.6a8 8 0 0 0 4.7 1.5V6.8A4.7 4.7 0 0 1 16.6 2z"/></svg><span>TikTokでフォローする</span></a>
+    <p class="st-note" style="color:#bbb">※物語はフィクションです。</p>
+  </section>
+
+  <section class="sec flow-sec band">
+    <span class="kicker">ご利用の流れ</span>
+    <h2 class="sec-title">相談から入寮まで<br><em>4ステップ</em></h2>
+    <ol class="flow">
+      <li><div><h3>LINEで相談</h3><p>希望の地域・職種・入寮したい時期を教えてください。</p></div></li>
+      <li><div><h3>ぴったりの求人をご紹介</h3><p>寮付きのお仕事から、条件に合うものを担当がピックアップします。</p></div></li>
+      <li><div><h3>面接・入寮の準備</h3><p>日程の調整や当日の持ち物など、ひとつずつ一緒に確認します。</p></div></li>
+      <li><div><h3>入社・入寮！</h3><p>新しい住まいで新生活スタート。困ったときはいつでも担当へ。</p></div></li>
+    </ol>
+  </section>
+
+  <section class="sec final band">
+    <h2>まずは気軽に<br><span>ひとこと</span>送ってください</h2>
+    <p class="sub">「寮付きの仕事ある？」だけでも大丈夫です。</p>
+    <div class="ctas">
+      <a class="btn btn-line" href="/oubo/?from=top&amp;uLand=sjq2bN">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 5.9-3.5 8-5.9 1.4-1.6 2-3.2 2-4.9C22 6.6 17.5 3 12 3z"/></svg>
+        <span>LINEで無料相談する</span>
+      </a>
+    </div>
+    <div class="qr-box">
+      <img src="data:image/png;base64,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" alt="京栄センターLINE友だち追加用QRコード">
+      <p><strong>パソコンで見ている方は</strong>スマホのカメラでQRコードを読み取ると、LINEの相談窓口が開きます。</p>
+    </div>
+    <span class="free">相談・登録はすべて無料です</span>
+  </section>
+
+  <footer class="band">
+    <b>株式会社京栄センター</b>
+    人材紹介事業部
+  </footer>
+</div>
+
+<nav class="dock" aria-label="相談窓口">
+  <div class="dock-in">
+    <a class="d-line" href="/oubo/?from=top&amp;uLand=sjq2bN"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 5.9-3.5 8-5.9 1.4-1.6 2-3.2 2-4.9C22 6.6 17.5 3 12 3z"/></svg>LINEで相談</a>
+  </div>
+</nav>
+
+<script>(function(){var EP='https://script.google.com/macros/s/AKfycbz0jMJsFPQA4xwdwXitEzEflxuczL77RKC6hExtmL5Fp8ZsdtU3A3jkVl0GRTGx1DNC/exec';var p=location.pathname.replace(/index\.html$/,'');if(!/\/$/.test(p))p+='/';function apply(d){var m=d&&d.map&&d.map[p];if(!m||!m.uLand)return;document.querySelectorAll('a[href*="uLand="]').forEach(function(a){a.href=a.href.replace(/uLand=[^&#]*/,'uLand='+m.uLand);a.setAttribute('data-base',m.base||'');});}try{var c=sessionStorage.getItem('kyoei_route');if(c)apply(JSON.parse(c));}catch(e){}fetch(EP).then(function(r){return r.json();}).then(function(d){try{sessionStorage.setItem('kyoei_route',JSON.stringify(d));}catch(e){}apply(d);}).catch(function(){});})();</script><script>
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('.tk-frame');if(!b||b.classList.contains('on'))return;
+  var id=b.getAttribute('data-id');b.classList.add('on');
+  b.innerHTML='<iframe src="https://www.tiktok.com/player/v1/'+id+'?autoplay=1&music_info=0&description=0&rel=0" title="TikTok動画" allow="autoplay; fullscreen" allowfullscreen></iframe>';
+  try{window.gtag&&gtag('event','tiktok_play',{video_id:id});}catch(x){}
+});
+</script>
+</body>
+</html>

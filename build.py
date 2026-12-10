@@ -566,6 +566,16 @@ body.home .dock{transform:translateY(130%);transition:transform .3s}body.home.sc
 @keyframes sc{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
 .ctabar{display:grid;grid-template-columns:1fr 1fr;margin:0 calc(50% - 50vw)}.ctabar a{display:flex;align-items:center;justify-content:center;padding:22px 8px;font-weight:900;font-size:clamp(15px,3.6vw,19px);text-decoration:none}
 .ctabar .r{background:#e5302a;color:#fff}.ctabar .w{background:#fff;color:#e5302a;border:2px solid #e5302a}
+.stats{margin:40px -16px 10px;background:#f1f0ee;padding:34px 16px}.stbox{max-width:640px;margin:0 auto;background:#fff;border-radius:22px;padding:26px 22px 28px;position:relative;text-align:center}
+.stlab{position:absolute;left:22px;top:18px;margin:0;color:#e60023;font:600 30px/1 Oswald,sans-serif;text-align:left}.stlab small{display:block;font-size:12px;letter-spacing:.04em}
+.sth{font-size:clamp(19px,5.4vw,27px);font-weight:900;margin:4px 0 22px;padding-left:46px;line-height:1.35}.sth:before{display:none}.sp{display:none}
+.stgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.stats .pill{background:#f1f0ee;border-radius:999px;font-weight:700;font-size:14px;padding:7px 0;margin:0}
+.stats .num{color:#e60023;font:600 clamp(40px,11.5vw,64px)/1.1 Oswald,sans-serif;margin:16px 0 4px;letter-spacing:-.01em}.stats .num i{font:900 .42em "Zen Kaku Gothic New",sans-serif;font-style:normal;margin-left:2px}
+.stats .asof{font-size:11px;color:var(--sub);margin:0 0 18px}
+.stats .big{margin:8px 0 6px;font-weight:900;display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap}.stats .big span{font-size:clamp(17px,4.6vw,24px)}.stats .big b{color:#e60023;font-size:clamp(22px,6vw,32px)}
+.stats .big strong{color:#e60023;font:600 clamp(70px,20vw,110px)/1 Oswald,sans-serif;margin:0 2px}
+.stats .slash{font-weight:900;font-size:clamp(14px,4vw,18px);margin:6px 0 0}.stats .slash:before{content:"＼ "}.stats .slash:after{content:" ／"}
+@media(max-width:420px){.sp{display:inline}.sth{padding-left:52px;text-align:left}}
 .intro{max-width:760px;margin:26px auto 0;text-align:center}.intro .kicker{display:inline-block;background:var(--accent);color:#fff;font-weight:900;font-size:13px;padding:4px 14px;border-radius:999px}
 .intro h1{font-size:clamp(22px,5vw,32px);margin:10px 0}.intro h1 em{font-style:normal;color:#e5302a}.intro p{color:var(--sub);margin:0 0 12px}
 .intro .badges{justify-content:center}.intro .badges span{background:var(--soft);border-color:var(--line);color:var(--main)}.intro .search{margin:0 auto;text-align:left}
@@ -671,6 +681,19 @@ CHARA = {k: LPI + v for k, v in {"misaki": "misaki/img/mi_ref.jpg", "ren": "ren/
                                   "forty": "forty/img/m_ref.jpg", "save": "save/img/s_ref.jpg", "jikka": "jikka/img/j_ref.jpg",
                                   "norikae": "norikae/img/n_ref.jpg", "chiho": "chiho/img/g_ref.jpg", "fifty": "fifty/img/f_ref.jpg",
                                   "manryo": "manryo/img/k_ref.jpg", "keitai": "keitai/img/t_ref.jpg"}.items()}
+# 数値で見る京栄センター（KPIシート「メディア別KPI(全営業所)」通年合計より。FMT数=紹介実績、入社数=入社実績）
+STATS = {"intro": 6375, "hired": 3231, "offer": 4047, "asof": "2026年1月〜12月10日"}
+
+def stats_html():
+    rate = round(STATS["hired"] * 100 / STATS["offer"])
+    return ('<section class="stats"><div class="stbox"><p class="stlab"><small>DATA</small>01</p>'
+            '<h2 class="sth">業界最大の数値で見る<br class="sp">京栄センター</h2>'
+            '<div class="stgrid"><div><p class="pill">紹介実績</p><p class="num">{:,}<i>名</i></p><p class="asof">({})</p></div>'
+            '<div><p class="pill">入社実績</p><p class="num">{:,}<i>名</i></p><p class="asof">({})</p></div></div>'
+            '<p class="pill">入社率</p><p class="big"><span>内定〜入社まで</span><b>約</b><strong>{}</strong><b>%</b></p>'
+            '<p class="slash">入社までしっかりサポート!!</p></div></section>').format(
+            STATS["intro"], STATS["asof"], STATS["hired"], STATS["asof"], rate)
+
 HERO_IMG = "1791011708723-0a044276ec5a"   # 予備（ぱくたその写真が取れなかったとき）
 # トップの写真：Geminiで作ったオリジナルのAI画像（実在の人物ではない・青空を見上げる女性）。static/mv.jpg
 
@@ -818,7 +841,7 @@ def page(title, desc, canon, body, ld=None, head_link="./", site="京栄セン�
             '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:type" content="website">'
             '<meta property="og:image" content="%s"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0d7490">'
             '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-            '<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Zen+Kurenaido&display=swap" rel="stylesheet">'
+            '<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Zen+Kurenaido&family=Oswald:wght@600&display=swap" rel="stylesheet">'
             '<link rel="preconnect" href="https://images.unsplash.com">'
             '<link rel="stylesheet" href="%sstyle.css">%s</head><body class="__BODYCLASS__">'
             '<header><a class="logo" href="%s">京栄センター<small>%s</small></a><nav>'
@@ -1086,7 +1109,7 @@ def render(jobs, out):
         '<div><img src="%s" alt="" loading="lazy" width="640" height="360"><b><em>理由 02</em>働き始めるまでの費用は会社負担</b><p>赴任の交通費や荷物の送料、携帯代まで京栄センターが負担。日払い・前払いができるお仕事もあります。</p></div>'
         '<div><img src="%s" alt="" loading="lazy" width="640" height="360"><b><em>理由 03</em>履歴書なし、相談は1分</b><p>6つの質問に答えるだけで、担当者がLINEまたはお電話でご案内。携帯が止まっている方の手続きもサポートします。</p></div>'
         '</div></section>'
-        '<section class="sec" id="flow"><h2>相談から入寮までの流れ</h2><ol class="steps">%s</ol></section>'
+        '__STATS__<section class="sec" id="flow"><h2>相談から入寮までの流れ</h2><ol class="steps">%s</ol></section>'
         '<div class="bigcta"><h2>まずは気軽に相談してみませんか？</h2><p>履歴書なし・6つの質問に答えるだけ。ご紹介は無料です。</p>'
         '<a class="apply" href="%s">LINEで無料相談する</a><a class="tel" href="tel:%s">📞 %s<small>%s（通話無料）</small></a></div>'
         '<section class="sec" id="faq"><h2>よくある質問</h2><div class="card" style="margin-top:0">%s</div></section>'
@@ -1110,7 +1133,7 @@ def render(jobs, out):
     with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
         f.write(page("寮付き・住み込みの工場求人｜京栄センター",
                      "寮付き・住み込みの工場・製造のお仕事を全国から%d件掲載。履歴書なしで相談OK、最短当日・翌日入寮。赴任の交通費や携帯の手続きまでサポート。ご紹介は無料です。" % n_all,
-                     BASE, body.replace("__MV_OUBO__", e(OUBO + "?from=mv")), [faq_ld, org_ld], body_class="home"))
+                     BASE, body.replace("__MV_OUBO__", e(OUBO + "?from=mv")).replace("__STATS__", stats_html()), [faq_ld, org_ld], body_class="home"))
 
     # 検索ページ（条件で絞り込み。中身は jobs-index.json をブラウザで絞り込む）
     s_body = ('<div class="lhead"><img src="%s" alt="" width="1040" height="300"><div class="in"><h1>お仕事をさがす</h1>'

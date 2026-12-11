@@ -681,19 +681,19 @@ CHARA = {k: LPI + v for k, v in {"misaki": "misaki/img/mi_ref.jpg", "ren": "ren/
                                   "forty": "forty/img/m_ref.jpg", "save": "save/img/s_ref.jpg", "jikka": "jikka/img/j_ref.jpg",
                                   "norikae": "norikae/img/n_ref.jpg", "chiho": "chiho/img/g_ref.jpg", "fifty": "fifty/img/f_ref.jpg",
                                   "manryo": "manryo/img/k_ref.jpg", "keitai": "keitai/img/t_ref.jpg"}.items()}
-# 数値で見る京栄センター（外に出す実績の数字は「2020年からの入社実績24,000名以上」「成約率は2024年以降 約50%」で統一。数え方は紹介＝FMT、入社＝成約）
+# 数字で見る京栄センター（外に出す実績の数字は「2020年からの入社実績24,000名以上」「今年の紹介実績」。「業界最大」は根拠がないので使わない。成約率は出さない。数え方は紹介＝FMT、入社＝成約）
 # 今年の入社数はKPIシート「メディア別KPI(全営業所)」通年合計の入社数
-STATS = {"hired_total": "24,000", "hired_year": 3231, "asof": "2026年1月〜12月10日"}
+STATS = {"hired_total": "24,000", "hired_year": 3231, "intro_year": 6375, "asof": "2026年1月〜12月10日"}
 
 def stats_html():
     return ('<section class="stats"><div class="stbox"><p class="stlab"><small>DATA</small>01</p>'
-            '<h2 class="sth">業界最大の数値で見る<br class="sp">京栄センター</h2>'
+            '<h2 class="sth">数字で見る<br class="sp">京栄センター</h2>'
             '<div class="stgrid"><div><p class="pill">入社実績</p><p class="num">{}<i>名以上</i></p><p class="asof">(2020年から)</p></div>'
             '<div><p class="pill">今年の入社</p><p class="num">{:,}<i>名</i></p><p class="asof">({})</p></div></div>'
-            '<p class="pill">成約率</p><p class="big"><span>紹介〜入社まで</span><b>約</b><strong>50</strong><b>%</b></p>'
-            '<p class="asof" style="margin-top:-2px">(2024年以降)</p>'
+            '<p class="pill">今年の紹介実績</p><p class="big"><span>派遣会社へご紹介</span><strong>{:,}</strong><b>名</b></p>'
+            '<p class="asof" style="margin-top:-2px">({})</p>'
             '<p class="slash">入社までしっかりサポート!!</p></div></section>').format(
-            STATS["hired_total"], STATS["hired_year"], STATS["asof"])
+            STATS["hired_total"], STATS["hired_year"], STATS["asof"], STATS["intro_year"], STATS["asof"])
 
 HERO_IMG = "1791011708723-0a044276ec5a"   # 予備（ぱくたその写真が取れなかったとき）
 # トップの写真：Geminiで作ったオリジナルのAI画像（実在の人物ではない・青空を見上げる女性）。static/mv.jpg

@@ -7,7 +7,7 @@ Search Console の情報を「鍵なし」のつなぎ方で読むだけ（何�
 """
 import os, sys, json, re, datetime, hashlib, html, urllib.request, urllib.parse
 
-BASE = "https://s-wakamatsu-dotcom.github.io/"
+BASE = "https://kyoeicenter.co.jp/"
 SAMPLE = 40   # 1日に調べる求人ページの数（毎日ちがうページを見る）
 KEEP = 120    # 残す日数
 JST = datetime.timezone(datetime.timedelta(hours=9))

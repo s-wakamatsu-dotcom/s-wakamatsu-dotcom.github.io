@@ -45,7 +45,7 @@ def resubmit_sitemaps():
     import urllib.parse
     import google.auth
     from google.auth.transport.requests import AuthorizedSession
-    base = "https://s-wakamatsu-dotcom.github.io/"
+    base = "https://kyoeicenter.co.jp/"
     try:
         creds, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/webmasters"])
         s = AuthorizedSession(creds)

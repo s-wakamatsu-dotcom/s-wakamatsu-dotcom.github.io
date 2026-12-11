@@ -11,7 +11,7 @@ raw.json は {"values": [[見出し行], [1行目], ...]} か、その行だけ�
 """
 import sys, os, re, json, html, hashlib, datetime, shutil, time, unicodedata, urllib.request
 
-BASE = os.environ.get("SITE_BASE", "https://s-wakamatsu-dotcom.github.io/")
+BASE = os.environ.get("SITE_BASE", "https://kyoeicenter.co.jp/")
 OUBO = "https://kyoei-ryo.netlify.app/oubo/"
 LP = "https://kyoei-ryo.netlify.app/"
 JST = datetime.timezone(datetime.timedelta(hours=9))

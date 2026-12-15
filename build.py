@@ -301,6 +301,15 @@ def sanitize(values, urls=None):
         city = city_of(r["pref"], r["addr"])
         if not city:
             drop("市区町村が不明"); continue
+        # 番地まで（2026-12-15 若松さんOK：派遣先が分かってもよい）。都道府県・市区町村を除いた1行目だけ使う
+        street = nfkc(r["addr"]).strip().split("\n")[0]
+        street = re.sub(r"^[^\w]+", "", street)
+        for x in (r["pref"], city):
+            if street.startswith(x):
+                street = street[len(x):]
+        street = re.sub(r"[（(].*?[）)]", "", street).strip(" 　,、")
+        if not re.search(r"\d", street) or len(street) > 60:
+            street = ""
         hourly, monthly = to_int(r["hourly"]), to_int(r["monthly"])
         if hourly is not None and not (900 <= hourly <= 5000):
             hourly = None
@@ -386,7 +395,7 @@ def sanitize(values, urls=None):
             tags.append("車通勤OK")
         jid = hashlib.sha1("|".join([r["agency"], r["no"], r["name"], r["shift"], city]).encode()).hexdigest()[:10]
         out.append({
-            "id": jid, "pref": r["pref"], "city": city, "cat": cat, "shift": shift,
+            "id": jid, "pref": r["pref"], "city": city, "street": street, "cat": cat, "shift": shift,
             "hourly": hourly, "monthly": monthly, "job": job, "tags": tags,
             "dorm": "" if nodorm else dormfee, "bonus": bonus,
             "hours": clean_text(r["hours"], toks, rx), "holiday": clean_text(r["holiday"], toks, rx),
@@ -889,7 +898,7 @@ def job_page(j, posted, related=()):
             desc_parts.append("<p>【%s】<br>%s</p>" % (label, e(j[k]).replace("\n", "<br>")))
     support = [x for x in SUPPORT if not (j.get("nodorm") and re.search(r"寮|敷金", x))]
     desc_parts.append("<p>【サポート】<br>%s</p>" % "<br>".join("・" + e(x) for x in support))
-    # Googleのルール: タイトルは職務名だけ／雇用主の名前を伏せる紹介会社は confidential／雇用主以外は給与欄を入れない
+    # Googleのルール: タイトルは職務名だけ／雇用主の名前を伏せる紹介会社は confidential／給与は雇用主（派遣会社）が出した時給だけ入れる
     ld = {"@context": "https://schema.org/", "@type": "JobPosting", "title": j["cat"],
           "description": "".join(desc_parts), "datePosted": posted,
           "validThrough": (TODAY + datetime.timedelta(days=30)).isoformat() + "T23:59:59+09:00",
@@ -897,6 +906,11 @@ def job_page(j, posted, related=()):
           "jobLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": j["city"],
                                                         "addressRegion": j["pref"], "addressCountry": "JP"}},
           "directApply": False}
+    if j.get("street"):
+        ld["jobLocation"]["address"]["streetAddress"] = j["street"]
+    if j["hourly"]:  # 派遣会社（雇用主）が出している時給。月収例は推定なので入れない（2026-12-15 若松さんOK）
+        ld["baseSalary"] = {"@type": "MonetaryAmount", "currency": "JPY",
+                            "value": {"@type": "QuantitativeValue", "value": j["hourly"], "unitText": "HOUR"}}
     if j.get("etype"):
         ld["employmentType"] = j["etype"]
     pay = ""
@@ -907,7 +921,7 @@ def job_page(j, posted, related=()):
     tags = "".join('<span class="tag%s">%s</span>' % (" o" if x in ("寮費無料", "入社祝い金あり") else "", e(x)) for x in j["tags"])
     if not j.get("nodorm"):
         tags = '<span class="tag o">寮付き</span>' + tags
-    dl = "<dt>勤務地</dt><dd>%s%s%s</dd>" % (e(j["pref"]), e(j["city"]),
+    dl = "<dt>勤務地</dt><dd>%s%s%s%s</dd>" % (e(j["pref"]), e(j["city"]), e(j.get("street", "")),
                                           "\n最寄り・通勤：" + e(j["access"]).replace("\n", "／") if j["access"] else "")
     for label, k in (("雇用形態", "emp"), ("勤務形態", "shift"), ("勤務時間", "hours"), ("休日", "holiday"),
                      ("寮", "dorm"), ("特典", "bonus")):

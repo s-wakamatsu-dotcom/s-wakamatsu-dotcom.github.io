@@ -339,6 +339,9 @@ def sanitize(values, urls=None):
         street = re.sub(r"[（(].*?[）)]", "", street).strip(" 　,、")
         if not re.search(r"\d", street) or len(street) > 60:
             street = ""
+        # 派遣会社の事務所・面接会場の住所（ビルの○階など）は勤務地ではないので出さない
+        if re.search(r"ビル|[0-9]+\s*[FＦ]\b|[0-9]+階|オフィス|本社|支店|営業所|事務所|研修|面接", nfkc(r["addr"])):
+            street = ""
         hourly, monthly = to_int(r["hourly"]), to_int(r["monthly"])
         if hourly is not None and not (900 <= hourly <= 5000):
             hourly = None

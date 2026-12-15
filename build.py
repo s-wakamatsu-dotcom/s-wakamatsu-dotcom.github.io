@@ -13,6 +13,35 @@ import sys, os, re, json, html, hashlib, datetime, shutil, time, unicodedata, ur
 
 BASE = os.environ.get("SITE_BASE", "https://kyoeicenter.co.jp/")
 OUBO = "https://kyoei-ryo.netlify.app/oubo/"
+# 求人ページの応募フォームの送り先（個人Gmailの「かんたん履歴書_受信」スクリプト。kind=job_apply で拠点のエルメ対応ルームへ通知）
+APPLY_ENDPOINT = "https://script.google.com/macros/s/AKfycbypoU3nNWAFM5oebsGliZ8PZ4e-5JcDgizXRandcOTUgrFRD96t9GWawCmLU9zvkjE9/exec"
+BASE_OF_PREF = {}
+for _b, _ps in (("tokyo", "北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 山梨県"),
+                ("nagoya", "富山県 石川県 福井県 長野県 岐阜県 静岡県 愛知県 三重県"),
+                ("osaka", "滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県"),
+                ("fukuoka", "福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県")):
+    for _p in _ps.split():
+        BASE_OF_PREF[_p] = _b
+
+
+def apply_form(j, t, url):
+    """求人ページの中で完結する応募フォーム（Googleしごと検索のルール：その求人への応募がページ内でできること）"""
+    return (
+        '<div class="card oubo" id="oubo"><h2>この求人に応募する</h2>'
+        '<p class="note">かんたん1分・履歴書なし。送信後、担当者からお電話かLINEでご連絡します（紹介は無料）。</p>'
+        '<form class="ofm" data-endpoint="%s" data-job="%s" data-title="%s" data-pref="%s" data-city="%s" data-base="%s" data-url="%s">'
+        '<label>お名前<b>必須</b><input name="name" required maxlength="40" autocomplete="name" placeholder="例）山田 太郎"></label>'
+        '<label>電話番号<b>必須</b><input name="phone" required type="tel" inputmode="tel" maxlength="15" autocomplete="tel" placeholder="例）09012345678"></label>'
+        '<label>年齢<input name="age" type="number" inputmode="numeric" min="15" max="80" placeholder="例）30"></label>'
+        '<label>働き始められる時期<select name="start"><option value="">選んでください</option><option>すぐにでも</option>'
+        '<option>1週間以内</option><option>2週間以内</option><option>1か月以内</option><option>未定・相談したい</option></select></label>'
+        '<label>ひとこと（任意）<textarea name="note" maxlength="200" rows="2" placeholder="例）寮に今日から入りたい、夜勤OK など"></textarea></label>'
+        '<input name="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">'
+        '<button type="submit">この求人に応募する</button>'
+        '<p class="note">入力いただいた情報は、京栄センターからお仕事のご紹介・ご連絡をするためだけに使います。</p>'
+        '<p class="omsg" hidden></p></form>'
+        '<p class="note">LINEで先に相談したい方は <a href="%s">こちら</a></p></div>'
+    ) % (e(APPLY_ENDPOINT), e(j["id"]), e(t), e(j["pref"]), e(j["city"]), BASE_OF_PREF.get(j["pref"], "default"), e(url), e(OUBO))
 LP = "https://kyoei-ryo.netlify.app/"
 JST = datetime.timezone(datetime.timedelta(hours=9))
 TODAY = datetime.datetime.now(JST).date()
@@ -533,6 +562,7 @@ details p{margin:8px 0 0 22px;font-size:14.5px;color:var(--sub)}
 .sup{margin:0;padding-left:1.2em;font-size:14.5px}.sup li{margin:2px 0}.sup2{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0;list-style:none;margin:0}.sup2 li{background:var(--soft);border-radius:12px;padding:10px;font-size:13.5px;font-weight:700}
 .apply{display:block;text-align:center;background:linear-gradient(135deg,#19d36a,#06b04b);color:#fff;font-weight:900;font-size:17px;padding:15px;border-radius:14px;text-decoration:none;box-shadow:0 5px 0 #048a3a;margin:16px 0 6px}
 .tel{display:block;text-align:center;background:var(--soft);border:1.5px solid var(--line);color:var(--main);font-weight:900;font-size:18px;border-radius:14px;padding:11px;text-decoration:none;margin-top:10px}.tel small{display:block;font-weight:700;color:var(--sub);font-size:11px}
+.oubo .ofm{display:grid;gap:12px}.oubo label{display:grid;gap:4px;font-weight:700;font-size:14px}.oubo label b{display:inline-block;margin-left:6px;background:#e5484d;color:#fff;font-size:11px;padding:1px 6px;border-radius:4px;vertical-align:middle}.oubo input,.oubo select,.oubo textarea{font:inherit;font-weight:400;padding:12px;border:1px solid #c9d3dd;border-radius:10px;width:100%;box-sizing:border-box;background:#fff}.oubo .hp{position:absolute;left:-9999px;width:1px;height:1px}.oubo button{font:inherit;font-weight:800;font-size:17px;padding:15px;border:0;border-radius:999px;background:#06c755;color:#fff;cursor:pointer}.oubo button:disabled{opacity:.6}.oubo .omsg{font-weight:700;padding:12px;border-radius:10px;background:#eaf7ee;color:#106b2f}.oubo .omsg.ng{background:#fdecec;color:#a11}
 .cta2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:640px){.cta2{grid-template-columns:1fr}}
 .bigcta{background:linear-gradient(135deg,#0d7490,#14a3c7);color:#fff;border-radius:20px;padding:26px 20px;text-align:center;margin:30px 0}.bigcta h2{color:#fff;font-size:22px;margin:0 0 6px}.bigcta p{margin:0 0 10px;opacity:.95}
 .bigcta .apply{max-width:420px;margin:12px auto 0}.bigcta .tel{max-width:420px;margin:10px auto 0;background:#fff}
@@ -905,7 +935,7 @@ def job_page(j, posted, related=()):
           "hiringOrganization": {"@type": "Organization", "name": "confidential"},
           "jobLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": j["city"],
                                                         "addressRegion": j["pref"], "addressCountry": "JP"}},
-          "directApply": False}
+          "directApply": True}
     if j.get("street"):
         ld["jobLocation"]["address"]["streetAddress"] = j["street"]
     if j["hourly"]:  # 派遣会社（雇用主）が出している時給。月収例は推定なので入れない（2026-12-15 若松さんOK）
@@ -937,20 +967,22 @@ def job_page(j, posted, related=()):
     body = cr_html + (
         '<div class="narrow" style="margin:0 auto"><div class="jhero"><img src="%s" alt="%sのイメージ" width="1040" height="455"><span>写真はイメージです</span></div>'
         '<div class="card"><div class="loc">📍 %s%s</div><h1>%s</h1><div class="tags">%s</div><div class="paybox">%s</div>'
-        '<div class="cta2"><a class="apply" href="%s">この求人に応募・相談する</a><a class="tel" href="tel:%s">📞 %s<small>%s（通話無料）</small></a></div>'
-        '<p class="note">履歴書なし・6つの質問に答えるだけ。担当者がLINEまたはお電話でご案内します。</p></div>'
+        '<div class="cta2"><a class="apply" href="#oubo" data-x="%s">この求人に応募する</a><a class="tel" href="tel:%s">📞 %s<small>%s（通話無料）</small></a></div>'
+        '<p class="note">履歴書なし・お名前と電話番号だけで応募できます。担当者がお電話かLINEでご案内します。</p></div>'
         '<div class="card"><h2>お仕事の内容</h2><div class="body">%s</div></div>'
         '<div class="card"><h2>この職種について</h2>%s<p class="note">職種の一般的な説明です。くわしい内容は担当者からご案内します。</p></div>'
         '<div class="card"><h2>募集要項</h2><dl>%s</dl></div>'
+        '%s'
         '<div class="card"><h2>京栄センターのサポート</h2><ul class="sup2">%s</ul></div>'
         '<div class="card"><h2>京栄センターについて</h2><p>%s赴任の交通費、荷物の送料、'
         '携帯が止まっている方の手続きなど、働き始めるまでをまとめてサポートします。紹介先の会社名は、ご相談のあとに担当者からお伝えします。</p>'
         '<p><a href="../%s">%sのほかの%sを見る</a></p></div>'
-        '<div class="bigcta"><h2>この求人が気になったら</h2><p>応募はかんたん1分。ご紹介は無料です。</p><a class="apply" href="%s">LINEで無料相談する</a></div>' + lp_banner("../") + '</div>'
+        '<div class="bigcta"><h2>この求人が気になったら</h2><p>応募はかんたん1分。ご紹介は無料です。</p><a class="apply" href="#oubo" data-x="%s">この求人に応募する</a></div>' + lp_banner("../") + '</div>'
+        '<script src="../oubo.js" defer></script>'
         '%s'
     ) % (e(cat_img(j["cat"], 1040, 455, j["id"])), e(j["cat"]), e(j["pref"]), e(j["city"]), e(t), tags, pay, e(apply_url),
          TEL.replace("-", ""), TEL, TEL_HOURS, e(j["job"]),
-         "".join("<p>%s</p>" % e(x) for x in about), dl,
+         "".join("<p>%s</p>" % e(x) for x in about), dl, apply_form(j, t, url),
          "".join("<li>✔ %s</li>" % e(x) for x in support),
          "工場・製造のお仕事をご紹介している職業紹介会社です。" if j.get("nodorm") else "寮付きのお仕事専門の職業紹介会社です。",
          pc, e(j["pref"]), "求人" if j.get("nodorm") else "寮付き求人", e(apply_url), rel)

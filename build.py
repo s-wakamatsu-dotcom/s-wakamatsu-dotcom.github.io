@@ -872,6 +872,18 @@ def pay_line(j):
     return "／".join(p)
 
 
+# GA4（寮付きLPと同じプロパティ）。一斉送信などで付けた ?src=… をその訪問中は覚えておき、
+# 応募窓口・LPへのリンクにも付けて渡す（どこから来た人が応募したか数えるため）
+GA_ID = "G-STSEM9XD8D"
+GA_HEAD = ('<script async src="https://www.googletagmanager.com/gtag/js?id=' + GA_ID + '"></script>'
+           '<script>(function(){var S="";try{var q=new URLSearchParams(location.search).get("src");'
+           'if(q){S=q.replace(/[^\\w-]/g,"").slice(0,20);sessionStorage.setItem("kyoei_src",S)}else{S=sessionStorage.getItem("kyoei_src")||""}}catch(x){}'
+           'window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag("js",new Date());'
+           'gtag("config","' + GA_ID + '",S?{src:S,site:"job"}:{site:"job"});window.KYOEI_SRC=S;'
+           'if(S)document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll(\'a[href*="kyoei-ryo.netlify.app"]\').forEach(function(a){'
+           'try{var u=new URL(a.href);if(!u.searchParams.get("src")){u.searchParams.set("src",S);a.href=u.toString()}}catch(x){}})})})()</script>')
+
+
 def page(title, desc, canon, body, ld=None, head_link="./", site="京栄センター 寮付きのお仕事", dock=True, extra_head="", body_class=""):
     ldtag = ""
     for one in (ld if isinstance(ld, list) else [ld] if ld else []):
@@ -886,7 +898,7 @@ def page(title, desc, canon, body, ld=None, head_link="./", site="京栄セン�
             '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
             '<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Zen+Kurenaido&family=Oswald:wght@600&display=swap" rel="stylesheet">'
             '<link rel="preconnect" href="https://images.unsplash.com">'
-            '<link rel="stylesheet" href="%sstyle.css">%s</head><body class="__BODYCLASS__">'
+            '<link rel="stylesheet" href="%sstyle.css">%s' + GA_HEAD + '</head><body class="__BODYCLASS__">'
             '<header><a class="logo" href="%s">京栄センター<small>%s</small></a><nav>'
             '<a href="%ssearch.html">求人をさがす</a><a href="%s#feat">特集</a><a href="%s#flow">応募の流れ</a><a href="%s#faq">よくある質問</a><a href="%s">京栄センターとは</a>'
             '<a class="cta" href="%s">無料相談</a></nav>'

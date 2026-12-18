@@ -14,7 +14,7 @@
     btn.disabled = true; btn.textContent = '送信しています…';
     var body = {
       kind: 'job_apply', jobId: d.job, jobTitle: d.title, pref: d.pref, city: d.city, base: d.base, jobUrl: d.url,
-      name: v('name'), phone: phone, age: v('age'), start: v('start'), note: v('note'), hp: v('hp')
+      name: v('name'), phone: phone, age: v('age'), start: v('start'), note: v('note'), hp: v('hp'), src: window.KYOEI_SRC || ''
     };
     fetch(d.endpoint, { method: 'POST', body: JSON.stringify(body) })
       .then(function (r) { return r.json(); })

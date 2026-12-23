@@ -32,10 +32,12 @@ def apply_form(j, t, url):
         '<form class="ofm" data-endpoint="%s" data-job="%s" data-title="%s" data-pref="%s" data-city="%s" data-base="%s" data-url="%s">'
         '<label>お名前<b>必須</b><input name="name" required maxlength="40" autocomplete="name" placeholder="例）山田 太郎"></label>'
         '<label>電話番号<b>必須</b><input name="phone" required type="tel" inputmode="tel" maxlength="15" autocomplete="tel" placeholder="例）09012345678"></label>'
+        '<details class="opt"><summary>年齢・働き始める時期など（任意）</summary>'
         '<label>年齢<input name="age" type="number" inputmode="numeric" min="15" max="80" placeholder="例）30"></label>'
         '<label>働き始められる時期<select name="start"><option value="">選んでください</option><option>すぐにでも</option>'
         '<option>1週間以内</option><option>2週間以内</option><option>1か月以内</option><option>未定・相談したい</option></select></label>'
         '<label>ひとこと（任意）<textarea name="note" maxlength="200" rows="2" placeholder="例）寮に今日から入りたい、夜勤OK など"></textarea></label>'
+        '</details>'
         '<input name="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">'
         '<button type="submit">この求人に応募する</button>'
         '<p class="note">入力いただいた情報は、京栄センターからお仕事のご紹介・ご連絡をするためだけに使います。</p>'
@@ -565,7 +567,7 @@ details p{margin:8px 0 0 22px;font-size:14.5px;color:var(--sub)}
 .sup{margin:0;padding-left:1.2em;font-size:14.5px}.sup li{margin:2px 0}.sup2{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0;list-style:none;margin:0}.sup2 li{background:var(--soft);border-radius:12px;padding:10px;font-size:13.5px;font-weight:700}
 .apply{display:block;text-align:center;background:linear-gradient(135deg,#19d36a,#06b04b);color:#fff;font-weight:900;font-size:17px;padding:15px;border-radius:14px;text-decoration:none;box-shadow:0 5px 0 #048a3a;margin:16px 0 6px}
 .tel{display:block;text-align:center;background:var(--soft);border:1.5px solid var(--line);color:var(--main);font-weight:900;font-size:18px;border-radius:14px;padding:11px;text-decoration:none;margin-top:10px}.tel small{display:block;font-weight:700;color:var(--sub);font-size:11px}
-.oubo .ofm{display:grid;gap:12px}.oubo label{display:grid;gap:4px;font-weight:700;font-size:14px}.oubo label b{display:inline-block;margin-left:6px;background:#e5484d;color:#fff;font-size:11px;padding:1px 6px;border-radius:4px;vertical-align:middle}.oubo input,.oubo select,.oubo textarea{font:inherit;font-weight:400;padding:12px;border:1px solid #c9d3dd;border-radius:10px;width:100%;box-sizing:border-box;background:#fff}.oubo .hp{position:absolute;left:-9999px;width:1px;height:1px}.oubo button{font:inherit;font-weight:800;font-size:17px;padding:15px;border:0;border-radius:999px;background:#06c755;color:#fff;cursor:pointer}.oubo button:disabled{opacity:.6}.oubo .omsg{font-weight:700;padding:12px;border-radius:10px;background:#eaf7ee;color:#106b2f}.oubo .omsg.ng{background:#fdecec;color:#a11}
+.oubo .ofm{display:grid;gap:12px}.oubo label{display:grid;gap:4px;font-weight:700;font-size:14px}.oubo label b{display:inline-block;margin-left:6px;background:#e5484d;color:#fff;font-size:11px;padding:1px 6px;border-radius:4px;vertical-align:middle}.oubo input,.oubo select,.oubo textarea{font:inherit;font-weight:400;padding:12px;border:1px solid #c9d3dd;border-radius:10px;width:100%;box-sizing:border-box;background:#fff}.oubo details.opt{border:1px dashed #c9d3dd;border-radius:10px;padding:10px 12px}.oubo details.opt summary{cursor:pointer;font-weight:700;font-size:14px;color:#456}.oubo details.opt label{margin-top:10px}.oubo .hp{position:absolute;left:-9999px;width:1px;height:1px}.oubo button{font:inherit;font-weight:800;font-size:17px;padding:15px;border:0;border-radius:999px;background:#06c755;color:#fff;cursor:pointer}.oubo button:disabled{opacity:.6}.oubo .omsg{font-weight:700;padding:12px;border-radius:10px;background:#eaf7ee;color:#106b2f}.oubo .omsg.ng{background:#fdecec;color:#a11}
 .cta2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:640px){.cta2{grid-template-columns:1fr}}
 .bigcta{background:linear-gradient(135deg,#0d7490,#14a3c7);color:#fff;border-radius:20px;padding:26px 20px;text-align:center;margin:30px 0}.bigcta h2{color:#fff;font-size:22px;margin:0 0 6px}.bigcta p{margin:0 0 10px;opacity:.95}
 .bigcta .apply{max-width:420px;margin:12px auto 0}.bigcta .tel{max-width:420px;margin:10px auto 0;background:#fff}
@@ -858,8 +860,34 @@ def man(n):
     return "%d万円" % round(n / 10000)
 
 
+# 求人タイトルを具体的にするための作業名（仕事内容に出てくる順ではなく、この並びの先にあるものを優先）
+TASKS = [
+    (r"NC旋盤", "NC旋盤"), (r"マシニング", "マシニング"), (r"プレス", "プレス作業"), (r"溶接", "溶接"), (r"塗装", "塗装"),
+    (r"射出成形|成形機|成型機", "成形機の操作"), (r"研磨", "研磨"), (r"切削", "切削加工"), (r"鋳造", "鋳造"), (r"メッキ|めっき", "メッキ"),
+    (r"フォークリフト", "フォークリフト"), (r"盛り付け|盛付", "盛り付け"), (r"検査|検品|目視", "検査"), (r"梱包|包装", "梱包"), (r"ピッキング", "ピッキング"),
+    (r"仕分", "仕分け"), (r"組立|組み立て|組付|組み付", "組立"), (r"ライン", "ライン作業"), (r"運搬|搬送", "運搬"),
+    (r"機械オペ|マシンオペ|オペレーター|機械操作", "機械操作"), (r"清掃|洗浄", "洗浄"),
+]
+
+
+def task_of(j):
+    text = nfkc(j.get("job", ""))
+    for rx, name in TASKS:
+        if re.search(rx, text) and name not in j["cat"] and not re.search(rx, j["cat"]):
+            return name
+    return ""
+
+
+def jobtitle_of(j):
+    """Google向けの職種名（仕事の名前だけ。寮・給与などの条件は入れない）"""
+    tk = task_of(j)
+    return j["cat"] + ("（%s）" % tk if tk else "")
+
+
 def title_of(j):
     bits = ([] if j.get("nodorm") else ["寮付き"]) + ([j["shift"]] if j["shift"] else [])
+    tk = task_of(j)
+    bits = ([tk] if tk else []) + bits
     return j["cat"] + ("（%s）" % "・".join(bits) if bits else "")
 
 
@@ -935,7 +963,8 @@ def job_page(j, posted, related=()):
     pc = "p%02d.html" % (PREFS.index(j["pref"]) + 1)
     url = BASE + "job/%s.html" % j["id"]
     apply_url = OUBO + "?from=job_" + j["id"]
-    desc_parts = ["<p>%s</p>" % e(j["job"]).replace("\n", "<br>")]
+    points = ([] if j.get("nodorm") else ["寮付き"]) + list(j["tags"])
+    desc_parts = (["<p>【ポイント】%s</p>" % e("・".join(points))] if points else []) + ["<p>%s</p>" % e(j["job"]).replace("\n", "<br>")]
     about = about_text(j)
     desc_parts.append("<p>【この職種について】<br>%s</p>" % "<br>".join(e(x) for x in about))
     for label, k in (("寮", "dorm"), ("特典", "bonus"), ("勤務時間", "hours"), ("休日", "holiday")):
@@ -944,7 +973,7 @@ def job_page(j, posted, related=()):
     support = [x for x in SUPPORT if not (j.get("nodorm") and re.search(r"寮|敷金", x))]
     desc_parts.append("<p>【サポート】<br>%s</p>" % "<br>".join("・" + e(x) for x in support))
     # Googleのルール: タイトルは職務名だけ／雇用主の名前を伏せる紹介会社は confidential／給与は雇用主（派遣会社）が出した時給だけ入れる
-    ld = {"@context": "https://schema.org/", "@type": "JobPosting", "title": j["cat"],
+    ld = {"@context": "https://schema.org/", "@type": "JobPosting", "title": jobtitle_of(j),
           "description": "".join(desc_parts), "datePosted": posted,
           "validThrough": (TODAY + datetime.timedelta(days=30)).isoformat() + "T23:59:59+09:00",
           "hiringOrganization": {"@type": "Organization", "name": "confidential"},
@@ -984,10 +1013,10 @@ def job_page(j, posted, related=()):
         '<div class="card"><div class="loc">📍 %s%s</div><h1>%s</h1><div class="tags">%s</div><div class="paybox">%s</div>'
         '<div class="cta2"><a class="apply" href="#oubo" data-x="%s">この求人に応募する</a><a class="tel" href="tel:%s">📞 %s<small>%s（通話無料）</small></a></div>'
         '<p class="note">履歴書なし・お名前と電話番号だけで応募できます。担当者がお電話かLINEでご案内します。</p></div>'
+        '%s'
         '<div class="card"><h2>お仕事の内容</h2><div class="body">%s</div></div>'
         '<div class="card"><h2>この職種について</h2>%s<p class="note">職種の一般的な説明です。くわしい内容は担当者からご案内します。</p></div>'
         '<div class="card"><h2>募集要項</h2><dl>%s</dl></div>'
-        '%s'
         '<div class="card"><h2>京栄センターのサポート</h2><ul class="sup2">%s</ul></div>'
         '<div class="card"><h2>京栄センターについて</h2><p>%s赴任の交通費、荷物の送料、'
         '携帯が止まっている方の手続きなど、働き始めるまでをまとめてサポートします。紹介先の会社名は、ご相談のあとに担当者からお伝えします。</p>'
@@ -996,8 +1025,8 @@ def job_page(j, posted, related=()):
         '<script src="../oubo.js" defer></script>'
         '%s'
     ) % (e(cat_img(j["cat"], 1040, 455, j["id"])), e(j["cat"]), e(j["pref"]), e(j["city"]), e(t), tags, pay, e(apply_url),
-         TEL.replace("-", ""), TEL, TEL_HOURS, e(j["job"]),
-         "".join("<p>%s</p>" % e(x) for x in about), dl, apply_form(j, t, url),
+         TEL.replace("-", ""), TEL, TEL_HOURS, apply_form(j, t, url), e(j["job"]),
+         "".join("<p>%s</p>" % e(x) for x in about), dl,
          "".join("<li>✔ %s</li>" % e(x) for x in support),
          "工場・製造のお仕事をご紹介している職業紹介会社です。" if j.get("nodorm") else "寮付きのお仕事専門の職業紹介会社です。",
          pc, e(j["pref"]), "求人" if j.get("nodorm") else "寮付き求人", e(apply_url), rel)

@@ -340,7 +340,25 @@ def category(job):
     return "製造スタッフ"
 
 
+def site_key(name, pref):
+    t = nfkc(name)
+    t = re.sub(r"【[^】]*】|\[[^\]]*\]|（[^）]*）|\([^)]*\)", "", t)
+    t = re.sub(r"(日勤|夜勤|2交替|二交替|3交替|三交替|4組2交替|交替|常昼|★.*|☆.*)", "", t)
+    # 現場名そのものはリポジトリに置かないので、番号（ハッシュ）にして照らし合わせる
+    return hashlib.sha1((re.sub(r"\s+", " ", t).strip() + "|" + pref).encode()).hexdigest()[:16]
+
+
+def load_sites():
+    """現場ごとに調べた勤務地（市区町村・番地）と主な製品。案件一覧の住所欄で市区町村が読めない求人の補いに使う。"""
+    try:
+        return json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "sites.json"), encoding="utf-8"))
+    except Exception:
+        return {}
+
+
 def sanitize(values, urls=None):
+    sites = load_sites()
+    used = [0, 0]
     urls = urls or {}
     fetched = [0, 0]
     head = [str(x) for x in values[0]]
@@ -361,7 +379,11 @@ def sanitize(values, urls=None):
             drop("媒体掲載NGの指定あり"); continue
         if re.fullmatch(r"0+", r["headcount"] or ""):
             drop("募集人数0"); continue
+        site = sites.get(site_key(r["name"], r["pref"]), {})
         r["addr"] = clean_addr(r["addr"])
+        if MANAGED.search(r["addr"]) and site.get("city"):  # 調べた工場の所在地があればそれを使う
+            r["addr"] = r["pref"] + site["city"] + site.get("street", "")
+            used[0] += 1
         if MANAGED.search(r["addr"]):  # 派遣会社の管理事務所の住所しか書かれていないときは、本文の研修地・勤務地を使う
             w = WORKAT.search(nfkc(r["access"] + "\n" + r["job"]).replace("⻑", "長"))
             if not w:
@@ -375,6 +397,10 @@ def sanitize(values, urls=None):
         if r["pref"] not in PREFS:
             drop("都道府県なし"); continue
         city = city_of(r["pref"], r["addr"])
+        if not city and site.get("city"):
+            city = site["city"]  # 住所欄が空・読めないときは、調べた工場の所在地を使う
+            r["addr"] = r["pref"] + city + site.get("street", "")
+            used[0] += 1
         if not city:
             drop("市区町村が不明"); continue
         # 番地まで（2026-12-15 若松さんOK：派遣先が分かってもよい）。都道府県・市区町村を除いた1行目だけ使う
@@ -434,6 +460,9 @@ def sanitize(values, urls=None):
             job = (job + "\n" if job else "") + ("" if nodorm else "寮付きの") + "%sのお仕事です。くわしい内容は担当者からご案内します。" % cat.replace("スタッフ", "")
         if env:
             job = job + "\n【職場の補足】\n" + "\n".join(env[:4])
+        prod = site.get("product", "")
+        if prod:
+            used[1] += 1
         key = (r["pref"], city, cat, shift, hourly, monthly, job[:60])
         if key in seen:
             drop("重複"); continue
@@ -478,13 +507,14 @@ def sanitize(values, urls=None):
             "hourly": hourly, "monthly": monthly, "job": job, "tags": tags,
             "dorm": "" if nodorm else dormfee, "bonus": bonus,
             "hours": clean_text(r["hours"], toks, rx), "holiday": clean_text(r["holiday"], toks, rx),
-            "access": clean_text(r["access"], toks, rx), "emp": emp, "etype": etype, "nodorm": nodorm,
+            "access": clean_text(r["access"], toks, rx), "emp": emp, "etype": etype, "nodorm": nodorm, "prod": prod,
         })
     ids = {}
     for j in out:  # 同じ番号が出たら枝番を付ける
         n = ids.get(j["id"], 0); ids[j["id"]] = n + 1
         if n:
             j["id"] = j["id"][:8] + "%02d" % n
+    print("調べた勤務地で補った求人: %d件／主な製品を載せた求人: %d件" % (used[0], used[1]))
     if fetched[0]:
         print("派遣会社の求人ページから仕事内容を補った求人: %d件（見に行った %d件）" % (fetched[1], fetched[0]))
     return out, skip
@@ -712,6 +742,8 @@ def about_text(j):
     """求人ページに足す「職種の説明」。求人ごとの欄（勤務地・勤務形態・給与・寮）と、職種の一般的な説明から組み立てる。"""
     out = []
     lead = "%s%sでの%sのお仕事です。" % (j["pref"], j["city"], j["cat"].replace("スタッフ", ""))
+    if j.get("prod"):
+        lead += "勤務先の主な製品・取扱品は%sです。" % j["prod"]
     pay = []
     if j["hourly"]:
         pay.append("時給%s" % yen(j["hourly"]))
@@ -1038,6 +1070,8 @@ def job_page(j, posted, related=()):
     apply_url = OUBO + "?from=job_" + j["id"]
     points = ([] if j.get("nodorm") else ["寮付き"]) + list(j["tags"])
     desc_parts = (["<p>【ポイント】%s</p>" % e("・".join(points))] if points else []) + ["<p>%s</p>" % e(j["job"]).replace("\n", "<br>")]
+    if j.get("prod"):
+        desc_parts.append("<p>【主な製品・取扱品】<br>%s</p>" % e(j["prod"]))
     about = about_text(j)
     desc_parts.append("<p>【この職種について】<br>%s</p>" % "<br>".join(e(x) for x in about))
     for label, k in (("寮", "dorm"), ("特典", "bonus"), ("勤務時間", "hours"), ("休日", "holiday")):
@@ -1070,6 +1104,8 @@ def job_page(j, posted, related=()):
         tags = '<span class="tag o">寮付き</span>' + tags
     dl = "<dt>勤務地</dt><dd>%s%s%s%s</dd>" % (e(j["pref"]), e(j["city"]), e(j.get("street", "")),
                                           "\n最寄り・通勤：" + e(j["access"]).replace("\n", "／") if j["access"] else "")
+    if j.get("prod"):
+        dl += "<dt>主な製品</dt><dd>%s</dd>" % e(j["prod"])
     for label, k in (("雇用形態", "emp"), ("勤務形態", "shift"), ("勤務時間", "hours"), ("休日", "holiday"),
                      ("寮", "dorm"), ("特典", "bonus")):
         if j.get(k):

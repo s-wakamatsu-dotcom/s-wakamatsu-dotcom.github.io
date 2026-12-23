@@ -572,6 +572,15 @@ header nav{display:flex;gap:4px;align-items:center}header nav a{font-size:12.5px
 header nav a.cta{background:var(--line-g);color:#fff;padding:7px 12px}@media(max-width:640px){header nav a:not(.cta){display:none}}
 .wrap{max-width:1040px;margin:0 auto;padding:0 16px 16px}.narrow{max-width:760px}
 .card{background:#fff;border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 6px 24px rgba(13,60,80,.06)}
+.article{max-width:860px;margin:0 auto}.article h1{font-size:26px;line-height:1.45;margin:8px 0 10px}.lead2{color:var(--sub);margin:0 0 14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}.kpis div{background:#fff;border-radius:14px;padding:14px;box-shadow:0 6px 24px rgba(13,60,80,.06)}.kpis small{display:block;color:var(--sub);font-size:12px}.kpis b{display:block;font-size:22px;color:var(--main);margin-top:2px}
+.dtable{width:100%;border-collapse:collapse;font-size:14px}.dtable th,.dtable td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left;font-weight:500;vertical-align:middle}.dtable td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}.dtable td.bc{width:30%}.dtable td.s{color:var(--sub);font-size:12px}.bar{display:block;height:10px;background:linear-gradient(90deg,var(--main),var(--main2));border-radius:5px}
+@media(max-width:600px){.dtable td.bc{display:none}}
+ul.pts{padding-left:1.2em;margin:8px 0}ul.pts li{margin:6px 0}
+.calc label{display:block;margin:12px 0 4px;font-weight:700;font-size:14px}.calc input,.calc select{display:block;width:100%;box-sizing:border-box;padding:11px;border:1px solid #cbd5db;border-radius:10px;font-size:16px;margin-top:4px;background:#fff}.calc small{display:block;font-weight:500;color:var(--sub);font-size:12px;margin-top:3px}
+.cres .big{background:var(--soft);border-radius:14px;padding:16px;text-align:center;margin-bottom:12px}.cres .big b{display:block;font-size:34px;color:var(--main);margin:4px 0}.cres .big small{color:var(--sub);font-size:13px}
+.glist{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.glist a{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);text-decoration:none}.glist a b{display:block;color:var(--main);margin-bottom:4px}.glist a span{font-size:13px;color:var(--sub)}
+.calcl{margin:10px 0 0;font-size:14px}.cite{background:var(--cream)}
 h1{font-size:23px;line-height:1.45;margin:6px 0 10px}h2{font-size:19px;margin:0 0 12px;line-height:1.4}
 .sec{margin:34px 0 10px}.sec h2{font-size:21px;display:flex;align-items:center;gap:10px}.sec h2:before{content:"";width:6px;height:24px;border-radius:3px;background:linear-gradient(var(--accent),#ffb266)}
 .sec p.lead{margin:-4px 0 12px;color:var(--sub);font-size:14px}
@@ -770,7 +779,7 @@ SUPPORT = ["就業にかかる費用は京栄センターが負担します", "�
            "日払い・前払いができるお仕事もあります"]
 FOOT = ("<footer>株式会社京栄センター（有料職業紹介事業 許可番号 23-ユ-301956）<br>"
         "ご紹介は無料です。求職者の方から手数料をいただくことはありません。<br>"
-        "掲載内容は毎日更新しています。募集が終了した求人は掲載を終了します。</footer>")
+        "掲載内容は毎日更新しています。募集が終了した求人は掲載を終了します。<br><a href=\"" + BASE + "guide.html\">お役立ち・データ</a>　<a href=\"" + BASE + "data.html\">寮付き工場求人データレポート</a>　<a href=\"" + BASE + "tool-tedori.html\">手取り計算</a></footer>")
 e = html.escape
 
 # 写真はUnsplash（無料で商用利用できるライセンス）から直接読み込む
@@ -1036,7 +1045,7 @@ def page(title, desc, canon, body, ld=None, head_link="./", site="京栄セン�
             '<a href="%ssearch.html">求人をさがす</a><a href="%s#feat">特集</a><a href="%s#flow">応募の流れ</a><a href="%s#faq">よくある質問</a><a href="%s">京栄センターとは</a>'
             '<a class="cta" href="%s">無料相談</a></nav>'
             '<details class="mnav"><summary aria-label="メニュー"><i></i></summary><div><a href="__HL__search.html">求人をさがす</a><a href="__HL__#feat">特集</a>'
-            '<a href="__HL__#area">勤務地から探す</a><a href="__HL__#flow">応募の流れ</a><a href="__HL__#faq">よくある質問</a><a href="__LP__">京栄センターとは</a></div></details></header>'
+            '<a href="__HL__guide.html">お役立ち・データ</a><a href="__HL__#area">勤務地から探す</a><a href="__HL__#flow">応募の流れ</a><a href="__HL__#faq">よくある質問</a><a href="__LP__">京栄センターとは</a></div></details></header>'
             '<main class="wrap">%s</main>%s%s</body></html>'
             ) % (e(title), e(desc), e(canon), ldtag, e(title), e(desc), e(BASE + "ogp.jpg"), head_link, extra_head,
                  head_link, e(site.replace("京栄センター ", "")), head_link, head_link, head_link, head_link, e(lp_url("", "header")), e(OUBO + "?from=header"),
@@ -1100,6 +1109,11 @@ def job_page(j, posted, related=()):
     if j["monthly"]:
         pay += "<div><small>月収例</small><b>%s</b></div>" % man(j["monthly"])
     tags = "".join('<span class="tag%s">%s</span>' % (" o" if x in ("寮費無料", "入社祝い金あり") else "", e(x)) for x in j["tags"])
+    calc = ""
+    if j["hourly"] and not j.get("nodorm"):
+        fee = dorm_fee(j)
+        calc = '<p class="calcl"><a href="../tool-tedori.html?h=%d%s">この求人の手取りを計算する（寮費・光熱費を引いた金額）</a></p>' % (
+            j["hourly"], "&fee=%d" % fee if fee is not None else "")
     if not j.get("nodorm"):
         tags = '<span class="tag o">寮付き</span>' + tags
     dl = "<dt>勤務地</dt><dd>%s%s%s%s</dd>" % (e(j["pref"]), e(j["city"]), e(j.get("street", "")),
@@ -1121,7 +1135,7 @@ def job_page(j, posted, related=()):
             '<a class="more" href="../%s">%sの求人をもっと見る</a>' % (cf, e(j["cat"])) if cf else "")
     body = cr_html + (
         '<div class="narrow" style="margin:0 auto"><div class="jhero"><img src="%s" alt="%sのイメージ" width="1040" height="455"><span>写真はイメージです</span></div>'
-        '<div class="card"><div class="loc">📍 %s%s</div><h1>%s</h1><div class="tags">%s</div><div class="paybox">%s</div>'
+        '<div class="card"><div class="loc">📍 %s%s</div><h1>%s</h1><div class="tags">%s</div><div class="paybox">%s</div>%s'
         '<div class="cta2"><a class="apply" href="#oubo" data-x="%s">この求人に応募する</a><a class="tel" href="tel:%s">📞 %s<small>%s（通話無料）</small></a></div>'
         '<p class="note">履歴書なし・お名前と電話番号だけで応募できます。担当者がお電話かLINEでご案内します。</p></div>'
         '%s'
@@ -1135,7 +1149,7 @@ def job_page(j, posted, related=()):
         '<div class="bigcta"><h2>この求人が気になったら</h2><p>応募はかんたん1分。ご紹介は無料です。</p><a class="apply" href="#oubo" data-x="%s">この求人に応募する</a></div>' + lp_banner("../") + '</div>'
         '<script src="../oubo.js" defer></script>'
         '%s'
-    ) % (e(cat_img(j["cat"], 1040, 455, j["id"])), e(j["cat"]), e(j["pref"]), e(j["city"]), e(t), tags, pay, e(apply_url),
+    ) % (e(cat_img(j["cat"], 1040, 455, j["id"])), e(j["cat"]), e(j["pref"]), e(j["city"]), e(t), tags, pay, calc, e(apply_url),
          TEL.replace("-", ""), TEL, TEL_HOURS, apply_form(j, t, url), e(j["job"]),
          "".join("<p>%s</p>" % e(x) for x in about), dl,
          "".join("<li>✔ %s</li>" % e(x) for x in support),
@@ -1208,6 +1222,356 @@ def area_data(name, items_, pref=None):
         lead += "寮費無料のお仕事が%d件あります。" % free
     return ('<div class="card adata"><h2>%sの求人データ</h2><p>%s</p><dl>%s</dl><p class="note">%s時点。掲載中の求人から集計しています。</p></div>'
             % (e(name), e(lead), rows, TODAY.strftime("%Y年%-m月%-d日")))
+
+
+
+# ---------- データレポート・ツール・ガイド（サイトを肉厚にするページ） ----------
+def _num(s):
+    return int(s.replace(",", ""))
+
+
+def dorm_fee(j):
+    """寮費（月額・自己負担）の目安。読み取れないときは None。寮費無料は0"""
+    if j.get("nodorm"):
+        return None
+    if "寮費無料" in j["tags"]:
+        return 0
+    t = unicodedata.normalize("NFKC", j.get("dorm") or "")
+    for line in t.split("\n"):
+        m = re.match(r"\s*[¥]?([\d,]{4,6})\s*円", line)
+        if m and 5000 <= _num(m.group(1)) <= 100000:
+            return _num(m.group(1))
+        m = re.search(r"実費\s*(\d(?:\.\d)?)\s*万", line)
+        if m:
+            return int(float(m.group(1)) * 10000)
+        if re.search(r"補助|光熱|水道|電気|駐車|管理費|備品|リース|布団|保証|敷金|入寮月|初月", line) and not re.match(r"(寮費|家賃)", line):
+            continue
+        m = re.search(r"日額\s*[¥]?([\d,]{3,6})", line)
+        if m and 300 <= _num(m.group(1)) <= 3000:
+            return _num(m.group(1)) * 30
+        m = re.search(r"([\d,]{4,6})\s*円?\s*[~〜～\-]\s*([\d,]{4,6})", line)
+        if m:
+            a, b = _num(m.group(1)), _num(m.group(2))
+            if 5000 <= a <= 100000 and a <= b <= 120000:
+                return (a + b) // 2
+        m = re.search(r"(?:寮費|家賃)[^\d]{0,8}([\d,]{4,6})", line)
+        if m and 5000 <= _num(m.group(1)) <= 100000:
+            return _num(m.group(1))
+    return None
+
+
+def util_fee(j):
+    t = unicodedata.normalize("NFKC", j.get("dorm") or "")
+    for line in t.split("\n"):
+        if "光熱" in line:
+            m = re.search(r"([\d,]{4,6})\s*円", line)
+            if m and 3000 <= _num(m.group(1)) <= 40000:
+                return _num(m.group(1))
+    return None
+
+
+def _med(xs):
+    xs = sorted(xs)
+    if not xs:
+        return 0
+    n = len(xs)
+    return xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) // 2
+
+
+def _avg(xs):
+    return round(sum(xs) / len(xs) / 10) * 10 if xs else 0
+
+
+def _shift_group(s):
+    s = s or ""
+    if s in ("日勤", "昼専"):
+        return "日勤のみ"
+    if s == "夜勤":
+        return "夜勤専属"
+    if s.startswith("3交替"):
+        return "3交替"
+    if s.startswith("2交替") or s.startswith("交替"):
+        return "2交替・交替制"
+    return None
+
+
+SHIFT_ORDER = ["日勤のみ", "2交替・交替制", "3交替", "夜勤専属"]
+
+
+def _bars(rows, unit_fmt, maxv=None):
+    """rows: [(ラベル(HTML), 値, 補足)] → 横棒つきの表"""
+    maxv = maxv or max((v for _, v, _ in rows), default=1) or 1
+    return ('<table class="dtable"><tbody>%s</tbody></table>' % "".join(
+        '<tr><th>%s</th><td class="n">%s</td><td class="bc"><i class="bar" style="width:%d%%"></i></td><td class="s">%s</td></tr>'
+        % (lb, unit_fmt(v), max(2, int(v * 100 / maxv)), sub) for lb, v, sub in rows))
+
+
+def _guide_page(fname, h1, lead, body, title, desc, crumb, urls, out, ld=None):
+    cr_html, cr_ld = crumbs([("お役立ち・データ", "guide.html"), (crumb, None)] if fname != "guide.html" else [(crumb, None)])
+    html = cr_html + ('<div class="article"><h1>%s</h1><p class="lead2">%s</p>%s'
+                      '<div class="bigcta"><h2>寮付きのお仕事、相談してみませんか？</h2><p>履歴書なし・6つの質問に答えるだけ。ご紹介は無料です。</p>'
+                      '<a class="apply" href="%s">LINEで無料相談する</a><a class="tel" href="tel:%s">📞 %s<small>%s（通話無料）</small></a></div>%s'
+                      '<p><a href="guide.html">お役立ち・データの一覧へ</a>　<a href="./">トップへもどる</a></p></div>') % (
+        e(h1), lead, body, e(OUBO + "?from=" + fname[:-5]), TEL.replace("-", ""), TEL, TEL_HOURS, lp_banner())
+    lds = [cr_ld] + ([ld] if isinstance(ld, dict) else (ld or []))
+    with open(os.path.join(out, fname), "w", encoding="utf-8") as f:
+        f.write(page(title, desc, BASE + fname, html, lds))
+    urls.append(BASE + fname)
+
+
+GUIDES = [  # (ファイル名, 見出し, 説明)
+    ("data.html", "寮付き工場求人データレポート", "都道府県別・職種別の平均時給、寮費の相場などを毎日集計"),
+    ("tool-tedori.html", "寮付き求人の手取り計算", "時給・残業・夜勤・寮費から、手元に残るお金を計算"),
+    ("tool-shoki.html", "入寮から初めての給料日までのお金", "給料日までに必要な生活費を計算"),
+    ("guide-ryohi.html", "寮費・光熱費の相場", "寮付き求人の寮費はいくら？無料はどれくらい？"),
+    ("guide-kotai.html", "日勤・交替勤務・夜勤の給料のちがい", "勤務形態ごとの時給・月収をデータで比較"),
+]
+
+
+def extra_pages(jobs, by, out, urls):
+    asof = TODAY.strftime("%Y年%-m月%-d日")
+    month = TODAY.strftime("%Y年%-m月")
+    n_all = len(jobs)
+    hs_all = [j["hourly"] for j in jobs if j.get("hourly")]
+    ms_all = [j["monthly"] for j in jobs if j.get("monthly")]
+    dorm_jobs = [j for j in jobs if not j.get("nodorm")]
+    fees = [(j, dorm_fee(j)) for j in dorm_jobs]
+    known = [f for _, f in fees if f is not None]
+    paid = [f for f in known if f > 0]
+    free_n = sum(1 for f in known if f == 0)
+    utils = [u for u in (util_fee(j) for j in dorm_jobs) if u]
+    single = sum(1 for j in dorm_jobs if re.search(r"個室|1K|1R|1DK|ワンルーム|レオパレス", unicodedata.normalize("NFKC", j.get("dorm") or "")))
+    iwai = sum(1 for j in jobs if "入社祝い金あり" in j["tags"])
+    car = sum(1 for j in jobs if "車通勤OK" in j["tags"])
+    note = '<p class="note">%s時点。京栄センターに掲載中の工場求人%s件（うち寮付き%s件）を集計しました（重複・募集終了は除く）。毎日更新しています。</p>' % (asof, "{:,}".format(n_all), "{:,}".format(len(dorm_jobs)))
+    cite = ('<div class="card cite"><h2>このデータの引用について</h2><p>記事やSNSなどで自由に引用していただけます。'
+            '引用するときは「出典：京栄センター調べ」と、このページへのリンク（%sdata.html）を載せてください。</p></div>' % BASE)
+
+    # 都道府県（10件以上）
+    pref_rows = []
+    for p in PREFS:
+        v = by.get(p, [])
+        hs = [j["hourly"] for j in v if j.get("hourly")]
+        if len(hs) >= 10:
+            fr = sum(1 for j in v if "寮費無料" in j["tags"])
+            pref_rows.append((p, _avg(hs), len(v), fr))
+    pref_rows.sort(key=lambda x: -x[1])
+    # 職種
+    cat_rows = []
+    for c in CAT_ORDER:
+        v = [j for j in jobs if j["cat"] == c]
+        hs = [j["hourly"] for j in v if j.get("hourly")]
+        if len(hs) >= 10:
+            cat_rows.append((c, _avg(hs), len(v)))
+    cat_rows.sort(key=lambda x: -x[1])
+    # 勤務形態
+    sh = {}
+    for j in jobs:
+        g = _shift_group(j["shift"])
+        if g:
+            sh.setdefault(g, []).append(j)
+    sh_rows = [(g, _avg([j["hourly"] for j in sh[g] if j.get("hourly")]), _avg([j["monthly"] for j in sh[g] if j.get("monthly")]), len(sh[g]))
+               for g in SHIFT_ORDER if g in sh]
+    # 時給の分布
+    bins = [("1,200円未満", 0, 1200), ("1,200〜1,399円", 1200, 1400), ("1,400〜1,599円", 1400, 1600), ("1,600〜1,799円", 1600, 1800),
+            ("1,800〜1,999円", 1800, 2000), ("2,000円以上", 2000, 10 ** 6)]
+    hbin = [(lb, sum(1 for h in hs_all if a <= h < b)) for lb, a, b in bins]
+    fbins = [("無料", 0, 1), ("2万円以下", 1, 20001), ("2万〜3万円", 20001, 30001), ("3万〜4万円", 30001, 40001), ("4万〜5万円", 40001, 50001), ("5万円をこえる", 50001, 10 ** 7)]
+    fbin = [(lb, sum(1 for f in known if a <= f < b)) for lb, a, b in fbins]
+
+    def pct(a, b):
+        return "%d%%" % round(a * 100 / b) if b else "-"
+
+    pref_link = lambda p: '<a href="p%02d.html">%s</a>' % (PREFS.index(p) + 1, e(p))
+    catl = lambda c: ('<a href="%s">%s</a>' % (cat_file(c), e(c)) if cat_file(c) else e(c))
+    top3 = "、".join("%s（%s）" % (p, yen(h)) for p, h, _, _ in pref_rows[:3])
+    best_cat = cat_rows[0] if cat_rows else None
+    sd = dict((g, (h, m)) for g, h, m, _ in sh_rows)
+    summary = [
+        "掲載中の工場求人の平均時給は<b>%s</b>（中央値%s）です。" % (yen(_avg(hs_all)), yen(_med(hs_all))),
+        "平均時給が高い都道府県は %s です。" % e(top3) if pref_rows else "",
+        ("職種別では「%s」が平均%sでいちばん高くなっています。" % (e(best_cat[0]), yen(best_cat[1]))) if best_cat else "",
+        ("日勤のみのお仕事（平均%s）にくらべ、3交替のお仕事は平均%sで、時給で%s高くなっています。" % (
+            yen(sd["日勤のみ"][0]), yen(sd["3交替"][0]), yen(sd["3交替"][0] - sd["日勤のみ"][0]))) if "日勤のみ" in sd and "3交替" in sd else "",
+        "寮費がわかる求人のうち<b>%s</b>が寮費無料。寮費がかかる場合の中央値は月%sです。" % (pct(free_n, len(known)), yen(_med(paid))) if known else "",
+    ]
+    kpis = ('<div class="kpis"><div><small>掲載中の工場求人</small><b>%s件</b></div><div><small>平均時給</small><b>%s</b></div>'
+            '<div><small>平均月収例</small><b>%s</b></div><div><small>寮費無料（寮費がわかる求人中）</small><b>%s</b></div>'
+            '<div><small>入社祝い金あり</small><b>%s</b></div><div><small>車通勤OK</small><b>%s</b></div></div>') % (
+        "{:,}".format(n_all), yen(_avg(hs_all)), man(_avg(ms_all)), pct(free_n, len(known)), pct(iwai, n_all), pct(car, n_all))
+    body = (kpis + '<div class="card"><h2>%sのポイント</h2><ul class="pts">%s</ul></div>' % (month, "".join("<li>%s</li>" % s for s in summary if s))
+            + '<div class="card"><h2>都道府県別の平均時給ランキング</h2><p>求人が10件以上ある都道府県だけを並べています。</p>%s</div>' % _bars(
+                [("%d. %s" % (i, pref_link(p)), h, "%d件・寮費無料%d件" % (n, fr)) for i, (p, h, n, fr) in enumerate(pref_rows, 1)], yen,
+                maxv=pref_rows[0][1] if pref_rows else None)
+            + '<div class="card"><h2>職種別の平均時給</h2>%s</div>' % _bars([(catl(c), h, "%d件" % n) for c, h, n in cat_rows], yen)
+            + '<div class="card"><h2>勤務形態別の平均時給・月収例</h2>%s<p class="note">時給は基本の時給で、深夜の割増は入っていません。夜勤・交替勤務の月収例は割増を含みます。</p><p><a href="guide-kotai.html">勤務形態ごとのちがいをくわしく見る</a></p></div>' % _bars(
+                [(e(g), h, "月収例 %s・%d件" % (man(m), n)) for g, h, m, n in sh_rows], yen)
+            + '<div class="card"><h2>時給の分布</h2>%s</div>' % _bars([(e(lb), n, pct(n, len(hs_all))) for lb, n in hbin], lambda v: "%s件" % "{:,}".format(v))
+            + '<div class="card"><h2>寮費（月額・自己負担）の分布</h2><p>寮の説明から寮費が読み取れた%s件を集計しています。</p>%s<p><a href="guide-ryohi.html">寮費・光熱費の相場をくわしく見る</a></p></div>' % (
+                "{:,}".format(len(known)), _bars([(e(lb), n, pct(n, len(known))) for lb, n in fbin], lambda v: "%s件" % "{:,}".format(v)))
+            + '<div class="card"><h2>集計の方法</h2><ul class="pts"><li>対象は京栄センターのサイトに掲載中の求人です（同じ求人の重複や募集人数0の求人は除いています）。</li>'
+              '<li>平均時給は、時給が書かれている求人の単純平均を10円単位で丸めています。</li><li>月収例は求人に書かれている例の平均で、残業や深夜の割増を含むことがあります。</li>'
+              '<li>寮費は求人ごとの書き方がちがうため、金額が読み取れたものだけを集計しています。幅がある場合は真ん中の金額にしています。</li></ul></div>'
+            + note + cite)
+    ds_ld = {"@context": "https://schema.org", "@type": "Dataset", "name": "寮付き工場求人データレポート（%s）" % month,
+             "description": "京栄センターに掲載中の寮付き・工場求人%d件の平均時給、都道府県別・職種別・勤務形態別の時給、寮費の分布。毎日更新。" % n_all,
+             "url": BASE + "data.html", "creator": {"@type": "Organization", "name": "株式会社京栄センター"},
+             "dateModified": TODAY.isoformat(), "spatialCoverage": "日本", "license": BASE + "data.html",
+             "isAccessibleForFree": True}
+    _guide_page("data.html", "寮付き工場求人データレポート（%s版）" % month,
+                "全国の工場求人%s件（うち寮付き%s件）から、平均時給・都道府県別ランキング・職種別の時給・寮費の相場をまとめました。" % ("{:,}".format(n_all), "{:,}".format(len(dorm_jobs))),
+                body, "寮付き工場求人データレポート%s｜平均時給%s・都道府県別ランキング｜京栄センター" % (month, yen(_avg(hs_all))),
+                "寮付き工場求人%s件を集計。平均時給%s、時給が高い都道府県は%s。職種別・勤務形態別の時給、寮費の相場も掲載。毎日更新。" % (
+                    "{:,}".format(n_all), yen(_avg(hs_all)), top3), "データレポート", urls, out, ds_ld)
+
+    # ---- 寮費・光熱費の相場 ----
+    pf = []
+    for p in PREFS:
+        v = [f for j, f in fees if j["pref"] == p and f is not None]
+        if len(v) >= 10:
+            pf.append((p, sum(1 for f in v if f == 0), len(v), _med([f for f in v if f > 0])))
+    pf.sort(key=lambda x: -x[1] / x[2])
+    body = ('<div class="kpis"><div><small>寮費無料の割合</small><b>%s</b></div><div><small>寮費の中央値（有料のとき）</small><b>%s</b></div>'
+            '<div><small>光熱費の中央値</small><b>%s</b></div><div><small>個室・1Kとわかる寮</small><b>%s件</b></div></div>') % (
+        pct(free_n, len(known)), yen(_med(paid)), yen(_med(utils)) if utils else "-", "{:,}".format(single))
+    body += ('<div class="card"><h2>寮費はいくら？</h2><p>寮費がわかる求人%s件のうち、寮費無料は%s件（%s）。寮費がかかる求人では、月%s前後がいちばん多く、中央値は%sでした。'
+             '寮費は給料から天引きされるのが一般的なので、求人を比べるときは「時給」だけでなく「寮費を引いたあとにいくら残るか」で比べるのがおすすめです。</p>%s'
+             '<p><a href="tool-tedori.html">寮費を引いた手取りを計算する</a>　<a href="t-ryohi.html">寮費無料のお仕事を見る</a></p></div>') % (
+        "{:,}".format(len(known)), "{:,}".format(free_n), pct(free_n, len(known)),
+        max(fbin[1:], key=lambda x: x[1])[0] if paid else "-", yen(_med(paid)),
+        _bars([(e(lb), n, pct(n, len(known))) for lb, n in fbin], lambda v: "%s件" % "{:,}".format(v)))
+    body += ('<div class="card"><h2>都道府県別・寮費無料の割合</h2><p>寮費がわかる求人が10件以上ある都道府県です。</p>%s</div>') % _bars(
+        [(pref_link(p), round(fr * 100 / n), "%d件中%d件・有料の中央値%s" % (n, fr, yen(md) if md else "-")) for p, fr, n, md in pf],
+        lambda v: "%d%%" % v, maxv=100)
+    body += ('<div class="card"><h2>光熱費はどれくらい？</h2><p>寮の光熱費（電気・ガス・水道）は、①毎月決まった金額を天引き、②使った分を払う、の2つのパターンがあります。'
+             '金額が書かれている求人%s件では、月%s前後（中央値）でした。寮費無料の求人でも光熱費は自分で払うことが多いので、確認しておきましょう。</p></div>') % (
+        "{:,}".format(len(utils)), yen(_med(utils)) if utils else "-")
+    body += ('<div class="card"><h2>寮の種類</h2><ul class="pts"><li><b>個室寮（1K・1Rなど）</b>：アパートの1部屋を寮として使うタイプ。家具・家電が付いていることが多く、プライベートが守られます。</li>'
+             '<li><b>ワンルームマンション・レオパレスタイプ</b>：ベッド・冷蔵庫・洗濯機などが備え付けで、すぐに生活を始められます。</li>'
+             '<li><b>相部屋・ルームシェア</b>：キッチンやお風呂を共用するタイプ。寮費が安めのことがあります。</li></ul>'
+             '<p>掲載中の寮付き求人のうち、説明に「個室」「1K」などと書かれているものは%s件ありました。</p></div>') % "{:,}".format(single)
+    body += ('<div class="card"><h2>入寮前にチェックしたいこと</h2><ul class="pts"><li>寮費は月いくらか、日割りか（入寮月・退寮月の計算）</li><li>光熱費は定額か、使った分か</li>'
+             '<li>布団・家具・家電のレンタル代がかかるか</li><li>駐車場代（車を持っていく場合）</li><li>寮費無料に条件（出勤率など）があるか</li></ul></div>') + note
+    _guide_page("guide-ryohi.html", "寮付き求人の寮費・光熱費の相場（%s）" % month,
+                "寮付きのお仕事の寮費はいくらくらい？寮費無料はどれくらいある？掲載中の求人データから相場をまとめました。", body,
+                "寮費の相場は？寮付き求人%s件のデータ｜寮費無料%s・光熱費も｜京栄センター" % ("{:,}".format(len(known)), pct(free_n, len(known))),
+                "寮付き工場求人の寮費の相場を掲載中の求人から集計。寮費無料は%s、有料の中央値は月%s。都道府県別の寮費無料の割合、光熱費、寮の種類も解説。" % (
+                    pct(free_n, len(known)), yen(_med(paid))), "寮費・光熱費の相場", urls, out)
+
+    # ---- 勤務形態のちがい ----
+    expl = {"日勤のみ": "朝から夕方までの固定。生活リズムを整えやすく、はじめての方にも人気です。",
+            "2交替・交替制": "日勤と夜勤を1週間などの周期で入れ替わります。夜勤の週は深夜割増がつくぶん、月収が上がります。",
+            "3交替": "朝・昼・夜の3つの時間帯を入れ替わります。24時間動く工場に多く、深夜割増や交替手当で月収が高くなりやすい働き方です。",
+            "夜勤専属": "夜の時間帯に固定。深夜割増が毎日つき、生活リズムも一定にできます。"}
+    links = {"日勤のみ": "t-nikkin.html", "2交替・交替制": "t-2kotai.html", "3交替": "t-3kotai.html", "夜勤専属": "t-yakin.html"}
+    cards = "".join('<div class="card"><h2>%s</h2><p>%s</p><dl><dt>平均時給</dt><dd>%s</dd><dt>平均月収例</dt><dd>%s</dd><dt>掲載中</dt><dd>%s件</dd></dl>'
+                    '<p><a href="%s">%sのお仕事を見る</a></p></div>' % (e(g), e(expl[g]), yen(h), man(m), "{:,}".format(n), links[g], e(g))
+                    for g, h, m, n in sh_rows)
+    hn = sd.get("日勤のみ", (0, 0))[0]
+    ex_h = hn or _avg(hs_all)
+    body = ('<div class="card"><h2>勤務形態ごとの平均時給・月収例</h2>%s<p class="note">時給は基本の時給で、深夜の割増（25%%以上）は入っていません。月収例は求人に書かれている例の平均で、割増を含みます。</p></div>' % _bars(
+        [(e(g), h, "月収例 %s・%d件" % (man(m), n)) for g, h, m, n in sh_rows], yen)
+        + '<div class="card"><h2>夜勤があると、なぜ給料が上がる？</h2><p>法律で、夜10時から朝5時までの「深夜」に働いた時間は、時給が25%%以上上乗せされます。'
+          'たとえば時給%sの場合、深夜の時間は%s以上になります。1日7時間の深夜勤務を月10日すると、それだけで約%s多くなる計算です。'
+          'さらに交替手当や夜勤手当がつく職場もあります。</p><p><a href="tool-tedori.html">夜勤の時間を入れて手取りを計算する</a></p></div>' % (
+              yen(ex_h), yen(int(ex_h * 1.25)), yen(int(ex_h * 0.25) * 70))
+        + cards
+        + '<div class="card"><h2>どれを選べばいい？</h2><ul class="pts"><li><b>しっかり貯めたい</b>：3交替・夜勤専属は月収が高め。寮費無料と組み合わせると、貯金のペースが上がります。</li>'
+          '<li><b>生活リズムを大事にしたい</b>：日勤のみ。はじめての工場のお仕事にも向いています。</li>'
+          '<li><b>まずは慣れてから稼ぎたい</b>：2交替は日勤の週もあるので、夜勤に少しずつ慣れられます。</li></ul></div>' + note)
+    _guide_page("guide-kotai.html", "日勤・2交替・3交替・夜勤の給料のちがい（%s）" % month,
+                "工場のお仕事は勤務形態で給料が大きく変わります。掲載中の求人データから、勤務形態ごとの平均時給と月収例を比べました。", body,
+                "日勤と交替勤務・夜勤の給料のちがい｜工場求人データで比較｜京栄センター",
+                "工場の日勤・2交替・3交替・夜勤専属の平均時給と月収例を、掲載中の寮付き求人%s件から比較。深夜割増のしくみと選び方も解説。" % "{:,}".format(n_all),
+                "勤務形態の給料のちがい", urls, out)
+
+    # ---- 手取り計算 ----
+    d_h = _med(hs_all) or 1500
+    d_fee = _med(paid) or 40000
+    d_ut = _med(utils) or 15000
+    calc = ('<div class="card calc"><h2>条件を入れてください</h2><form id="tc" onsubmit="return false">'
+            '<label>時給（円）<input type="number" name="h" value="%d" min="900" max="5000" step="10" inputmode="numeric"></label>'
+            '<label>1日の勤務時間（休憩をのぞく）<input type="number" name="hr" value="8" min="1" max="12" step="0.5"></label>'
+            '<label>月の出勤日数<input type="number" name="d" value="20" min="1" max="31"></label>'
+            '<label>月の残業時間<input type="number" name="ot" value="20" min="0" max="100"></label>'
+            '<label>月の深夜時間（22時〜5時に働く時間）<input type="number" name="nt" value="0" min="0" max="250"><small>夜勤のときは「1回の深夜時間×回数」。例：7時間×10回＝70</small></label>'
+            '<label>寮費（月）<input type="number" name="fee" value="%d" min="0" max="150000" step="1000"><small>寮費無料なら0</small></label>'
+            '<label>光熱費など（月）<input type="number" name="ut" value="%d" min="0" max="50000" step="1000"></label>'
+            '<label>年齢<select name="age"><option value="0">40歳未満</option><option value="1">40〜64歳</option></select></label>'
+            '<label>住民税<select name="rt"><option value="0">かからない（前の年の収入が少ないなど）</option><option value="1">かかる</option></select></label>'
+            '</form></div>'
+            '<div class="card cres" id="tr" aria-live="polite"></div>'
+            '<div class="card"><h2>計算のしかた</h2><ul class="pts"><li>残業は25%%、深夜（22時〜5時）は25%%の割増で計算しています。</li>'
+            '<li>社会保険料（健康保険・厚生年金・雇用保険）は総支給の約%s（40歳以上は介護保険を足して約%s）で計算しています。</li>'
+            '<li>所得税は月の給与から社会保険料を引いた額をもとにした概算です。住民税は「かかる」を選んだときだけ、目安として課税対象の約10%%を引いています。</li>'
+            '<li>交通費・各種手当・祝い金は入っていません。実際の金額は勤務先の規定によって変わります。</li></ul></div>') % (d_h, d_fee, d_ut, "14.8%", "15.6%")
+    js = r"""<script>(function(){var f=document.getElementById("tc"),R=document.getElementById("tr");
+var q=new URLSearchParams(location.search);["h","hr","d","ot","nt","fee","ut"].forEach(function(k){if(q.get(k))f.elements[k].value=q.get(k)});
+function y(n){return Math.round(n).toLocaleString()+"円"}
+function tax(x){var t=x-88000;if(t<=0)return 0;var r=t<=162500?0.05105:t<=275000?0.1021:t<=579167?0.2042:0.23483,d=t<=162500?0:t<=275000?8296:t<=579167?36374:54646;return Math.max(0,t*r-d)}
+function run(){var v=function(k){return parseFloat(f.elements[k].value)||0},h=v("h"),hr=v("hr"),d=v("d"),ot=v("ot"),nt=v("nt"),fee=v("fee"),ut=v("ut");
+var base=h*hr*d,otp=h*1.25*ot,np=h*0.25*nt,gross=base+otp+np,si=gross*(f.elements.age.value==="1"?0.156:0.148),it=tax(gross-si),rt=f.elements.rt.value==="1"?Math.max(0,(gross-si-88000)*0.1):0,net=gross-si-it-rt,left=net-fee-ut;
+R.innerHTML='<h2>計算結果（月の目安）</h2><div class="big"><small>寮費・光熱費を引いて手元に残るお金</small><b>'+y(left)+'</b><small>年間で約'+Math.round(left*12/10000).toLocaleString()+'万円</small></div>'+
+'<table class="dtable"><tr><th>基本給（時給×時間×日数）</th><td class="n">'+y(base)+'</td></tr><tr><th>残業代</th><td class="n">'+y(otp)+'</td></tr><tr><th>深夜の割増</th><td class="n">'+y(np)+'</td></tr><tr><th><b>総支給</b></th><td class="n"><b>'+y(gross)+'</b></td></tr>'+
+'<tr><th>社会保険料</th><td class="n">−'+y(si)+'</td></tr><tr><th>所得税</th><td class="n">−'+y(it)+'</td></tr><tr><th>住民税</th><td class="n">−'+y(rt)+'</td></tr><tr><th><b>手取り</b></th><td class="n"><b>'+y(net)+'</b></td></tr>'+
+'<tr><th>寮費</th><td class="n">−'+y(fee)+'</td></tr><tr><th>光熱費など</th><td class="n">−'+y(ut)+'</td></tr></table>'+
+'<p><a href="search.html">この条件に近いお仕事をさがす</a>　<a href="t-ryohi.html">寮費無料のお仕事を見る</a></p>'}
+f.addEventListener("input",run);f.addEventListener("change",run);run()})()</script>"""
+    faq = [("寮費は給料から引かれますか？", "多くの求人では寮費や光熱費は給料から天引きされます。手取りから寮費を引いた金額が、実際に自由に使えるお金の目安です。"),
+           ("夜勤があると手取りはどれくらい増えますか？", "深夜（22時〜5時）の時間は時給が25%%以上上乗せされます。時給%sで深夜を月70時間働くと、割増だけで約%s増えます。" % (yen(d_h), yen(int(d_h * 0.25) * 70))),
+           ("住民税はかかりますか？", "住民税は前の年の収入をもとに決まります。前の年の収入が少なかった場合は、働き始めた年はかからないこともあります。")]
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+              "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
+    body = calc + '<div class="card"><h2>よくある質問</h2>%s</div>' % "".join("<details><summary>%s</summary><p>%s</p></details>" % (e(q), e(a)) for q, a in faq) + js
+    _guide_page("tool-tedori.html", "寮付き求人の手取り計算",
+                "時給・残業・夜勤の時間と寮費を入れるだけで、社会保険料や税金、寮費を引いたあとに手元に残るお金の目安がわかります。"
+                "初期値は掲載中の求人の中央値（時給%s・寮費%s）です。" % (yen(d_h), yen(d_fee)), body,
+                "寮付き求人の手取り計算｜時給・夜勤・寮費から手元に残るお金がわかる｜京栄センター",
+                "時給・勤務時間・残業・深夜時間・寮費を入れるだけで、寮付きのお仕事で手元に残るお金を計算。社会保険料・所得税・寮費・光熱費を引いた月の目安がわかります。",
+                "手取り計算", urls, out, faq_ld)
+
+    # ---- 入寮から初給料までのお金 ----
+    calc = ('<div class="card calc"><h2>条件を入れてください</h2><form id="sc" onsubmit="return false">'
+            '<label>入寮する日<input type="date" name="in"></label>'
+            '<label>給料の締め日<select name="sh"><option value="31">月末</option><option value="15">15日</option><option value="20">20日</option><option value="10">10日</option><option value="25">25日</option></select></label>'
+            '<label>給料の支払日<select name="pm"><option value="1">翌月</option><option value="0">当月</option></select><input type="number" name="pd" value="25" min="1" max="31"><small>例：翌月25日払い</small></label>'
+            '<label>1日の食費<input type="number" name="food" value="1200" min="0" max="5000" step="100"></label>'
+            '<label>はじめにそろえる日用品・作業用品<input type="number" name="first" value="10000" min="0" max="100000" step="1000"><small>シャンプー・タオル・食器・作業靴など</small></label>'
+            '<label>その他（携帯代・たばこ・交通費など）<input type="number" name="etc" value="5000" min="0" max="100000" step="1000"></label>'
+            '</form></div><div class="card cres" id="sr" aria-live="polite"></div>'
+            '<div class="card"><h2>手持ちが足りないときは</h2><ul class="pts"><li><b>日払い・前払い</b>：働いた分の一部を給料日前に受け取れる制度がある職場があります。</li>'
+            '<li><b>赴任の交通費・荷物の送料</b>：京栄センターでは会社負担です。</li><li><b>携帯が止まっている</b>：手続きのサポートもしています。</li></ul>'
+            '<p>お金のことも含めて、まずはご相談ください。</p></div>')
+    js = r"""<script>(function(){var f=document.getElementById("sc"),R=document.getElementById("sr"),t=new Date();t.setDate(t.getDate()+7);
+f.elements["in"].value=t.toISOString().slice(0,10);
+function y(n){return Math.round(n).toLocaleString()+"円"}
+function last(yy,mm){return new Date(yy,mm+1,0).getDate()}
+function run(){var s=f.elements["in"].value;if(!s)return;var a=new Date(s+"T00:00:00"),sh=+f.elements.sh.value,pm=+f.elements.pm.value,pd=+f.elements.pd.value||25,food=+f.elements.food.value||0,first=+f.elements.first.value||0,etc=+f.elements.etc.value||0;
+var cy=a.getFullYear(),cm=a.getMonth(),cd=Math.min(sh,last(cy,cm));if(a.getDate()>cd){cm++;if(cm>11){cm=0;cy++}cd=Math.min(sh,last(cy,cm))}
+var py=cy,pmn=cm+pm;if(pmn>11){pmn-=12;py++}var pay=new Date(py,pmn,Math.min(pd,last(py,pmn)));if(pay<=new Date(cy,cm,cd))pay=new Date(py,pmn+1,Math.min(pd,last(py,pmn+1)));
+var days=Math.round((pay-a)/864e5),cut=new Date(cy,cm,cd),wd=Math.max(0,Math.round((cut-a)/864e5)+1),total=days*food+first+etc*Math.ceil(days/30);
+var nx=new Date(pay.getFullYear(),pay.getMonth()+1,Math.min(pd,last(pay.getFullYear(),pay.getMonth()+1)));var fmt=function(d){return (d.getMonth()+1)+"月"+d.getDate()+"日"};
+R.innerHTML='<h2>計算結果</h2><div class="big"><small>はじめての給料日までに必要なお金の目安</small><b>'+y(total)+'</b><small>初めての給料日は <b>'+fmt(pay)+'</b>（入寮から'+days+'日後）</small></div>'+
+'<table class="dtable"><tr><th>食費（'+days+'日分）</th><td class="n">'+y(days*food)+'</td></tr><tr><th>日用品・作業用品</th><td class="n">'+y(first)+'</td></tr><tr><th>その他</th><td class="n">'+y(etc*Math.ceil(days/30))+'</td></tr></table>'+
+'<p class="note">はじめての給料は、入寮日から'+fmt(cut)+'（締め日）までの約'+wd+'日分です。満額の給料は、その次の給料日（'+fmt(nx)+'）からになります。</p>'+(wd<15?'<p class="note"><b>最初の給料は'+wd+'日分と少なめです。</b>次の給料日（'+fmt(nx)+'）までの生活費もあわせて準備するか、日払い・前払いができるお仕事を選ぶと安心です。</p>':'')}
+f.addEventListener("input",run);f.addEventListener("change",run);run()})()</script>"""
+    _guide_page("tool-shoki.html", "入寮から初めての給料日までのお金を計算",
+                "寮付きのお仕事は、入寮してから最初の給料日までの生活費が必要です。入寮日と給料の締め日・支払日を入れると、必要なお金の目安と初めての給料日がわかります。",
+                calc + js, "入寮から初給料までにいくら必要？生活費の計算｜寮付き求人｜京栄センター",
+                "寮付きのお仕事で、入寮から初めての給料日までに必要な生活費を計算。締め日・支払日から初給料の日もわかります。日払い・前払いの相談も。",
+                "初給料までのお金", urls, out)
+
+    # ---- お役立ち一覧 ----
+    body = '<div class="glist">%s</div>' % "".join('<a href="%s"><b>%s</b><span>%s</span></a>' % (fn, e(t), e(s)) for fn, t, s in GUIDES)
+    _guide_page("guide.html", "お役立ち・データ", "寮付きのお仕事を選ぶときに役立つ、求人データと計算ツールです。", body,
+                "寮付きのお仕事のお役立ち・データ｜京栄センター", "寮付き工場求人のデータレポート、手取り計算、寮費の相場など、お仕事選びに役立つページの一覧です。",
+                "お役立ち・データ", urls, out)
+
+
+def guides_section(prefix=""):
+    return ('<section class="sec" id="guide"><h2>お役立ち・データ</h2><div class="glist">%s</div></section>'
+            % "".join('<a href="%s%s"><b>%s</b><span>%s</span></a>' % (prefix, fn, e(t), e(s)) for fn, t, s in GUIDES))
+
 
 
 def render(jobs, out):
@@ -1432,7 +1796,7 @@ def render(jobs, out):
         '__STATS__<section class="sec" id="flow"><h2>相談から入寮までの流れ</h2><ol class="steps">%s</ol></section>'
         '<div class="bigcta"><h2>まずは気軽に相談してみませんか？</h2><p>履歴書なし・6つの質問に答えるだけ。ご紹介は無料です。</p>'
         '<a class="apply" href="%s">LINEで無料相談する</a><a class="tel" href="tel:%s">📞 %s<small>%s（通話無料）</small></a></div>'
-        '<section class="sec" id="faq"><h2>よくある質問</h2><div class="card" style="margin-top:0">%s</div></section>'
+        '__GUIDES__<section class="sec" id="faq"><h2>よくある質問</h2><div class="card" style="margin-top:0">%s</div></section>'
         '<section class="sec"><h2>会社紹介</h2><div class="card co" style="margin-top:0"><dl><dt>会社名</dt><dd>株式会社京栄センター</dd><dt>本社</dt><dd>%s</dd>'
         '<dt>拠点</dt><dd>%s</dd><dt>事業内容</dt><dd>製造系の人材サービス（有料職業紹介）</dd>'
         '<dt>許可番号</dt><dd>有料職業紹介事業 23-ユ-301956</dd><dt>電話</dt><dd>%s（%s）</dd></dl></div></section>%s'
@@ -1453,7 +1817,7 @@ def render(jobs, out):
     with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
         f.write(page("寮付き・住み込みの工場求人｜京栄センター",
                      "寮付き・住み込みの工場・製造のお仕事を全国から%d件掲載。履歴書なしで相談OK、最短当日・翌日入寮。赴任の交通費や携帯の手続きまでサポート。ご紹介は無料です。" % n_all,
-                     BASE, body.replace("__MV_OUBO__", e(OUBO + "?from=mv")).replace("__STATS__", stats_html()), [faq_ld, org_ld], body_class="home"))
+                     BASE, body.replace("__MV_OUBO__", e(OUBO + "?from=mv")).replace("__GUIDES__", guides_section()).replace("__STATS__", stats_html()), [faq_ld, org_ld], body_class="home"))
 
     # 検索ページ（条件で絞り込み。中身は jobs-index.json をブラウザで絞り込む）
     s_body = ('<div class="lhead"><img src="%s" alt="" width="1040" height="300"><div class="in"><h1>お仕事をさがす</h1>'
@@ -1489,6 +1853,7 @@ fetch("jobs-index.json").then(function(r){return r.json()}).then(function(d){D=d
         f.write(page("この求人は掲載を終了しました｜京栄センター", "この求人は掲載を終了しました。", BASE + "404.html",
                      '<div class="card"><h1>この求人は掲載を終了しました</h1><p>募集が終わったか、内容が変わった可能性があります。</p>'
                      '<p><a href="%s">ほかの寮付きのお仕事を見る</a></p></div>' % BASE, None, BASE))
+    extra_pages(jobs, by, out, urls)
     urls = [(u, TODAY.isoformat()) for u in urls]
     urls += [(BASE + "job/%s.html" % j["id"], newposted[j["id"]]) for j in jobs]
     # サイトマップは1,000件ずつに分けて、sitemap.xml はその目次にする（Googleが読みやすいように）

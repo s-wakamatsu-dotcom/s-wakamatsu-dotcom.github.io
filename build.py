@@ -722,22 +722,22 @@ body.home .dock{transform:translateY(130%);transition:transform .3s}body.home.sc
 """
 # 職種の説明。求人ごとの事実ではなく、その職種で一般的な内容だけを書く
 CAT_INFO = {
-    "半導体関連の製造スタッフ": "半導体やその材料・製造装置にかかわるお仕事です。一般的には、装置への材料のセット、ボタンやタッチパネルでの操作、できあがった製品の検査などが中心です。ほこりを嫌う製品が多いため、専用の作業着を着てクリーンルームで作業する職場が多くあります。",
-    "設備保全・技術スタッフ": "工場の機械や設備が止まらないように、点検・調整・修理をするお仕事です。一般的には、決まった手順での日常点検、不具合が出たときの原因さがしと部品交換、記録の作成などを行います。機械いじりが好きな方や、手に職をつけたい方に向いています。",
-    "フォークリフト作業スタッフ": "フォークリフトで材料や製品を運ぶお仕事です。一般的には、トラックへの積み込み・荷下ろし、倉庫内や製造ラインへの運搬、置き場の整理などを行います。免許を持っている方はその経験を活かせます。",
-    "自動車の組立スタッフ": "自動車やその主要な部品を組み立てるお仕事です。一般的には、ラインを流れてくる車体や部品に、電動工具を使って決まった部品を取り付けていきます。手順が決まっているので覚えやすく、体を動かす仕事が好きな方に向いています。",
-    "自動車部品の製造スタッフ": "自動車に使われる部品をつくるお仕事です。一般的には、機械への材料のセットと取り出し、部品の組み付け、できあがった部品の検査や箱詰めなどを行います。同じ作業をくり返す工程が多く、コツをつかめば自分のペースで進められます。",
-    "溶接スタッフ": "金属の部品どうしを熱でつなぎ合わせるお仕事です。一般的には、部品を治具にセットして溶接機で接合し、仕上がりを確認します。ロボット溶接の操作が中心の職場もあります。技術が身につく仕事です。",
-    "塗装スタッフ": "製品や部品に色や保護の膜をつけるお仕事です。一般的には、塗装前の下準備（マスキングや汚れ落とし）、塗装ブースでの吹き付けや設備の操作、仕上がりの確認などを行います。",
-    "食品の製造スタッフ": "食品をつくる工場でのお仕事です。一般的には、材料の計量や投入、機械の操作、盛り付け、包装、箱詰めなどを行います。衛生管理のため、専用の作業着・帽子・マスクを身につけて作業します。",
-    "医薬品・化粧品の製造スタッフ": "薬や化粧品をつくる工場でのお仕事です。一般的には、原料の計量や投入、充てん・包装の機械の操作、できあがった製品の検査などを行います。清潔さが大切な製品のため、専用の作業着を着て、決められた手順どおりに進めます。",
-    "機械オペレーター": "機械を操作して製品をつくるお仕事です。一般的には、材料のセット、スタートボタンやタッチパネルでの操作、できあがった製品の取り出しと確認を行います。機械の動きを見守りながら、決まった手順で進めていきます。",
-    "電子部品の製造スタッフ": "スマートフォンや家電、自動車などに使われる電子部品をつくるお仕事です。一般的には、小さな部品の組み付け、機械の操作、顕微鏡やモニターを使った検査などを行います。細かい作業が得意な方に向いています。",
-    "組立スタッフ": "部品を組み合わせて製品を仕上げるお仕事です。一般的には、手順書にそって、ドライバーなどの工具で部品を取り付けていきます。ものづくりの実感を得やすい仕事です。",
-    "部品の加工スタッフ": "金属や樹脂の材料を、削る・曲げる・型で抜くなどして部品の形にするお仕事です。一般的には、機械への材料のセット、加工の開始、できあがった部品の取り出しと寸法の確認などを行います。",
-    "倉庫内の軽作業スタッフ": "倉庫や物流センターでのお仕事です。一般的には、伝票や端末の指示にそって商品を集めるピッキング、仕分け、検品、梱包などを行います。歩いて商品を集めたり、立って作業したりする時間が長めです。",
-    "検査スタッフ": "できあがった製品に、キズや汚れ、寸法のずれがないかを確認するお仕事です。一般的には、目で見て確かめる検査や、測定器・検査機を使った確認を行います。コツコツと集中して取り組める方に向いています。",
-    "製造スタッフ": "工場で製品をつくるお仕事です。一般的には、材料の準備、機械の操作、組み立て、検査、梱包などの工程のいずれかを担当します。入社後に担当の工程と手順を教わってから作業に入ります。",
+    "半導体関連の製造スタッフ": "半導体やその材料・製造装置にかかわるお仕事です。装置への材料のセット、ボタンやタッチパネルでの操作、できあがった製品の検査などが中心です。ほこりを嫌う製品が多いため、専用の作業着を着てクリーンルームで作業する職場が多くあります。",
+    "設備保全・技術スタッフ": "工場の機械や設備が止まらないように、点検・調整・修理をするお仕事です。決まった手順での日常点検、不具合が出たときの原因さがしと部品交換、記録の作成などを行います。機械いじりが好きな方や、手に職をつけたい方に向いています。",
+    "フォークリフト作業スタッフ": "フォークリフトで材料や製品を運ぶお仕事です。トラックへの積み込み・荷下ろし、倉庫内や製造ラインへの運搬、置き場の整理などを行います。免許を持っている方はその経験を活かせます。",
+    "自動車の組立スタッフ": "自動車やその主要な部品を組み立てるお仕事です。ラインを流れてくる車体や部品に、電動工具を使って決まった部品を取り付けていきます。手順が決まっているので覚えやすく、体を動かす仕事が好きな方に向いています。",
+    "自動車部品の製造スタッフ": "自動車に使われる部品をつくるお仕事です。機械への材料のセットと取り出し、部品の組み付け、できあがった部品の検査や箱詰めなどを行います。同じ作業をくり返す工程が多く、コツをつかめば自分のペースで進められます。",
+    "溶接スタッフ": "金属の部品どうしを熱でつなぎ合わせるお仕事です。部品を治具にセットして溶接機で接合し、仕上がりを確認します。ロボット溶接の操作が中心の職場もあります。技術が身につく仕事です。",
+    "塗装スタッフ": "製品や部品に色や保護の膜をつけるお仕事です。塗装前の下準備（マスキングや汚れ落とし）、塗装ブースでの吹き付けや設備の操作、仕上がりの確認などを行います。",
+    "食品の製造スタッフ": "食品をつくる工場でのお仕事です。材料の計量や投入、機械の操作、盛り付け、包装、箱詰めなどを行います。衛生管理のため、専用の作業着・帽子・マスクを身につけて作業します。",
+    "医薬品・化粧品の製造スタッフ": "薬や化粧品をつくる工場でのお仕事です。原料の計量や投入、充てん・包装の機械の操作、できあがった製品の検査などを行います。清潔さが大切な製品のため、専用の作業着を着て、決められた手順どおりに進めます。",
+    "機械オペレーター": "機械を操作して製品をつくるお仕事です。材料のセット、スタートボタンやタッチパネルでの操作、できあがった製品の取り出しと確認を行います。機械の動きを見守りながら、決まった手順で進めていきます。",
+    "電子部品の製造スタッフ": "スマートフォンや家電、自動車などに使われる電子部品をつくるお仕事です。小さな部品の組み付け、機械の操作、顕微鏡やモニターを使った検査などを行います。細かい作業が得意な方に向いています。",
+    "組立スタッフ": "部品を組み合わせて製品を仕上げるお仕事です。手順書にそって、ドライバーなどの工具で部品を取り付けていきます。ものづくりの実感を得やすい仕事です。",
+    "部品の加工スタッフ": "金属や樹脂の材料を、削る・曲げる・型で抜くなどして部品の形にするお仕事です。機械への材料のセット、加工の開始、できあがった部品の取り出しと寸法の確認などを行います。",
+    "倉庫内の軽作業スタッフ": "倉庫や物流センターでのお仕事です。伝票や端末の指示にそって商品を集めるピッキング、仕分け、検品、梱包などを行います。歩いて商品を集めたり、立って作業したりする時間が長めです。",
+    "検査スタッフ": "できあがった製品に、キズや汚れ、寸法のずれがないかを確認するお仕事です。目で見て確かめる検査や、測定器・検査機を使った確認を行います。コツコツと集中して取り組める方に向いています。",
+    "製造スタッフ": "工場で製品をつくるお仕事です。材料の準備、機械の操作、組み立て、検査、梱包などの工程のいずれかを担当します。入社後に担当の工程と手順を教わってから作業に入ります。",
 }
 SHIFT_INFO = [
     (r"3交替", "勤務は3交替です。朝・昼・夜の3つの時間帯を、決まった周期で入れ替わりながら働きます。深夜の時間帯は割増賃金がつきます。"),
@@ -817,7 +817,7 @@ CHARA = {k: LPI + v for k, v in {"misaki": "misaki/img/mi_ref.jpg", "ren": "ren/
 STATS = {"hired_total": "24,000", "hired_year": 3231, "intro_year": 6375, "asof": "2026年1月〜12月10日"}
 
 def stats_html():
-    return ('<section class="stats"><div class="stbox"><p class="stlab"><small>DATA</small>01</p>'
+    return ('<section class="stats"><div class="stbox">'
             '<h2 class="sth">数字で見る<br class="sp">京栄センター</h2>'
             '<div class="stgrid"><div><p class="pill">入社実績</p><p class="num">{}<i>名以上</i></p><p class="asof">(2020年から)</p></div>'
             '<div><p class="pill">今年の入社</p><p class="num">{:,}<i>名</i></p><p class="asof">({})</p></div></div>'
@@ -999,7 +999,7 @@ def jobtitle_of(j):
 
 
 def title_of(j):
-    bits = ([] if j.get("nodorm") else ["寮付き"]) + ([j["shift"]] if j["shift"] else [])
+    bits = ([] if j.get("nodorm") else ["寮付き"]) + ([j["shift"]] if j["shift"] and j["shift"] != "その他" else [])
     tk = task_of(j)
     bits = ([tk] if tk else []) + bits
     return j["cat"] + ("（%s）" % "・".join(bits) if bits else "")
@@ -1030,7 +1030,7 @@ def page(title, desc, canon, body, ld=None, head_link="./", site="京栄セン�
     ldtag = ""
     for one in (ld if isinstance(ld, list) else [ld] if ld else []):
         ldtag += '<script type="application/ld+json">%s</script>' % json.dumps(one, ensure_ascii=False).replace("</", "<\\/")
-    dk = ('<div class="dock"><a class="apply" href="%s">LINEで無料相談</a><a class="tl" href="tel:%s">📞 電話</a></div>'
+    dk = ('<div class="dock"><a class="apply" href="%s">LINEで無料相談</a><a class="tl" href="tel:%s">電話する</a></div>'
           % (e(OUBO + "?from=dock"), TEL.replace("-", ""))) if dock else ""
     return (('<!doctype html><html lang="ja"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
@@ -1065,7 +1065,7 @@ def item(j, prefix=""):
     href = "%sjob/%s.html" % (prefix, j["id"])
     return ('<div class="jc"><a class="ph" href="%s"><img src="%s" alt="%sのイメージ" loading="lazy" width="640" height="320">%s</a>'
             '<div class="bd"><a class="tt" href="%s">%s</a><div class="pay">%s</div>'
-            '<div class="meta">📍 %s%s%s%s</div><div class="tags">%s</div>'
+            '<div class="meta">%s%s%s%s</div><div class="tags">%s</div>'
             '<div class="btns"><a class="d" href="%s">詳しく見る</a><a class="a" href="%s">応募する</a></div></div></div>'
             ) % (href, e(cat_img(j["cat"], 640, 320, j["id"])), e(j["cat"]), "" if j.get("nodorm") else "<b>寮付き</b>",
                  href, e(title_of(j)), pay, e(j["pref"]), e(j["city"]), "・" + e(j["shift"]) if j["shift"] else "",
@@ -1135,8 +1135,8 @@ def job_page(j, posted, related=()):
             '<a class="more" href="../%s">%sの求人をもっと見る</a>' % (cf, e(j["cat"])) if cf else "")
     body = cr_html + (
         '<div class="narrow" style="margin:0 auto"><div class="jhero"><img src="%s" alt="%sのイメージ" width="1040" height="455"><span>写真はイメージです</span></div>'
-        '<div class="card"><div class="loc">📍 %s%s</div><h1>%s</h1><div class="tags">%s</div><div class="paybox">%s</div>%s'
-        '<div class="cta2"><a class="apply" href="#oubo" data-x="%s">この求人に応募する</a><a class="tel" href="tel:%s">📞 %s<small>%s（通話無料）</small></a></div>'
+        '<div class="card"><div class="loc">%s%s</div><h1>%s</h1><div class="tags">%s</div><div class="paybox">%s</div>%s'
+        '<div class="cta2"><a class="apply" href="#oubo" data-x="%s">この求人に応募する</a><a class="tel" href="tel:%s">%s<small>%s（通話無料）</small></a></div>'
         '<p class="note">履歴書なし・お名前と電話番号だけで応募できます。担当者がお電話かLINEでご案内します。</p></div>'
         '%s'
         '<div class="card"><h2>お仕事の内容</h2><div class="body">%s</div></div>'
@@ -1309,8 +1309,8 @@ def _bars(rows, unit_fmt, maxv=None):
 def _guide_page(fname, h1, lead, body, title, desc, crumb, urls, out, ld=None):
     cr_html, cr_ld = crumbs([("お役立ち・データ", "guide.html"), (crumb, None)] if fname != "guide.html" else [(crumb, None)])
     html = cr_html + ('<div class="article"><h1>%s</h1><p class="lead2">%s</p>%s'
-                      '<div class="bigcta"><h2>寮付きのお仕事、相談してみませんか？</h2><p>履歴書なし・6つの質問に答えるだけ。ご紹介は無料です。</p>'
-                      '<a class="apply" href="%s">LINEで無料相談する</a><a class="tel" href="tel:%s">📞 %s<small>%s（通話無料）</small></a></div>%s'
+                      '<div class="bigcta"><h2>わからないことは、そのまま聞いてください</h2><p>寮のこと、お金のこと、仕事のこと。LINEでも電話でも大丈夫です。履歴書はいりません。</p>'
+                      '<a class="apply" href="%s">LINEで無料相談する</a><a class="tel" href="tel:%s">%s<small>%s（通話無料）</small></a></div>%s'
                       '<p><a href="guide.html">お役立ち・データの一覧へ</a>　<a href="./">トップへもどる</a></p></div>') % (
         e(h1), lead, body, e(OUBO + "?from=" + fname[:-5]), TEL.replace("-", ""), TEL, TEL_HOURS, lp_banner())
     lds = [cr_ld] + ([ld] if isinstance(ld, dict) else (ld or []))
@@ -1444,7 +1444,7 @@ def extra_pages(jobs, by, out, urls):
         [(pref_link(p), round(fr * 100 / n), "%d件中%d件・有料の中央値%s" % (n, fr, yen(md) if md else "-")) for p, fr, n, md in pf],
         lambda v: "%d%%" % v, maxv=100)
     body += ('<div class="card"><h2>光熱費はどれくらい？</h2><p>寮の光熱費（電気・ガス・水道）は、①毎月決まった金額を天引き、②使った分を払う、の2つのパターンがあります。'
-             '金額が書かれている求人%s件では、月%s前後（中央値）でした。寮費無料の求人でも光熱費は自分で払うことが多いので、確認しておきましょう。</p></div>') % (
+             '金額が書かれている求人%s件では、月%s前後（中央値）でした。寮費無料の求人でも光熱費は自分で払うことが多いので、先に聞いておくと安心です。</p></div>') % (
         "{:,}".format(len(utils)), yen(_med(utils)) if utils else "-")
     body += ('<div class="card"><h2>寮の種類</h2><ul class="pts"><li><b>個室寮（1K・1Rなど）</b>：アパートの1部屋を寮として使うタイプ。家具・家電が付いていることが多く、プライベートが守られます。</li>'
              '<li><b>ワンルームマンション・レオパレスタイプ</b>：ベッド・冷蔵庫・洗濯機などが備え付けで、すぐに生活を始められます。</li>'
@@ -1623,7 +1623,7 @@ def render(jobs, out):
                           '<p class="note">給与の高い順に並んでいます。条件をしぼりたいときは<a href="search.html">求人をさがす</a>から。</p>'
                           '<div class="jobs">%s</div>%s'
                           '<div class="bigcta"><h2>気になるお仕事が見つかったら</h2><p>履歴書なし・6つの質問に答えるだけ。担当者がLINEまたはお電話でご案内します。ご紹介は無料です。</p>'
-                          '<a class="apply" href="%s">LINEで無料相談する</a><a class="tel" href="tel:%s">📞 %s<small>%s（通話無料）</small></a></div>'
+                          '<a class="apply" href="%s">LINEで無料相談する</a><a class="tel" href="tel:%s">%s<small>%s（通話無料）</small></a></div>'
                           '%s<p><a href="./">トップへもどる</a>　<a href="./#kodawari">ほかの条件で探す</a></p>') % (
             e(img(photo, 1040, 300)), e(h1), e(lead), len(items_), nd_n, extra, "".join(item(j) for j in items_), after,
             e(OUBO + "?from=" + fname[:-5]), TEL.replace("-", ""), TEL, TEL_HOURS, lp_banner())
@@ -1737,7 +1737,7 @@ def render(jobs, out):
                   '<div><label>職種</label><select name="cat"><option value="">すべて</option>%s</select></div>'
                   '<div><label>こだわり</label><select name="f"><option value="">指定なし</option>%s</select></div>'
                   '<div><label>給与</label><select name="pay"><option value="">指定なし</option>%s</select></div>'
-                  '</div><button type="submit">🔍 この条件でさがす</button></form>')
+                  '</div><button type="submit">この条件でさがす</button></form>')
     sb_script = ('<script>(function(){var f=document.getElementById("sbox");if(!f)return;var D=null;'
                  'function c(){if(!D)return;var v=new FormData(f),p=v.get("pref"),k=v.get("cat"),t=v.get("f"),y=v.get("pay"),n=0;'
                  'D.jobs.forEach(function(j){var fl=" "+j[7]+" ";if(p!==""&&String(j[1])!==p)return;if(k!==""&&String(j[3])!==k)return;'
@@ -1779,7 +1779,6 @@ def render(jobs, out):
         '<p>全国の寮付き・住み込みの工場求人を毎日更新。赴任の交通費も、携帯代も会社負担。ご紹介は無料です。</p>'
         '<div class="badges"><span>掲載 %s件</span><span>寮付き %s件</span></div>%s</section>'
         '<script>addEventListener("scroll",function(){document.body.classList.toggle("scrolled",scrollY>innerHeight*0.8)},{passive:true})</script>'
-        '<section class="sec"><h2>人気の条件</h2><div class="chips">%s</div></section>'
         '<section class="sec" id="feat"><h2>特集から探す</h2><div class="feat">%s</div></section>'
         '%s<section class="sec"><h2>月収ランキング</h2><p class="lead">いま掲載中のお仕事で、月収例が高い順</p><div class="rank">%s</div>'
         '<a class="more" href="k-m35.html">月収35万円以上のお仕事をもっと見る</a></section>'
@@ -1788,23 +1787,23 @@ def render(jobs, out):
         '<section class="sec"><h2>職種から探す</h2><div class="cats">%s</div></section>'
         '<section class="sec" id="kodawari"><h2>こだわり条件・給与から探す</h2><div class="tiles">%s%s</div></section>'
         '<section class="sec" id="story"><h2>寮で働く、それぞれのストーリー</h2><p class="lead">京栄センターで新しい生活を始めた人たちのお話（イメージ）。横にスクロールできます</p><div class="stories">%s</div></section>'
-        '<section class="sec"><h2>京栄センターが選ばれる3つの理由</h2><div class="why">'
-        '<div><img src="%s" alt="" loading="lazy" width="640" height="360"><b><em>理由 01</em>寮は個室・家具家電付き</b><p>敷金・礼金・引っ越し代は0円。最短で当日・翌日に入寮できるので、身ひとつで新生活を始められます。</p></div>'
-        '<div><img src="%s" alt="" loading="lazy" width="640" height="360"><b><em>理由 02</em>働き始めるまでの費用は会社負担</b><p>赴任の交通費や荷物の送料、携帯代まで京栄センターが負担。日払い・前払いができるお仕事もあります。</p></div>'
-        '<div><img src="%s" alt="" loading="lazy" width="640" height="360"><b><em>理由 03</em>履歴書なし、相談は1分</b><p>6つの質問に答えるだけで、担当者がLINEまたはお電話でご案内。携帯が止まっている方の手続きもサポートします。</p></div>'
+        '<section class="sec"><h2>京栄センターでできること</h2><div class="why">'
+        '<div><img src="%s" alt="" loading="lazy" width="640" height="360"><b>寮は個室・家具家電付き</b><p>敷金・礼金・引っ越し代は0円。最短で当日・翌日に入寮できるので、身ひとつで新生活を始められます。</p></div>'
+        '<div><img src="%s" alt="" loading="lazy" width="640" height="360"><b>働き始めるまでの費用は会社負担</b><p>赴任の交通費や荷物の送料、携帯代まで京栄センターが負担。日払い・前払いができるお仕事もあります。</p></div>'
+        '<div><img src="%s" alt="" loading="lazy" width="640" height="360"><b>履歴書なし、相談は1分</b><p>6つの質問に答えるだけで、担当者がLINEまたはお電話でご案内。携帯が止まっている方の手続きもサポートします。</p></div>'
         '</div></section>'
         '__STATS__<section class="sec" id="flow"><h2>相談から入寮までの流れ</h2><ol class="steps">%s</ol></section>'
-        '<div class="bigcta"><h2>まずは気軽に相談してみませんか？</h2><p>履歴書なし・6つの質問に答えるだけ。ご紹介は無料です。</p>'
-        '<a class="apply" href="%s">LINEで無料相談する</a><a class="tel" href="tel:%s">📞 %s<small>%s（通話無料）</small></a></div>'
+        '<div class="bigcta"><h2>聞くだけでも大丈夫です</h2><p>「寮ってどんな部屋？」「お金がなくても行ける？」だけでもどうぞ。履歴書はいりません。</p>'
+        '<a class="apply" href="%s">LINEで無料相談する</a><a class="tel" href="tel:%s">%s<small>%s（通話無料）</small></a></div>'
         '__GUIDES__<section class="sec" id="faq"><h2>よくある質問</h2><div class="card" style="margin-top:0">%s</div></section>'
         '<section class="sec"><h2>会社紹介</h2><div class="card co" style="margin-top:0"><dl><dt>会社名</dt><dd>株式会社京栄センター</dd><dt>本社</dt><dd>%s</dd>'
         '<dt>拠点</dt><dd>%s</dd><dt>事業内容</dt><dd>製造系の人材サービス（有料職業紹介）</dd>'
         '<dt>許可番号</dt><dd>有料職業紹介事業 23-ユ-301956</dd><dt>電話</dt><dd>%s（%s）</dd></dl></div></section>%s'
     ) % (e(hero_src), "{:,}".format(n_free), "{:,}".format(n_all), "{:,}".format(n_dorm),
          search_box % ("", "{:,}".format(n_all), pref_opts, cat_opts, feat_opts, pay_opts),
-         chips, feat_html, lp_banner(), rank, "".join(item(j) for j in newest), regions, "".join(cat_links), "".join(feat_links), "".join(pay_links),
-         "".join('<a href="%s"><img src="%s" alt="" loading="lazy" width="520" height="693"><em>%s</em><span><small>STORY %02d</small>%s</span></a>' % (
-             e(lp_url(pth, "story")), e(CHARA[pth.strip("/")]), e(who), i, e(ttl)) for i, (pth, ttl, who) in enumerate(STORIES, 1)),
+         feat_html, lp_banner(), rank, "".join(item(j) for j in newest), regions, "".join(cat_links), "".join(feat_links), "".join(pay_links),
+         "".join('<a href="%s"><img src="%s" alt="" loading="lazy" width="520" height="693"><em>%s</em><span>%s</span></a>' % (
+             e(lp_url(pth, "story")), e(CHARA[pth.strip("/")]), e(who), e(ttl)) for pth, ttl, who in STORIES),
          e(img(ROOM_IMG, 640, 360)), e(img(MONEY_IMG, 640, 360)), e(CHARA["keitai"]),
          "".join("<li><b>%s</b><span>%s</span></li>" % (e(a), e(b)) for a, b in FLOW), top_oubo, TEL.replace("-", ""), TEL, TEL_HOURS,
          faq_html, e(HQ), e(OFFICES), TEL, TEL_HOURS, sb_script)
@@ -1837,7 +1836,7 @@ function card(j){var cat=D.cats[j[3]],pool=D.imgs[j[3]],sm=0,ph;for(var i=0;i<j[
 var pay=j[5]?"<small>時給</small>"+yen(j[5]):(j[6]?"<small>月収例</small>"+Math.round(j[6]/1e4)+"万円":"");var sub=j[5]&&j[6]?"　月収例"+Math.round(j[6]/1e4)+"万円":"";
 var tg=(fl.indexOf(" t-ryohi ")>=0?'<span class="tag o">寮費無料</span>':"")+(fl.indexOf(" t-iwai ")>=0?'<span class="tag o">入社祝い金あり</span>':"")+(fl.indexOf(" t-mikeiken ")>=0?'<span class="tag">未経験OK</span>':"")+(fl.indexOf(" t-car ")>=0?'<span class="tag">車通勤OK</span>':"")+(j[9]?'<span class="tag">'+esc(j[9])+"</span>":"");
 var tt=cat+"（"+(j[8]?"寮付き":"")+(j[8]&&j[4]?"・":"")+esc(j[4])+"）";if(!j[8]&&!j[4])tt=cat;
-return '<div class="jc"><a class="ph" href="'+h+'"><img src="'+ph+'" alt="" loading="lazy" width="640" height="320">'+(j[8]?"<b>寮付き</b>":"")+'</a><div class="bd"><a class="tt" href="'+h+'">'+esc(tt)+'</a><div class="pay">'+pay+'</div><div class="meta">📍 '+esc(D.prefs[j[1]]+j[2])+(j[4]?"・"+esc(j[4]):"")+sub+'</div><div class="tags">'+tg+'</div><div class="btns"><a class="d" href="'+h+'">詳しく見る</a><a class="a" href="'+D.oubo+"?from=job_"+j[0]+'">応募する</a></div></div></div>'}
+return '<div class="jc"><a class="ph" href="'+h+'"><img src="'+ph+'" alt="" loading="lazy" width="640" height="320">'+(j[8]?"<b>寮付き</b>":"")+'</a><div class="bd"><a class="tt" href="'+h+'">'+esc(tt)+'</a><div class="pay">'+pay+'</div><div class="meta">'+esc(D.prefs[j[1]]+j[2])+(j[4]?"・"+esc(j[4]):"")+sub+'</div><div class="tags">'+tg+'</div><div class="btns"><a class="d" href="'+h+'">詳しく見る</a><a class="a" href="'+D.oubo+"?from=job_"+j[0]+'">応募する</a></div></div></div>'}
 function show(){var end=Math.min(hit.length,shown+30);L.insertAdjacentHTML("beforeend",hit.slice(shown,end).map(card).join(""));shown=end;M.style.display=shown<hit.length?"block":"none"}
 function run(push){var p=f.elements.pref.value,k=f.elements.cat.value,t=f.elements.f.value,y=f.elements.pay.value;
 hit=D.jobs.filter(function(j){var fl=" "+j[7]+" ";return(p===""||String(j[1])===p)&&(k===""||String(j[3])===k)&&(!t||fl.indexOf(" "+t+" ")>=0)&&(!y||fl.indexOf(" "+y+" ")>=0)});

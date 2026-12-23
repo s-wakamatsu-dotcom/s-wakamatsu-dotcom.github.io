@@ -571,6 +571,7 @@ details p{margin:8px 0 0 22px;font-size:14.5px;color:var(--sub)}
 .cta2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:640px){.cta2{grid-template-columns:1fr}}
 .bigcta{background:linear-gradient(135deg,#0d7490,#14a3c7);color:#fff;border-radius:20px;padding:26px 20px;text-align:center;margin:30px 0}.bigcta h2{color:#fff;font-size:22px;margin:0 0 6px}.bigcta p{margin:0 0 10px;opacity:.95}
 .bigcta .apply{max-width:420px;margin:12px auto 0}.bigcta .tel{max-width:420px;margin:10px auto 0;background:#fff}
+.adata dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:8px 0}.adata dt{font-weight:800;color:var(--sub);font-size:13px}.adata dd{margin:0;font-size:14px}.adata h2,.card h2{font-size:18px;margin:0 0 6px}
 .note{font-size:12px;color:var(--sub)}footer{font-size:12px;color:var(--sub);text-align:center;padding:24px 16px 96px;border-top:1px solid var(--line);margin-top:20px;background:#fff}
 .crumbs{font-size:12px;color:var(--sub);margin:10px 0}.crumbs a{color:var(--sub)}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.97);padding:8px 12px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.08);display:grid;grid-template-columns:1fr auto;gap:8px}
@@ -1009,7 +1010,9 @@ def job_page(j, posted, related=()):
         if j.get(k):
             dl += "<dt>%s</dt><dd>%s</dd>" % (label, e(j[k]))
     cf = cat_file(j["cat"])
-    cr_html, cr_ld = crumbs([(j["pref"], pc)] + ([(j["cat"], cf)] if cf else []) + [(t, None)], "../")
+    cg = city_group(j["city"])
+    cty = CITY_FILE.get((j["pref"], cg))
+    cr_html, cr_ld = crumbs([(j["pref"], pc)] + ([(city_label(cg), cty)] if cty else [(j["cat"], cf)] if cf else []) + [(t, None)], "../")
     rel = ""
     if related:
         rel = '<section class="sec"><h2>%sの似ているお仕事</h2><div class="jobs">%s</div>%s</section>' % (
@@ -1043,6 +1046,58 @@ def job_page(j, posted, related=()):
     return page(title, desc, url, body, [ld, cr_ld], "../", "京栄センター お仕事紹介" if nd else "京栄センター 寮付きのお仕事")
 
 
+CITY_FILE = {}  # (都道府県, 市区町村のまとまり) → 市区町村ページのファイル名
+
+
+def city_group(city):
+    """政令市は区をまとめて市にする（「浜松市 工場 求人」で探されるため）"""
+    for c in SEIREI:
+        if city.startswith(c):
+            return c
+    return city
+
+
+def city_label(city):
+    """郡名は外して町村名だけにする（例：中巨摩郡昭和町 → 昭和町）"""
+    return re.sub(r"^.+郡", "", city) if "郡" in city and not city.endswith("郡") else city
+
+
+def city_file(pref, city):
+    return "m%02d-%s.html" % (PREFS.index(pref) + 1, hashlib.sha1((pref + city).encode()).hexdigest()[:6])
+
+
+def area_data(name, items_):
+    """その地域だけの数字（平均時給・寮費無料の件数・多い職種など）"""
+    n = len(items_)
+    hs = sorted(j["hourly"] for j in items_ if j.get("hourly"))
+    free = sum(1 for j in items_ if "寮費無料" in j["tags"])
+    dorm = sum(1 for j in items_ if not j.get("nodorm"))
+    mik = sum(1 for j in items_ if "未経験OK" in j["tags"])
+    nik = sum(1 for j in items_ if (j["shift"] or "") in ("日勤", "昼専"))
+    cats = {}
+    for j in items_:
+        cats[j["cat"]] = cats.get(j["cat"], 0) + 1
+    top = sorted(cats.items(), key=lambda x: -x[1])[:4]
+    rows = "<dt>掲載中の求人</dt><dd>%d件（寮付き %d件）</dd>" % (n, dorm)
+    if hs:
+        avg = round(sum(hs) / len(hs) / 10) * 10
+        rows += "<dt>平均時給</dt><dd>%s（%s〜%s）</dd>" % (yen(avg), yen(hs[0]), yen(hs[-1]))
+    for lb, k in (("寮費無料", free), ("未経験OK", mik), ("日勤のみ", nik)):
+        if k:
+            rows += "<dt>%s</dt><dd>%d件</dd>" % (lb, k)
+    rows += "<dt>多い職種</dt><dd>%s</dd>" % "、".join(
+        ('<a href="%s">%s</a>' % (cat_file(c), e(c.replace("スタッフ", ""))) if cat_file(c) else e(c)) + "（%d件）" % k for c, k in top)
+    lead = "%sで募集中の工場・製造のお仕事は%d件。" % (name, n)
+    if top:
+        lead += "%sのお仕事がいちばん多く、" % top[0][0].replace("スタッフ", "")
+    if hs:
+        lead += "時給は平均%sです。" % yen(avg)
+    if free:
+        lead += "寮費無料のお仕事が%d件あります。" % free
+    return ('<div class="card adata"><h2>%sの求人データ</h2><p>%s</p><dl>%s</dl><p class="note">%s時点。掲載中の求人から集計しています。</p></div>'
+            % (e(name), e(lead), rows, TODAY.strftime("%Y年%-m月%-d日")))
+
+
 def render(jobs, out):
     if os.path.isdir(out):
         shutil.rmtree(out)
@@ -1059,6 +1114,13 @@ def render(jobs, out):
     by = {}
     for j in jobs:
         by.setdefault(j["pref"], []).append(j)
+    bycity = {}
+    for j in jobs:
+        bycity.setdefault((j["pref"], city_group(j["city"])), []).append(j)
+    CITY_FILE.clear()
+    for k, v in bycity.items():
+        if len(v) >= 3:
+            CITY_FILE[k] = city_file(*k)
     for j in jobs:
         d = posted.get(j["id"]) or TODAY.isoformat()
         newposted[j["id"]] = d
@@ -1069,31 +1131,53 @@ def render(jobs, out):
             f.write(job_page(j, d, related))
     urls = [BASE]
 
-    def list_page(fname, h1, lead, items_, crumb_name, title, desc, photo=None):
-        cr_html, cr_ld = crumbs([(crumb_name, None)])
+    def list_page(fname, h1, lead, items_, crumb_name, title, desc, photo=None, extra="", after=""):
+        cr_html, cr_ld = crumbs(crumb_name if isinstance(crumb_name, list) else [(crumb_name, None)])
         nd_n = sum(1 for j in items_ if not j.get("nodorm"))
         if not photo:
             top = max(set(j["cat"] for j in items_), key=lambda c: sum(1 for j in items_ if j["cat"] == c))
             photo = cat_pid(top)
-        body = cr_html + ('<div class="lhead"><img src="%s" alt="" width="1040" height="300"><div class="in"><h1>%s</h1><p>%s</p><b>%d件（うち寮付き%d件）</b></div></div>'
+        body = cr_html + ('<div class="lhead"><img src="%s" alt="" width="1040" height="300"><div class="in"><h1>%s</h1><p>%s</p><b>%d件（うち寮付き%d件）</b></div></div>%s'
                           '<p class="note">給与の高い順に並んでいます。条件をしぼりたいときは<a href="search.html">求人をさがす</a>から。</p>'
-                          '<div class="jobs">%s</div>'
+                          '<div class="jobs">%s</div>%s'
                           '<div class="bigcta"><h2>気になるお仕事が見つかったら</h2><p>履歴書なし・6つの質問に答えるだけ。担当者がLINEまたはお電話でご案内します。ご紹介は無料です。</p>'
                           '<a class="apply" href="%s">LINEで無料相談する</a><a class="tel" href="tel:%s">📞 %s<small>%s（通話無料）</small></a></div>'
                           '%s<p><a href="./">トップへもどる</a>　<a href="./#kodawari">ほかの条件で探す</a></p>') % (
-            e(img(photo, 1040, 300)), e(h1), e(lead), len(items_), nd_n, "".join(item(j) for j in items_),
+            e(img(photo, 1040, 300)), e(h1), e(lead), len(items_), nd_n, extra, "".join(item(j) for j in items_), after,
             e(OUBO + "?from=" + fname[:-5]), TEL.replace("-", ""), TEL, TEL_HOURS, lp_banner())
         with open(os.path.join(out, fname), "w", encoding="utf-8") as f:
             f.write(page(title, desc, BASE + fname, body, cr_ld))
         urls.append(BASE + fname)
 
+    def city_tiles(p, skip=None):
+        cs = sorted([(c, v) for (pp, c), v in bycity.items() if pp == p and (pp, c) in CITY_FILE and c != skip], key=lambda x: -len(x[1]))
+        return "".join('<a href="%s">%s<small>%d件</small></a>' % (CITY_FILE[(p, c)], e(city_label(c)), len(v)) for c, v in cs)
+
     for p in PREFS:
         if p not in by:
             continue
         pc = "p%02d.html" % (PREFS.index(p) + 1)
-        list_page(pc, "%sの工場・製造のお仕事" % p, "%sで募集中の工場・倉庫のお仕事です。" % p, by[p], p,
-                  "%sの工場・製造の求人（%d件）｜京栄センター" % (p, len(by[p])),
-                  "%sの工場・倉庫のお仕事%d件。寮付きのお仕事を中心に掲載。ご紹介は無料です。" % (p, len(by[p])))
+        n = len(by[p])
+        free = sum(1 for j in by[p] if "寮費無料" in j["tags"])
+        tiles = city_tiles(p)
+        extra = area_data(p, by[p]) + ('<div class="card"><h2>%sの市区町村から探す</h2><div class="tiles sm">%s</div></div>' % (e(p), tiles) if tiles else "")
+        list_page(pc, "%sの寮付き工場・製造のお仕事" % p, "%sで募集中の寮付き・住み込みの工場、倉庫のお仕事です。" % p, by[p], p,
+                  "%sの寮付き工場求人｜%d件%s｜京栄センター" % (p, n, "・寮費無料%d件" % free if free else ""),
+                  "%sの寮付き・住み込みの工場求人%d件。%s未経験OK・日勤のみなど条件でも探せます。ご紹介は無料です。" % (
+                      p, n, "寮費無料のお仕事%d件。" % free if free else ""), extra=extra)
+    for (p, c), fname in CITY_FILE.items():
+        v = bycity[(p, c)]
+        pc = "p%02d.html" % (PREFS.index(p) + 1)
+        lb = city_label(c)
+        hs = [j["hourly"] for j in v if j.get("hourly")]
+        others = city_tiles(p, c)
+        after = ('<div class="card"><h2>%sのほかの市区町村</h2><div class="tiles sm">%s</div><p><a href="%s">%sの求人をすべて見る（%d件）</a></p></div>'
+                                    % (e(p), others, pc, e(p), len(by[p])) if others else "")
+        list_page(fname, "%s（%s）の寮付き工場求人" % (lb, p), "%s%sで募集中の寮付き・住み込みの工場、倉庫のお仕事です。" % (p, lb), v,
+                  [(p, pc), (lb, None)],
+                  "%s（%s）の寮付き工場求人｜%d件%s｜京栄センター" % (lb, p, len(v), "・時給%sまで" % yen(max(hs)) if hs else ""),
+                  "%s%sの寮付き・住み込みの工場求人%d件。%sご紹介は無料、履歴書なしで相談できます。" % (
+                      p, lb, len(v), "時給%s〜%s。" % (yen(min(hs)), yen(max(hs))) if hs else ""), extra=area_data(lb, v), after=after)
     bycat = {}
     for j in jobs:
         bycat.setdefault(j["cat"], []).append(j)
@@ -1349,7 +1433,7 @@ def main():
         if len([j for j in jobs if not j.get("hide")]) < 300:
             sys.exit("求人が%d件しかありません。データの取り込みに失敗した可能性があるので、公開を止めます。" % len(jobs))
         n, p = render(jobs, sys.argv[3])
-        print("求人ページ %d件、都道府県ページ %d件を作りました。" % (n, p))
+        print("求人ページ %d件、都道府県ページ %d件、市区町村ページ %d件を作りました。" % (n, p, len(CITY_FILE)))
 
 
 if __name__ == "__main__":

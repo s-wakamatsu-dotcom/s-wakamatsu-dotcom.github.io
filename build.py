@@ -159,7 +159,19 @@ def clean_addr(addr):
         l = re.sub(r"^〒?\s*\d{3}-?\d{4}\s*", "", l)
         l = re.sub(r"^奈川県", "神奈川県", l)
         l = re.sub(r"^(%s)(\s*\1)+" % _PREF_RX, r"\1", l)
+        m = re.search(_PREF_RX, l)
+        if m and m.start() > 0 and m.start() <= 15:  # 「本社工場:栃木県…」「富士工場/静岡県…」の前置きを外す
+            l = l[m.start():]
+        l = re.sub(r"\([ァ-ヶー]+\)", "", l)  # 読みがな（オオイタケン）
+        l = re.sub(r"^北海道札幌(?!市)", "北海道札幌市", l)
+        l = re.sub(r"^((?:%s).{1,4})群(.{1,5}[町村])" % _PREF_RX, r"\1郡\2", l)  # 山武群→山武郡
+        l = re.sub(r"^((?:%s).{1,4})氏$" % _PREF_RX, r"\1市", l)  # 敦賀氏→敦賀市
         out.append(l)
+    # 1行目が「大泉工場】」のような見出しだけなら、都道府県で始まる行を先頭にする
+    if out and not re.match(_PREF_RX, out[0]):
+        k = next((i for i, x in enumerate(out) if re.match(_PREF_RX, x)), None)
+        if k is not None and len(out[0]) <= 15:
+            out = out[k:] + out[:k]
     return "\n".join(out)
 
 
@@ -179,8 +191,11 @@ def city_of(pref, addr):
     if not a:
         return None
     m = re.match(r"(大和郡山市|郡山市|郡上市|蒲郡市|小郡市)", a)
-    if not m and "郡" in a[:6]:
-        m = re.match(r"(?:.{1,5}?郡)*?(.{1,5}郡.{1,6}?[町村])", a)
+    if not m and "郡" in a[:6] and not re.search(r"[市区]", a[:a.index("郡")]):
+        m = re.match(r"(?:[^郡]{1,5}郡)*?([^郡市]{1,5}郡[^郡]{1,6}?[町村])", a)
+        if m:
+            return m.group(1)
+        m = re.match(r"([^郡]{1,5}郡)", a)  # 町村名が書かれていないときは郡までで止める
         if m:
             return m.group(1)
     if not m and pref == "東京都":

@@ -871,11 +871,18 @@ TASKS = [
 
 
 def task_of(j):
-    text = nfkc(j.get("job", ""))
+    # 仕事内容の中で一番先に出てくる作業を使う（主な仕事ほど先に書かれているため）。職種名とかぶる作業・組立系の職種の加工系作業は使わない
+    text = nfkc(j.get("job", ""))[:300]
+    best = None
     for rx, name in TASKS:
-        if re.search(rx, text) and name not in j["cat"] and not re.search(rx, j["cat"]):
-            return name
-    return ""
+        if name in j["cat"] or re.search(rx, j["cat"]):
+            continue
+        if "組立" in j["cat"] and name in ("プレス作業", "溶接", "塗装", "切削加工", "研磨", "鋳造", "メッキ", "成形機の操作"):
+            continue
+        m = re.search(rx, text)
+        if m and (best is None or m.start() < best[0]):
+            best = (m.start(), name)
+    return best[1] if best else ""
 
 
 def jobtitle_of(j):

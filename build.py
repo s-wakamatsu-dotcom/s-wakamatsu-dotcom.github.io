@@ -144,6 +144,30 @@ def to_int(s):
     return v
 
 
+_PREF_RX = "|".join(["北海道", "東京都", "京都府", "大阪府"] + [x for x in [
+    "青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県", "茨城県", "栃木県", "群馬県", "埼玉県", "千葉県", "神奈川県", "新潟県", "富山県",
+    "石川県", "福井県", "山梨県", "長野県", "岐阜県", "静岡県", "愛知県", "三重県", "滋賀県", "兵庫県", "奈良県", "和歌山県", "鳥取県", "島根県",
+    "岡山県", "広島県", "山口県", "徳島県", "香川県", "愛媛県", "高知県", "福岡県", "佐賀県", "長崎県", "熊本県", "大分県", "宮崎県", "鹿児島県", "沖縄県"]])
+
+
+def clean_addr(addr):
+    """住所欄のゆれを直す（①や〒の前置き、旧字・部首文字、都道府県名の二重書き、「神」の抜け）"""
+    out = []
+    for line in nfkc(addr or "").split("\n"):
+        l = line.replace("⻑", "長").replace("縣", "県").strip()
+        l = re.sub(r"^[\s\W①-⑳]+", "", l)
+        l = re.sub(r"^〒?\s*\d{3}-?\d{4}\s*", "", l)
+        l = re.sub(r"^奈川県", "神奈川県", l)
+        l = re.sub(r"^(%s)(\s*\1)+" % _PREF_RX, r"\1", l)
+        out.append(l)
+    return "\n".join(out)
+
+
+MANAGED = re.compile(r"管理する|管理事務所|面接会場|面接地|登録会場")
+WORKAT = re.compile(r"(研修地|研修先|勤務地|就業先|就業場所|配属先)[】\]:：\s/]*((%s)[^\n/]{2,30})")
+
+
+
 def city_of(pref, addr):
     a = re.sub(r"\s+", "", nfkc(addr))
     a = re.sub(r"^[^\w]+", "", a)
@@ -156,7 +180,7 @@ def city_of(pref, addr):
         return None
     m = re.match(r"(大和郡山市|郡山市|郡上市|蒲郡市|小郡市)", a)
     if not m and "郡" in a[:6]:
-        m = re.match(r"(.{1,5}郡.{1,6}?[町村])", a)
+        m = re.match(r"(?:.{1,5}?郡)*?(.{1,5}郡.{1,6}?[町村])", a)
         if m:
             return m.group(1)
     if not m and pref == "東京都":
@@ -322,6 +346,12 @@ def sanitize(values, urls=None):
             drop("媒体掲載NGの指定あり"); continue
         if re.fullmatch(r"0+", r["headcount"] or ""):
             drop("募集人数0"); continue
+        r["addr"] = clean_addr(r["addr"])
+        if MANAGED.search(r["addr"]):  # 派遣会社の管理事務所の住所しか書かれていないときは、本文の研修地・勤務地を使う
+            w = WORKAT.search(nfkc(r["access"] + "\n" + r["job"]).replace("⻑", "長"))
+            if not w:
+                drop("勤務地が事務所の住所"); continue
+            r["addr"] = clean_addr(w.group(2))
         head = re.sub(r"^[^\w]+", "", nfkc(r["addr"]).strip())
         for p in PREFS:  # 勤務地の欄に書かれた都道府県を優先する
             if head.startswith(p):
@@ -871,14 +901,34 @@ TASKS = [
 ]
 
 
+# 職種ごとに、タイトルにつけてよい作業（ここにない組み合わせは出さない。例：塗装スタッフ（プレス作業）を防ぐ）
+_KAKO = {"NC旋盤", "マシニング", "プレス作業", "成形機の操作", "研磨", "切削加工", "鋳造", "メッキ"}
+TASK_OK = {
+    "フォークリフト作業スタッフ": {"ピッキング", "仕分け", "運搬", "梱包", "検査"},
+    "倉庫内の軽作業スタッフ": {"ピッキング", "仕分け", "梱包", "検査", "フォークリフト", "運搬"},
+    "塗装スタッフ": {"検査", "研磨", "洗浄", "ライン作業", "機械操作"},
+    "溶接スタッフ": {"検査", "研磨", "組立", "機械操作"},
+    "食品の製造スタッフ": {"盛り付け", "検査", "梱包", "仕分け", "ライン作業", "機械操作", "洗浄", "ピッキング"},
+    "検査スタッフ": {"梱包", "仕分け", "機械操作", "ライン作業"},
+    "機械オペレーター": _KAKO | {"検査"},
+    "部品の加工スタッフ": _KAKO | {"検査", "機械操作", "溶接", "塗装"},
+    "組立スタッフ": {"検査", "ライン作業", "運搬", "梱包", "機械操作"},
+    "自動車の組立スタッフ": {"検査", "ライン作業", "運搬", "機械操作"},
+    "設備保全・技術スタッフ": set(),
+    "医薬品・化粧品の製造スタッフ": {"検査", "梱包", "機械操作", "ライン作業", "洗浄", "ピッキング"},
+}
+TASK_NG_DEFAULT = {"フォークリフト", "盛り付け"}  # 上にない職種（製造・半導体・自動車部品・電子部品など）でつけない作業
+
+
 def task_of(j):
-    # 仕事内容の中で一番先に出てくる作業を使う（主な仕事ほど先に書かれているため）。職種名とかぶる作業・組立系の職種の加工系作業は使わない
+    # 仕事内容の中で一番先に出てくる作業を使う（主な仕事ほど先に書かれているため）
     text = nfkc(j.get("job", ""))[:300]
+    ok = TASK_OK.get(j["cat"])
     best = None
     for rx, name in TASKS:
         if name in j["cat"] or re.search(rx, j["cat"]):
             continue
-        if "組立" in j["cat"] and name in ("プレス作業", "溶接", "塗装", "切削加工", "研磨", "鋳造", "メッキ", "成形機の操作"):
+        if (ok is not None and name not in ok) or (ok is None and name in TASK_NG_DEFAULT):
             continue
         m = re.search(rx, text)
         if m and (best is None or m.start() < best[0]):
@@ -1046,6 +1096,7 @@ def job_page(j, posted, related=()):
     return page(title, desc, url, body, [ld, cr_ld], "../", "京栄センター お仕事紹介" if nd else "京栄センター 寮付きのお仕事")
 
 
+PC_N = [0]
 CITY_FILE = {}  # (都道府県, 市区町村のまとまり) → 市区町村ページのファイル名
 
 
@@ -1066,7 +1117,7 @@ def city_file(pref, city):
     return "m%02d-%s.html" % (PREFS.index(pref) + 1, hashlib.sha1((pref + city).encode()).hexdigest()[:6])
 
 
-def area_data(name, items_):
+def area_data(name, items_, pref=None):
     """その地域だけの数字（平均時給・寮費無料の件数・多い職種など）"""
     n = len(items_)
     hs = sorted(j["hourly"] for j in items_ if j.get("hourly"))
@@ -1085,11 +1136,21 @@ def area_data(name, items_):
     for lb, k in (("寮費無料", free), ("未経験OK", mik), ("日勤のみ", nik)):
         if k:
             rows += "<dt>%s</dt><dd>%d件</dd>" % (lb, k)
-    rows += "<dt>多い職種</dt><dd>%s</dd>" % "、".join(
-        ('<a href="%s">%s</a>' % (cat_file(c), e(c.replace("スタッフ", ""))) if cat_file(c) else e(c)) + "（%d件）" % k for c, k in top)
-    lead = "%sで募集中の工場・製造のお仕事は%d件。" % (name, n)
-    if top:
-        lead += "%sのお仕事がいちばん多く、" % top[0][0].replace("スタッフ", "")
+    if pref:  # 職種×都道府県のページでは、職種の代わりに市区町村の内訳を出す
+        cs = {}
+        for j in items_:
+            g = city_group(j["city"])
+            cs[g] = cs.get(g, 0) + 1
+        tc = sorted(cs.items(), key=lambda x: -x[1])[:4]
+        rows += "<dt>多い市区町村</dt><dd>%s</dd>" % "、".join(
+            ('<a href="%s">%s</a>' % (CITY_FILE[(pref, g)], e(city_label(g))) if (pref, g) in CITY_FILE else e(city_label(g))) + "（%d件）" % k for g, k in tc)
+        lead = "%sのお仕事は%d件。%sなどで募集していて、" % (name, n, "・".join(city_label(g) for g, _ in tc[:2]))
+    else:
+        rows += "<dt>多い職種</dt><dd>%s</dd>" % "、".join(
+            ('<a href="%s">%s</a>' % (cat_file(c), e(c.replace("スタッフ", ""))) if cat_file(c) else e(c)) + "（%d件）" % k for c, k in top)
+        lead = "%sで募集中の工場・製造のお仕事は%d件。" % (name, n)
+        if top:
+            lead += "%sのお仕事がいちばん多く、" % top[0][0].replace("スタッフ", "")
     if hs:
         lead += "時給は平均%sです。" % yen(avg)
     if free:
@@ -1118,6 +1179,12 @@ def render(jobs, out):
     for j in jobs:
         bycity.setdefault((j["pref"], city_group(j["city"])), []).append(j)
     CITY_FILE.clear()
+    bypc = {}
+    for j in jobs:
+        if j["cat"] in CAT_ORDER:
+            bypc.setdefault((j["pref"], j["cat"]), []).append(j)
+    PC_FILE = {k: "q%02d-%02d.html" % (PREFS.index(k[0]) + 1, CAT_ORDER.index(k[1]) + 1) for k, v in bypc.items() if len(v) >= 5}
+    PC_N[0] = len(PC_FILE)
     for k, v in bycity.items():
         if len(v) >= 3:
             CITY_FILE[k] = city_file(*k)
@@ -1160,7 +1227,10 @@ def render(jobs, out):
         n = len(by[p])
         free = sum(1 for j in by[p] if "寮費無料" in j["tags"])
         tiles = city_tiles(p)
-        extra = area_data(p, by[p]) + ('<div class="card"><h2>%sの市区町村から探す</h2><div class="tiles sm">%s</div></div>' % (e(p), tiles) if tiles else "")
+        ctiles = "".join('<a href="%s">%s<small>%d件</small></a>' % (PC_FILE[(p, c)], e(c.replace("スタッフ", "")), len(bypc[(p, c)]))
+                         for c in sorted(CAT_ORDER, key=lambda c: -len(bypc.get((p, c), []))) if (p, c) in PC_FILE)
+        extra = area_data(p, by[p]) + ('<div class="card"><h2>%sの市区町村から探す</h2><div class="tiles sm">%s</div></div>' % (e(p), tiles) if tiles else "") + \
+            ('<div class="card"><h2>%sの職種から探す</h2><div class="tiles sm">%s</div></div>' % (e(p), ctiles) if ctiles else "")
         list_page(pc, "%sの寮付き工場・製造のお仕事" % p, "%sで募集中の寮付き・住み込みの工場、倉庫のお仕事です。" % p, by[p], p,
                   "%sの寮付き工場求人｜%d件%s｜京栄センター" % (p, n, "・寮費無料%d件" % free if free else ""),
                   "%sの寮付き・住み込みの工場求人%d件。%s未経験OK・日勤のみなど条件でも探せます。ご紹介は無料です。" % (
@@ -1178,6 +1248,21 @@ def render(jobs, out):
                   "%s（%s）の寮付き工場求人｜%d件%s｜京栄センター" % (lb, p, len(v), "・時給%sまで" % yen(max(hs)) if hs else ""),
                   "%s%sの寮付き・住み込みの工場求人%d件。%sご紹介は無料、履歴書なしで相談できます。" % (
                       p, lb, len(v), "時給%s〜%s。" % (yen(min(hs)), yen(max(hs))) if hs else ""), extra=area_data(lb, v), after=after)
+    for (p, c), fname in PC_FILE.items():
+        v = bypc[(p, c)]
+        pc = "p%02d.html" % (PREFS.index(p) + 1)
+        lb = c.replace("スタッフ", "")
+        hs = [j["hourly"] for j in v if j.get("hourly")]
+        others = "".join('<a href="%s">%s<small>%d件</small></a>' % (f2, e(c2.replace("スタッフ", "")), len(bypc[(p2, c2)]))
+                         for (p2, c2), f2 in PC_FILE.items() if p2 == p and c2 != c)
+        after = '<div class="card"><h2>%sのほかの職種</h2><div class="tiles sm">%s</div><p><a href="%s">%sの求人をすべて見る（%d件）</a>　<a href="%s">全国の%sの求人</a></p></div>' % (
+            e(p), others, pc, e(p), len(by[p]), cat_file(c), e(lb))
+        list_page(fname, "%sの%sの求人（寮付き）" % (p, lb), "%sで募集中の%sのお仕事です。%s" % (p, lb, CAT_INFO.get(c, "")), v,
+                  [(p, pc), (lb, None)],
+                  "%sの%sの求人｜%d件・寮付き%s｜京栄センター" % (p, lb, len(v), "・時給%sまで" % yen(max(hs)) if hs else ""),
+                  "%sの%sの求人%d件。寮付き・住み込みのお仕事を中心に掲載。%sご紹介は無料です。" % (
+                      p, lb, len(v), "時給%s〜%s。" % (yen(min(hs)), yen(max(hs))) if hs else ""),
+                  photo=cat_pid(c), extra=area_data("%sの%s" % (p, lb), v, p), after=after)
     bycat = {}
     for j in jobs:
         bycat.setdefault(j["cat"], []).append(j)
@@ -1186,9 +1271,11 @@ def render(jobs, out):
         if cat not in bycat:
             continue
         cf = cat_file(cat)
+        pt = "".join('<a href="%s">%s<small>%d件</small></a>' % (PC_FILE[(p, cat)], e(p), len(bypc[(p, cat)])) for p in PREFS if (p, cat) in PC_FILE)
         list_page(cf, "%sのお仕事" % cat.replace("スタッフ", ""), CAT_INFO[cat], bycat[cat], cat,
                   "%sの求人（%d件）寮付きあり｜京栄センター" % (cat, len(bycat[cat])),
-                  "%sの求人%d件。寮付きのお仕事を中心に全国から掲載。ご紹介は無料です。" % (cat, len(bycat[cat])), cat_pid(cat))
+                  "%sの求人%d件。寮付きのお仕事を中心に全国から掲載。ご紹介は無料です。" % (cat, len(bycat[cat])), cat_pid(cat),
+                  extra=('<div class="card"><h2>都道府県から探す</h2><div class="tiles sm">%s</div></div>' % pt) if pt else "")
         cat_links.append('<a href="%s"><img src="%s" alt="" loading="lazy" width="108" height="108"><span>%s<small>%d件</small></span></a>' % (
             cf, e(cat_img(cat, 108, 108)), e(cat.replace("スタッフ", "")), len(bycat[cat])))
     feat_links = []
@@ -1433,7 +1520,7 @@ def main():
         if len([j for j in jobs if not j.get("hide")]) < 300:
             sys.exit("求人が%d件しかありません。データの取り込みに失敗した可能性があるので、公開を止めます。" % len(jobs))
         n, p = render(jobs, sys.argv[3])
-        print("求人ページ %d件、都道府県ページ %d件、市区町村ページ %d件を作りました。" % (n, p, len(CITY_FILE)))
+        print("求人ページ %d件、都道府県ページ %d件、市区町村ページ %d件、職種×都道府県ページ %d件を作りました。" % (n, p, len(CITY_FILE), PC_N[0]))
 
 
 if __name__ == "__main__":

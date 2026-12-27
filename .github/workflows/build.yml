@@ -46,6 +46,9 @@ jobs:
             python3 build.py sanitize "$RUNNER_TEMP/raw.json" data/jobs.json
             rm -f "$RUNNER_TEMP/raw.json"
           fi
+      - name: 郵便番号の表を入れる（入らなくても先へ進む。その日は郵便番号なしで作る）
+        continue-on-error: true
+        run: pip install --quiet posuto
       - name: サイトを作る
         run: python3 build.py render data/jobs.json site
       - name: サイトに出している内容を①シートへ書き出す（修正用の列はそのまま残る）

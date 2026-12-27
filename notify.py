@@ -12,6 +12,7 @@ LIMIT = 180  # Googleの初期の上限は1日200件。余裕を見て180件ま�
 def main():
     diff = json.load(open(sys.argv[1], encoding="utf-8"))
     print("増えた求人 %d件 ／ 終わった求人 %d件" % (len(diff["added"]), len(diff["removed"])))
+    print("まだ知らせていない求人 %d件 ／ 内容を直した求人の知らせ直し %d件" % (len(diff.get("backlog", [])), len(diff.get("refresh", []))))
     if not os.environ.get("GOOGLE_APPLICATION_CREDENTIALS"):
         print("Googleとのつなぎ込みが未設定なので、通知はしません。")
         return
@@ -22,6 +23,7 @@ def main():
     # 終わった求人を先に知らせる（検索に残り続けるのを防ぐほうが大事）
     items = [(u, "URL_DELETED") for u in diff["removed"]] + [(u, "URL_UPDATED") for u in diff["added"]]
     items += [(u, "URL_UPDATED") for u in diff.get("backlog", [])]
+    items += [(u, "URL_UPDATED") for u in diff.get("refresh", [])]  # 求人データの内容を直した求人の知らせ直し
     if not items and diff.get("sample"):  # 増減がない日は、つながっているかの確認として1件だけ送る
         items = [(diff["sample"], "URL_UPDATED")]
         print("増減がないので、確認用に1件だけ送ります。")

@@ -9,7 +9,7 @@
 raw.json は {"values": [[見出し行], [1行目], ...]} か、その行だけの配列。
 元の案件一覧（派遣会社名・派遣先名・紹介料・応募条件を含む）は、この置き場所には置かない。
 """
-import sys, os, re, json, html, hashlib, datetime, shutil, time, unicodedata, urllib.request
+import sys, os, re, json, html, hashlib, datetime, shutil, time, unicodedata, urllib.request, urllib.error
 
 BASE = os.environ.get("SITE_BASE", "https://kyoeicenter.co.jp/")
 OUBO = "https://kyoei-ryo.netlify.app/oubo/"
@@ -1018,7 +1018,11 @@ def pay_line(j):
 # 応募窓口・LPへのリンクにも付けて渡す（どこから来た人が応募したか数えるため）
 GA_ID = "G-STSEM9XD8D"
 GA_HEAD = ('<script async src="https://www.googletagmanager.com/gtag/js?id=' + GA_ID + '"></script>'
-           '<script>(function(){var S="";try{var q=new URLSearchParams(location.search).get("src");'
+           # 入口の印（src）。メールなどの ?src= が無いとき、Googleの求人枠から来た人は gjob、Google検索は g、Yahoo!・Bingは s を付ける（2026-12-28）
+           '<script>(function(){var S="";try{var P=new URLSearchParams(location.search),q=P.get("src");'
+           'if(!q&&!sessionStorage.getItem("kyoei_src")){var us=P.get("utm_source")||"",rf=document.referrer||"";'
+           'if(/google_jobs/.test(us))q="gjob";else if(/^https?:\\/\\/([^\\/]+\\.)?google\\./.test(rf))q="g";'
+           'else if(/^https?:\\/\\/([^\\/]+\\.)?(yahoo|bing)\\./.test(rf))q="s"}'
            'if(q){S=q.replace(/[^\\w-]/g,"").slice(0,20);sessionStorage.setItem("kyoei_src",S)}else{S=sessionStorage.getItem("kyoei_src")||""}}catch(x){}'
            'window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag("js",new Date());'
            'gtag("config","' + GA_ID + '",S?{src:S,site:"job"}:{site:"job"});window.KYOEI_SRC=S;'
@@ -1072,6 +1076,99 @@ def item(j, prefix=""):
                  "　" + sub if sub else "", tags, href, e(OUBO + "?from=job_" + j["id"]))
 
 
+# ───────── Googleしごと検索向けに、求人データの欠けを埋める（2026-12-28 若松さんOK）─────────
+# ・フルタイム：勤務時間の欄に7時間以上の勤務が書かれている求人だけ（書かれていなければ付けない）
+# ・郵便番号：番地まで分かっている勤務地だけ。町名が郵便番号の表と1つに決まるときだけ付ける
+# ・求人ID：ページのIDをそのまま入れる
+_HOURS_RX = re.compile(r"(?<!\d)(\d{1,2})(?::|時)(\d{2})?分?[~〜～\-－ー―–]+翌?(\d{1,2})(?::|時)(\d{2})?")
+
+
+def fulltime_of(j):
+    h = re.sub(r"[\u2460-\u2473\u24ea\u2776-\u277f]", " ", j.get("hours") or "")
+    h = re.sub(r"\s+", "", unicodedata.normalize("NFKC", h))
+    for m in _HOURS_RX.finditer(h):
+        a, b = int(m.group(1)), int(m.group(3))
+        if a > 29 or b > 29:
+            continue
+        d = ((b * 60 + int(m.group(4) or 0)) - (a * 60 + int(m.group(2) or 0))) % 1440
+        if 420 <= d <= 810:
+            return True
+    return False
+
+
+def etypes_of(j):
+    """Googleへ出す雇用形態。正社員・無期＝FULL_TIME／派遣・有期＝TEMPORARY（勤務時間がフルタイムなら両方）／書かれていない求人は勤務時間からフルタイムだけ。"""
+    et = j.get("etype") or ""
+    if et == "FULL_TIME":
+        return ["FULL_TIME"]
+    ft = fulltime_of(j)
+    if et:
+        return (["FULL_TIME"] if ft else []) + [et]
+    return ["FULL_TIME"] if ft else []
+
+
+_ZIP = {"ready": False, "by": {}}
+
+
+def _zip_norm(s):
+    s = re.sub(r"\s+", "", unicodedata.normalize("NFKC", s or ""))
+    return s.replace("ヶ", "ケ").replace("大字", "")
+
+
+def _zip_load():
+    _ZIP["ready"] = True
+    try:
+        import importlib.util, sqlite3
+        spec = importlib.util.find_spec("posuto")
+        if not spec or not spec.origin:
+            print("郵便番号の表（posuto）が入っていないので、郵便番号は付けません。")
+            return
+        con = sqlite3.connect(os.path.join(os.path.dirname(spec.origin), "postaldata.db"))
+        tmp = {}
+        for code, pref, city, nb in con.execute("select code, prefecture, city, neighborhood from postal_data"):
+            nb = _zip_norm((nb or "").split("（")[0].split("(")[0])
+            if not nb or not re.match(r"^\d{7}$", code or ""):
+                continue
+            tmp.setdefault((pref, city), {}).setdefault(nb, set()).add(code)
+        con.close()
+        by = {}
+        for (pref, city), d in tmp.items():
+            # 同じ町名に郵便番号が2つ以上あるところ（番地で分かれる町）は、決められないので使わない
+            by.setdefault(pref, {})[city] = [(nb, list(cs)[0]) for nb, cs in d.items() if len(cs) == 1]
+        _ZIP["by"] = by
+    except Exception as ex:
+        print("郵便番号の表を読めませんでした:", type(ex).__name__, str(ex)[:100])
+
+
+def postal_of(j):
+    """番地まで分かっている勤務地の郵便番号（7けた）。決められないときは空。"""
+    if not j.get("street"):
+        return ""
+    if not _ZIP["ready"]:
+        _zip_load()
+    cities = _ZIP["by"].get(j["pref"]) or {}
+    city = j["city"]
+    full = _zip_norm(city + j["street"])
+    best = (0, "")
+    for c, rows in cities.items():
+        if c == city or c.startswith(city):
+            head = _zip_norm(c)
+        elif c.endswith(city):
+            head = _zip_norm(city)
+        else:
+            continue
+        for nb, code in rows:
+            tg = head + nb
+            if len(tg) > best[0] and full.startswith(tg):
+                rest = full[len(tg):]
+                if rest == "" or re.match(r"[0-9一二三四五六七八九十〇字丁番\-－]", rest):
+                    best = (len(tg), code)
+    return best[1]
+
+
+JOB_SIG = {}  # 求人ID → Googleへ出している求人データの指紋（内容が変わった求人を知らせ直すため）
+
+
 def job_page(j, posted, related=()):
     t = title_of(j)
     pc = "p%02d.html" % (PREFS.index(j["pref"]) + 1)
@@ -1101,8 +1198,15 @@ def job_page(j, posted, related=()):
     if j["hourly"]:  # 派遣会社（雇用主）が出している時給。月収例は推定なので入れない（2026-12-15 若松さんOK）
         ld["baseSalary"] = {"@type": "MonetaryAmount", "currency": "JPY",
                             "value": {"@type": "QuantitativeValue", "value": j["hourly"], "unitText": "HOUR"}}
-    if j.get("etype"):
-        ld["employmentType"] = j["etype"]
+    ets = etypes_of(j)
+    if ets:
+        ld["employmentType"] = ets[0] if len(ets) == 1 else ets
+    zipc = postal_of(j)
+    if zipc:
+        ld["jobLocation"]["address"]["postalCode"] = zipc[:3] + "-" + zipc[3:]
+    ld["identifier"] = {"@type": "PropertyValue", "name": "京栄センター", "value": j["id"]}
+    JOB_SIG[j["id"]] = hashlib.sha1(json.dumps({k: v for k, v in ld.items() if k != "validThrough"},
+                                               ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:12]
     pay = ""
     if j["hourly"]:
         pay += "<div><small>時給</small><b>%s</b></div>" % yen(j["hourly"])
@@ -1116,7 +1220,7 @@ def job_page(j, posted, related=()):
             j["hourly"], "&fee=%d" % fee if fee is not None else "")
     if not j.get("nodorm"):
         tags = '<span class="tag o">寮付き</span>' + tags
-    dl = "<dt>勤務地</dt><dd>%s%s%s%s</dd>" % (e(j["pref"]), e(j["city"]), e(j.get("street", "")),
+    dl = "<dt>勤務地</dt><dd>%s%s%s%s%s</dd>" % ("〒%s-%s " % (zipc[:3], zipc[3:]) if zipc else "", e(j["pref"]), e(j["city"]), e(j.get("street", "")),
                                           "\n最寄り・通勤：" + e(j["access"]).replace("\n", "／") if j["access"] else "")
     if j.get("prod"):
         dl += "<dt>主な製品</dt><dd>%s</dd>" % e(j["prod"])
@@ -1124,6 +1228,8 @@ def job_page(j, posted, related=()):
                      ("寮", "dorm"), ("特典", "bonus")):
         if j.get(k):
             dl += "<dt>%s</dt><dd>%s</dd>" % (label, e(j[k]))
+        if k == "emp" and "FULL_TIME" in ets and j.get("etype") != "FULL_TIME":
+            dl += "<dt>働き方</dt><dd>フルタイム</dd>"  # 勤務時間の欄から。Googleへ出す内容とページの表示をそろえる
     cf = cat_file(j["cat"])
     cg = city_group(j["city"])
     cty = CITY_FILE.get((j["pref"], cg))
@@ -1934,6 +2040,9 @@ fetch("jobs-index.json").then(function(r){return r.json()}).then(function(d){D=d
         f.write(CSS)
     with open(os.path.join(out, "posted.json"), "w") as f:
         json.dump(newposted, f)
+    with open(os.path.join(out, "job_sig.json"), "w") as f:  # 内容が変わった求人をGoogleへ知らせ直すための控え（時給の高い順）
+        json.dump({"sig": {j["id"]: JOB_SIG.get(j["id"], "") for j in jobs},
+                   "order": [j["id"] for j in sorted(jobs, key=lambda j: -(j["hourly"] or 0))]}, f)
     open(os.path.join(out, ".nojekyll"), "w").close()
     here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
     if os.path.isdir(here):  # Googleの所有確認ファイルなど、そのまま置くもの
@@ -1981,8 +2090,39 @@ def main():
         back = rest[:room]
         d["backlog"] = [BASE + "job/%s.html" % i for i in back]
         json.dump(sorted((done & new) | added_ids | set(back)), open(os.path.join(sys.argv[2], "notified.json"), "w"))
+        # 求人データの内容が変わった求人も、残りの空きで少しずつ知らせ直す（時給の高い順。2026-12-28）
+        try:
+            cur = json.load(open(os.path.join(sys.argv[2], "job_sig.json")))
+        except Exception:
+            cur = {"sig": {}, "order": []}
+        sig = cur.get("sig", {})
+        nsig, state = {}, "初回"
+        for _try in range(3):
+            try:
+                with urllib.request.urlopen(BASE + "notified_sig.json", timeout=20) as r:
+                    nsig, state = json.loads(r.read().decode("utf-8")), "読めた"
+                break
+            except urllib.error.HTTPError as ex:
+                if ex.code == 404:
+                    break
+                state = "読めない"
+            except Exception:
+                state = "読めない"
+            time.sleep(3)
+        if state == "読めない":  # 控えが読めない日は、知らせ直しをやり直さないよう「全部済み」として持ち越す
+            nsig = dict(sig)
+        skip_ids = added_ids | set(back)
+        pending = [i for i in cur.get("order", []) if i in new and i not in skip_ids and sig.get(i) and sig.get(i) != nsig.get(i)]
+        ref = pending[:max(0, room - len(back))]
+        d["refresh"] = [BASE + "job/%s.html" % i for i in ref]
+        newn = {i: nsig[i] for i in new if i in nsig}
+        for i in skip_ids | set(ref):
+            if sig.get(i):
+                newn[i] = sig[i]
+        json.dump(newn, open(os.path.join(sys.argv[2], "notified_sig.json"), "w"))
         json.dump(d, open(sys.argv[3], "w"))
         print("増えた求人 %d件 ／ 終わった求人 %d件 ／ まだ知らせていない求人 %d件（今日 %d件送る）" % (len(d["added"]), len(d["removed"]), len(rest), len(back)))
+        print("内容を直した求人の知らせ直し: 残り %d件（今日 %d件送る）／控え: %s" % (len(pending), len(ref), state))
     elif mode == "push":
         try:
             push_sheet(json.load(open(sys.argv[2], encoding="utf-8")), os.environ.get("SHEET_URL", ""))

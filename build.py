@@ -1574,6 +1574,61 @@ def guides_section(prefix=""):
 
 
 
+def pref_guide(p, items_, nat_avg, job_href):
+    """都道府県ページ用：その県だけの数字で書いた解説・時給上位・よくある質問"""
+    hs = [j["hourly"] for j in items_ if j.get("hourly")]
+    avg = _avg(hs)
+    sh = {}
+    for j in items_:
+        g = _shift_group(j["shift"])
+        if g:
+            sh.setdefault(g, []).append(j)
+    fees = [f for f in (dorm_fee(j) for j in items_) if f is not None]
+    paid = [f for f in fees if f > 0]
+    free = sum(1 for f in fees if f == 0)
+    single = sum(1 for j in items_ if not j.get("nodorm") and re.search(r"個室|1K|1R|1DK|ワンルーム|レオパレス", unicodedata.normalize("NFKC", j.get("dorm") or "")))
+    mik = [j for j in items_ if "未経験OK" in j["tags"]]
+    nik = sh.get("日勤のみ", [])
+    paras = []
+    if hs and nat_avg:
+        d = avg - nat_avg
+        paras.append("%sの工場・製造の求人の平均時給は%sで、全国平均（%s）より%s。" % (
+            p, yen(avg), yen(nat_avg), ("%s高くなっています" % yen(d)) if d > 0 else ("%s低めです" % yen(-d)) if d < 0 else "同じくらいです"))
+    if sh:
+        parts = ["%s%d件" % (g, len(sh[g])) for g in SHIFT_ORDER if g in sh]
+        paras.append("勤務形態は%sです。" % "、".join(parts))
+        if "日勤のみ" in sh and ("2交替・交替制" in sh or "3交替" in sh):
+            g2 = "3交替" if "3交替" in sh and len(sh["3交替"]) >= 3 else "2交替・交替制"
+            a1, a2 = _avg([j["hourly"] for j in sh["日勤のみ"] if j.get("hourly")]), _avg([j["hourly"] for j in sh[g2] if j.get("hourly")])
+            if a1 and a2:
+                paras.append("時給の平均は日勤のみが%s、%sが%sでした（深夜の割増は含みません）。" % (yen(a1), g2, yen(a2)))
+    if fees:
+        t = "寮費がわかる求人%d件のうち、寮費無料は%d件" % (len(fees), free)
+        if paid:
+            t += "。寮費がかかる求人の中央値は月%s" % yen(_med(paid))
+        paras.append(t + "です。")
+    if single:
+        paras.append("寮の説明に「個室」「1K」などとある求人は%d件あります。" % single)
+    top = sorted([j for j in items_ if j.get("hourly")], key=lambda j: -j["hourly"])[:5]
+    toph = "".join('<li><a href="%s">%s</a>（%s%s・時給%s）</li>' % (job_href(j), e(title_of(j)), e(j["pref"]), e(j["city"]), yen(j["hourly"])) for j in top)
+    faq = []
+    if top:
+        faq.append(("%sの工場求人で時給が高いのは？" % p, "いま掲載中でいちばん時給が高いのは%s%sの%sで、時給%sです。時給が1,500円以上の求人は%d件あります。" % (
+            top[0]["pref"], top[0]["city"], title_of(top[0]), yen(top[0]["hourly"]), sum(1 for h in hs if h >= 1500))))
+    faq.append(("%sで寮費無料の工場求人はありますか？" % p, ("あります。寮費無料の求人は%d件です。" % free) if free else "いまは寮費無料の求人はありませんが、寮付きの求人は%d件あります。" % sum(1 for j in items_ if not j.get("nodorm"))))
+    ans = "、".join(x for x in (("「未経験OK」と書かれた求人は%d件" % len(mik)) if mik else "", ("日勤のみの求人は%d件" % len(nik)) if nik else "") if x)
+    faq.append(("%sで未経験OK・日勤のみの求人は？" % p, (ans + "あります。" if ans else "いまは少なめです。") +
+                "工場のお仕事の多くは、はじめての方でも研修を受けてから始められます。条件に合うお仕事は担当者が一緒に探します。"))
+    ld = {"@context": "https://schema.org", "@type": "FAQPage",
+          "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
+    html = ('<div class="card"><h2>%sで工場のお仕事を探す前に</h2>%s%s<p><a href="data.html">全国のデータレポートを見る</a>　<a href="tool-tedori.html">手取りを計算する</a></p></div>'
+            '<div class="card"><h2>よくある質問（%s）</h2>%s</div>') % (
+        e(p), "".join("<p>%s</p>" % e(x) for x in paras),
+        ('<h3>時給が高いお仕事</h3><ol class="pts">%s</ol>' % toph) if toph else "",
+        e(p), "".join("<details><summary>%s</summary><p>%s</p></details>" % (e(q), e(a)) for q, a in faq))
+    return html, ld
+
+
 def render(jobs, out):
     if os.path.isdir(out):
         shutil.rmtree(out)
@@ -1613,7 +1668,7 @@ def render(jobs, out):
             f.write(job_page(j, d, related))
     urls = [BASE]
 
-    def list_page(fname, h1, lead, items_, crumb_name, title, desc, photo=None, extra="", after=""):
+    def list_page(fname, h1, lead, items_, crumb_name, title, desc, photo=None, extra="", after="", ld2=None):
         cr_html, cr_ld = crumbs(crumb_name if isinstance(crumb_name, list) else [(crumb_name, None)])
         nd_n = sum(1 for j in items_ if not j.get("nodorm"))
         if not photo:
@@ -1628,13 +1683,14 @@ def render(jobs, out):
             e(img(photo, 1040, 300)), e(h1), e(lead), len(items_), nd_n, extra, "".join(item(j) for j in items_), after,
             e(OUBO + "?from=" + fname[:-5]), TEL.replace("-", ""), TEL, TEL_HOURS, lp_banner())
         with open(os.path.join(out, fname), "w", encoding="utf-8") as f:
-            f.write(page(title, desc, BASE + fname, body, cr_ld))
+            f.write(page(title, desc, BASE + fname, body, [cr_ld] + ([ld2] if ld2 else [])))
         urls.append(BASE + fname)
 
     def city_tiles(p, skip=None):
         cs = sorted([(c, v) for (pp, c), v in bycity.items() if pp == p and (pp, c) in CITY_FILE and c != skip], key=lambda x: -len(x[1]))
         return "".join('<a href="%s">%s<small>%d件</small></a>' % (CITY_FILE[(p, c)], e(city_label(c)), len(v)) for c, v in cs)
 
+    nat_avg = _avg([j["hourly"] for j in jobs if j.get("hourly")])
     for p in PREFS:
         if p not in by:
             continue
@@ -1646,10 +1702,12 @@ def render(jobs, out):
                          for c in sorted(CAT_ORDER, key=lambda c: -len(bypc.get((p, c), []))) if (p, c) in PC_FILE)
         extra = area_data(p, by[p]) + ('<div class="card"><h2>%sの市区町村から探す</h2><div class="tiles sm">%s</div></div>' % (e(p), tiles) if tiles else "") + \
             ('<div class="card"><h2>%sの職種から探す</h2><div class="tiles sm">%s</div></div>' % (e(p), ctiles) if ctiles else "")
-        list_page(pc, "%sの寮付き工場・製造のお仕事" % p, "%sで募集中の寮付き・住み込みの工場、倉庫のお仕事です。" % p, by[p], p,
-                  "%sの寮付き工場求人｜%d件%s｜京栄センター" % (p, n, "・寮費無料%d件" % free if free else ""),
-                  "%sの寮付き・住み込みの工場求人%d件。%s未経験OK・日勤のみなど条件でも探せます。ご紹介は無料です。" % (
-                      p, n, "寮費無料のお仕事%d件。" % free if free else ""), extra=extra)
+        pg_html, pg_ld = pref_guide(p, by[p], nat_avg, lambda j: "job/%s.html" % j["id"])
+        ps = p[:-1] if p[-1] in "県府" else p
+        list_page(pc, "%sの工場・製造業の求人（寮付き）" % p, "%sで募集中の工場・製造のお仕事です。寮付き・住み込みのお仕事を中心に掲載しています。" % p, by[p], p,
+                  "%sの工場・製造業の求人%d件｜寮付き%s｜京栄センター" % (p, n, "・寮費無料%d件" % free if free else ""),
+                  "%sの工場・製造の求人%d件（寮付き・住み込み中心）。%s%s 工場求人を時給・職種・市区町村で探せます。ご紹介は無料です。" % (
+                      p, n, "寮費無料のお仕事%d件。" % free if free else "", ps), extra=extra, after=pg_html, ld2=pg_ld)
     for (p, c), fname in CITY_FILE.items():
         v = bycity[(p, c)]
         pc = "p%02d.html" % (PREFS.index(p) + 1)
@@ -1658,9 +1716,9 @@ def render(jobs, out):
         others = city_tiles(p, c)
         after = ('<div class="card"><h2>%sのほかの市区町村</h2><div class="tiles sm">%s</div><p><a href="%s">%sの求人をすべて見る（%d件）</a></p></div>'
                                     % (e(p), others, pc, e(p), len(by[p])) if others else "")
-        list_page(fname, "%s（%s）の寮付き工場求人" % (lb, p), "%s%sで募集中の寮付き・住み込みの工場、倉庫のお仕事です。" % (p, lb), v,
+        list_page(fname, "%s（%s）の工場・製造の求人（寮付き）" % (lb, p), "%s%sで募集中の寮付き・住み込みの工場、倉庫のお仕事です。" % (p, lb), v,
                   [(p, pc), (lb, None)],
-                  "%s（%s）の寮付き工場求人｜%d件%s｜京栄センター" % (lb, p, len(v), "・時給%sまで" % yen(max(hs)) if hs else ""),
+                  "%s（%s）の工場・製造の求人｜%d件%s｜寮付き｜京栄センター" % (lb, p, len(v), "・時給%sまで" % yen(max(hs)) if hs else ""),
                   "%s%sの寮付き・住み込みの工場求人%d件。%sご紹介は無料、履歴書なしで相談できます。" % (
                       p, lb, len(v), "時給%s〜%s。" % (yen(min(hs)), yen(max(hs))) if hs else ""), extra=area_data(lb, v), after=after)
     for (p, c), fname in PC_FILE.items():
